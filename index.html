@@ -1,0 +1,2638 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027届京津冀考公与国央企信息搜集统一入口</title>
+  <style>
+    :root {
+      --bg: #f5f2eb;
+      --bg-grid: rgba(24, 34, 48, 0.035);
+      --surface: #ffffff;
+      --surface-muted: #faf8f4;
+      --surface-ink: #17212e;
+      --ink: #18202b;
+      --ink-secondary: #525d6b;
+      --ink-tertiary: #7c8795;
+      --border: #e2ddd2;
+      --border-strong: #cfc8b8;
+      --cobalt: #1c4d7d;
+      --cobalt-soft: #eaf2f9;
+      --vermilion: #b83728;
+      --vermilion-soft: #fcedea;
+      --jade: #1e6b52;
+      --jade-soft: #e8f5ef;
+      --amber: #a86414;
+      --amber-soft: #fcf3e4;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .page-shell {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    /* Masthead */
+    .masthead {
+      background: var(--surface-ink);
+      color: #f4f1ea;
+      border-radius: var(--radius-lg);
+      padding: 26px 28px 22px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #263447;
+      animation: riseIn 0.35s ease-out both;
+    }
+
+    .masthead::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 340px;
+      height: 100%;
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 255, 255, 0.025),
+          rgba(255, 255, 255, 0.025) 8px,
+          transparent 8px,
+          transparent 16px
+        );
+      pointer-events: none;
+    }
+
+    .masthead-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .masthead-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #9cb6d1;
+      margin-bottom: 6px;
+    }
+
+    .masthead-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.25;
+    }
+
+    .profile-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .profile-pill {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #e6ecf2;
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .masthead-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--surface-muted);
+      border-color: #b7ae9c;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-dark-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: #f4f1ea;
+    }
+
+    .btn-dark-ghost:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-primary {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #163d64;
+      border-color: #163d64;
+    }
+
+    .btn-vermilion {
+      background: var(--vermilion);
+      border-color: var(--vermilion);
+      color: #ffffff;
+    }
+
+    .btn-vermilion:hover {
+      background: #9c2d20;
+      border-color: #9c2d20;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    /* KPI Bar */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .kpi-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: #a9bacd;
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+      line-height: 1.2;
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: #8fa3b8;
+      margin-top: 3px;
+    }
+
+    .kpi-urgent .kpi-value {
+      color: #ff8e7e;
+    }
+
+    .kpi-applied .kpi-value {
+      color: #7ee2ba;
+    }
+
+    /* Weekly Radar Strip */
+    .section-block {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      animation: riseIn 0.4s ease-out both;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .section-desc {
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .radar-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .radar-card {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .radar-card:hover {
+      border-color: var(--cobalt);
+      background: #ffffff;
+    }
+
+    .radar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .radar-name {
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .radar-scope {
+      font-size: 11px;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    .radar-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .radar-time {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-tertiary);
+    }
+
+    .radar-time.checked-today {
+      color: var(--jade);
+      font-weight: 600;
+    }
+
+    /* Controls & Filters */
+    .controls-panel {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      box-shadow: 0 4px 16px rgba(24, 32, 43, 0.05);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .phase-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-muted);
+      color: var(--ink-secondary);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-chip:hover {
+      border-color: var(--cobalt);
+      color: var(--ink);
+    }
+
+    .tab-chip.active {
+      background: var(--surface-ink);
+      border-color: var(--surface-ink);
+      color: #ffffff;
+    }
+
+    .tab-chip .chip-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      margin-left: 4px;
+      opacity: 0.78;
+    }
+
+    .controls-row-2 {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .search-input {
+      flex: 1 1 220px;
+      min-width: 180px;
+      padding: 7px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface-muted);
+      color: var(--ink);
+    }
+
+    .search-input:focus,
+    .filter-select:focus,
+    .note-input:focus,
+    .modal-field input:focus,
+    .modal-field select:focus,
+    .modal-field textarea:focus {
+      outline: 2px solid rgba(28, 77, 125, 0.25);
+      border-color: var(--cobalt);
+      background: #ffffff;
+    }
+
+    .filter-select {
+      padding: 7px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface-muted);
+      color: var(--ink);
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .view-toggle button {
+      border: none;
+      background: var(--surface-muted);
+      color: var(--ink-secondary);
+      padding: 6px 11px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .view-toggle button.active {
+      background: var(--cobalt);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .result-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin: 16px 2px 12px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .entry-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+      position: relative;
+    }
+
+    .entry-card:hover {
+      border-color: #b6c4d4;
+    }
+
+    .entry-card.is-urgent {
+      border-left: 4px solid var(--vermilion);
+    }
+
+    .entry-card.is-applied {
+      border-left: 4px solid var(--jade);
+      background: #fbfdfb;
+    }
+
+    .entry-card.is-skipped {
+      opacity: 0.62;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .card-title-wrap {
+      min-width: 0;
+    }
+
+    .card-name {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .card-sub {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.5;
+      white-space: nowrap;
+    }
+
+    .badge-urgent {
+      background: var(--vermilion-soft);
+      color: var(--vermilion);
+      border: 1px solid #f2c3bc;
+    }
+
+    .badge-open {
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
+      border: 1px solid #c5daf0;
+    }
+
+    .badge-upcoming {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid #efd3a6;
+    }
+
+    .badge-done {
+      background: var(--jade-soft);
+      color: var(--jade);
+      border: 1px solid #bce0d2;
+    }
+
+    .badge-neutral {
+      background: #f0eee8;
+      color: var(--ink-secondary);
+      border: 1px solid var(--border);
+      font-weight: 500;
+    }
+
+    .badge-mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-summary {
+      font-size: 13px;
+      color: #2f3845;
+      margin: 0;
+    }
+
+    .fit-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .fit-box strong {
+      color: var(--ink);
+    }
+
+    .fit-box.warn {
+      background: #fff9f2;
+      border-color: #f0d7b5;
+      color: #7d4a11;
+    }
+
+    .card-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .card-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      margin-top: auto;
+    }
+
+    .footer-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-select {
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .status-select[data-status="applied"] {
+      background: var(--jade-soft);
+      border-color: #9dd4be;
+      color: var(--jade);
+    }
+
+    .status-select[data-status="priority"] {
+      background: var(--vermilion-soft);
+      border-color: #ebb7b0;
+      color: var(--vermilion);
+    }
+
+    .status-select[data-status="checked"] {
+      background: var(--cobalt-soft);
+      border-color: #b7d2ed;
+      color: var(--cobalt);
+    }
+
+    .inspect-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-tertiary);
+    }
+
+    .note-area {
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    .note-input {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      border-radius: var(--radius-sm);
+      padding: 6px 9px;
+      font-size: 12px;
+      color: var(--ink);
+      resize: vertical;
+      min-height: 34px;
+    }
+
+    /* Table View */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 960px;
+    }
+
+    th {
+      text-align: left;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background: var(--surface-muted);
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      font-size: 13px;
+    }
+
+    tr:hover td {
+      background: #faf9f5;
+    }
+
+    tr.row-skipped td {
+      opacity: 0.58;
+    }
+
+    .table-unit-name {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .table-note-preview {
+      font-size: 11px;
+      color: var(--ink-secondary);
+      margin-top: 3px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 23, 33, 0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px 22px;
+    }
+
+    .modal-title {
+      margin: 0 0 14px;
+      font-family: var(--font-serif);
+      font-size: 19px;
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .modal-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .modal-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .modal-field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .modal-field input,
+    .modal-field select,
+    .modal-field textarea {
+      padding: 7px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface-muted);
+      color: var(--ink);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--surface-ink);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--ink-secondary);
+    }
+
+    @keyframes riseIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 1080px) {
+      .kpi-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .radar-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .page-shell {
+        padding: 14px 12px 48px;
+      }
+      .masthead {
+        padding: 18px 16px;
+      }
+      .masthead-title {
+        font-size: 21px;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .radar-grid {
+        grid-template-columns: 1fr;
+      }
+      .controls-panel {
+        position: static;
+      }
+      .modal-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="masthead">
+      <div class="masthead-top">
+        <div>
+          <div class="masthead-kicker">2026.12 - 2027.05 · BEIJING / TIANJIN / HEBEI PORTAL</div>
+          <h1 class="masthead-title">京津冀考公与国央企信息搜集统一入口</h1>
+          <div class="profile-strip">
+            <span class="profile-pill">2027届全日制硕士 · 对外经济贸易大学</span>
+            <span class="profile-pill">管理科学与工程（人工智能与数据科学）</span>
+            <span class="profile-pill">中共党员 · CET-6 511</span>
+            <span class="profile-pill">河北户籍 / 天津家庭 / 北京高校</span>
+            <span class="profile-pill" id="todayBadge">基准日期：加载中</span>
+          </div>
+        </div>
+        <div class="masthead-actions">
+          <button class="btn btn-vermilion" id="btnAddEntry" type="button">+ 添加新公告/单位</button>
+          <button class="btn btn-dark-ghost" id="btnExportMd" type="button">导出 Markdown</button>
+          <button class="btn btn-dark-ghost" id="btnExportJson" type="button">备份 JSON</button>
+          <button class="btn btn-dark-ghost" id="btnImportJson" type="button">导入备份</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none" />
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box kpi-urgent">
+          <div class="kpi-label">12月确定截止（急投）</div>
+          <div class="kpi-value" id="kpiUrgent">0</div>
+          <div class="kpi-sub">12月11日至27日陆续收口</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">总监控官方入口</div>
+          <div class="kpi-value" id="kpiTotal">0</div>
+          <div class="kpi-sub">覆盖京津冀及周边春招</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">重点盯防</div>
+          <div class="kpi-value" id="kpiPriority">0</div>
+          <div class="kpi-sub">已标星优先跟进单位</div>
+        </div>
+        <div class="kpi-box kpi-applied">
+          <div class="kpi-label">已完成投递</div>
+          <div class="kpi-value" id="kpiApplied">0</div>
+          <div class="kpi-sub">含网申/报名提交</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">7日内已巡检</div>
+          <div class="kpi-value" id="kpiInspected">0</div>
+          <div class="kpi-sub">防漏看新发公告</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="section-block" aria-label="每周必刷权威总入口">
+      <div class="section-head">
+        <div class="section-title-group">
+          <h2 class="section-title">每周必刷权威总站</h2>
+          <span class="section-desc">建议每周一、周四集中刷一遍这 8 个官方源，点“打开并打卡”自动记录巡检时间</span>
+        </div>
+        <button class="btn btn-sm" id="btnResetRadarToday" type="button">清空总站打卡</button>
+      </div>
+      <div class="radar-grid" id="radarGrid"></div>
+    </section>
+
+    <section class="controls-panel" aria-label="筛选与搜索">
+      <div class="controls-row">
+        <div class="phase-tabs" id="phaseTabs"></div>
+        <div class="view-toggle" role="group" aria-label="视图切换">
+          <button type="button" id="viewCardsBtn" class="active">卡片视图</button>
+          <button type="button" id="viewTableBtn">巡检表视图</button>
+        </div>
+      </div>
+      <div class="controls-row-2">
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="搜索单位、城市、岗位方向、备注（如：雄安、数科、AI、中行、运营商）"
+        />
+        <select id="categoryFilter" class="filter-select" aria-label="按类别筛选">
+          <option value="all">全部赛道</option>
+          <option value="gov">事业单位与选调</option>
+          <option value="bigbank">国有六大行与政策行</option>
+          <option value="fintech">金融科技与股份/城商行</option>
+          <option value="telecom">三大运营商</option>
+          <option value="energy">石油能源与电网</option>
+          <option value="xiongan_soe">雄安与京津冀国央企</option>
+          <option value="tobacco_data">烟草与数据央企</option>
+        </select>
+        <select id="regionFilter" class="filter-select" aria-label="按地区筛选">
+          <option value="all">全部地区</option>
+          <option value="北京">北京</option>
+          <option value="天津">天津</option>
+          <option value="河北">河北 / 雄安</option>
+          <option value="周边">含周边省份</option>
+        </select>
+        <select id="statusFilter" class="filter-select" aria-label="按跟进状态筛选">
+          <option value="all">全部状态</option>
+          <option value="unreviewed">未查看</option>
+          <option value="priority">重点盯</option>
+          <option value="checked">已核公告</option>
+          <option value="applied">已投递</option>
+          <option value="skipped">暂不考虑</option>
+        </select>
+        <button class="btn btn-sm" id="btnResetFilters" type="button">重置筛选</button>
+      </div>
+    </section>
+
+    <div class="result-meta">
+      <div id="resultSummary">正在加载入口列表...</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <button class="btn btn-sm" id="btnBatchOpen" type="button">批量打开当前前 5 个官网</button>
+        <button class="btn btn-sm" id="btnRestoreDefaults" type="button">恢复内置清单</button>
+      </div>
+    </div>
+
+    <main id="contentContainer"></main>
+  </div>
+
+  <!-- Add / Edit Modal -->
+  <div class="modal-backdrop" id="entryModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <h3 class="modal-title" id="modalTitle">添加新单位 / 招聘公告</h3>
+      <form id="entryForm">
+        <input type="hidden" id="editId" />
+        <div class="modal-grid">
+          <div class="modal-field full">
+            <label for="fName">单位 / 考试名称 *</label>
+            <input id="fName" required placeholder="例如：北京某某研究院 2027校园招聘" />
+          </div>
+          <div class="modal-field">
+            <label for="fPhase">时间阶段 *</label>
+            <select id="fPhase">
+              <option value="dec_fixed">12月确定截止</option>
+              <option value="dec_rolling">12月滚动/长周期</option>
+              <option value="jan_feb">12月底至2月预热</option>
+              <option value="mar_apr">3月至4月春招主战场</option>
+            </select>
+          </div>
+          <div class="modal-field">
+            <label for="fCategory">赛道类别 *</label>
+            <select id="fCategory">
+              <option value="gov">事业单位与选调</option>
+              <option value="bigbank">国有六大行与政策行</option>
+              <option value="fintech">金融科技与股份/城商行</option>
+              <option value="telecom">三大运营商</option>
+              <option value="energy">石油能源与电网</option>
+              <option value="xiongan_soe">雄安与京津冀国央企</option>
+              <option value="tobacco_data">烟草与数据央企</option>
+            </select>
+          </div>
+          <div class="modal-field">
+            <label for="fDeadline">截止日期（YYYY-MM-DD，可留空）</label>
+            <input id="fDeadline" type="date" />
+          </div>
+          <div class="modal-field">
+            <label for="fWindowLabel">时间窗口说明 *</label>
+            <input id="fWindowLabel" required placeholder="例如：12月20日截止 / 预计3月中旬" />
+          </div>
+          <div class="modal-field">
+            <label for="fCities">工作地点（逗号分隔）*</label>
+            <input id="fCities" required placeholder="北京, 天津, 河北" />
+          </div>
+          <div class="modal-field">
+            <label for="fRegions">所属地域标签（用于筛选）</label>
+            <input id="fRegions" placeholder="北京,天津,河北,周边" />
+          </div>
+          <div class="modal-field full">
+            <label for="fUrl">官方报名 / 招聘主入口 URL *</label>
+            <input id="fUrl" type="url" required placeholder="https://..." />
+          </div>
+          <div class="modal-field full">
+            <label for="fAltUrl">备用官网 / 公告页 URL（选填）</label>
+            <input id="fAltUrl" type="url" placeholder="https://..." />
+          </div>
+          <div class="modal-field full">
+            <label for="fSummary">岗位与招录要点</label>
+            <textarea id="fSummary" rows="2" placeholder="简述岗位方向、招录人数、志愿上限等"></textarea>
+          </div>
+          <div class="modal-field full">
+            <label for="fFitTip">适配与核查提示</label>
+            <textarea id="fFitTip" rows="2" placeholder="例如：核对管理科学与工程专业口径、六级要求等"></textarea>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn" id="btnCancelModal">取消</button>
+          <button type="submit" class="btn btn-primary">保存条目</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY_STATE = "jjj_gov_soe_portal_state_v1";
+      const STORAGE_KEY_CUSTOM = "jjj_gov_soe_portal_custom_v1";
+      const STORAGE_KEY_RADAR = "jjj_gov_soe_portal_radar_v1";
+
+      const WEEKLY_RADAR = [
+        {
+          id: "radar_mohrss",
+          name: "中央和国家机关事业单位公开招聘平台",
+          scope: "在京部委直属事业单位、国家数据局直属单位",
+          url: "https://www.sydwgkzp.cn",
+          freq: "每周一、四必刷"
+        },
+        {
+          id: "radar_bjrsj",
+          name: "北京市人社局 · 事业单位公开招聘",
+          scope: "北京各区及市属事业单位全年滚动公告",
+          url: "https://rsj.beijing.gov.cn",
+          freq: "每周必刷"
+        },
+        {
+          id: "radar_hebpta",
+          name: "河北省人事考试网",
+          scope: "河北定向选调、2027河北省考、河北事业单位联考",
+          url: "https://www.hebpta.com.cn",
+          freq: "12月底至2月重点盯"
+        },
+        {
+          id: "radar_hebdj",
+          name: "河北党建网",
+          scope: "河北定向选调生首发公告及省直单位招录",
+          url: "http://www.hebdj.gov.cn",
+          freq: "12月下旬高频盯"
+        },
+        {
+          id: "radar_ixahr",
+          name: "雄才网（雄安新区官方引才平台）",
+          scope: "雄安疏解央企、新区国企、科研院所与AI数据岗",
+          url: "https://www.ixahr.com/",
+          freq: "每周必刷"
+        },
+        {
+          id: "radar_iguopin",
+          name: "国聘网（央国企官方联合校招平台）",
+          scope: "雄安集团、国家数据集团、国家电投、中国煤科等",
+          url: "https://www.iguopin.com/",
+          freq: "每周必刷"
+        },
+        {
+          id: "radar_tobacco",
+          name: "国家烟草专卖局官网 · 人才招聘",
+          scope: "京津冀及周边省烟草专卖局、中烟工业补录与春招",
+          url: "http://www.tobacco.gov.cn/",
+          freq: "1月至5月重点盯"
+        },
+        {
+          id: "radar_uibe",
+          name: "对外经济贸易大学就业信息网",
+          scope: "定向选调生校内通知、进校宣讲与专属网申通道",
+          url: "https://career.uibe.edu.cn/",
+          freq: "每周必刷"
+        }
+      ];
+
+      const DEFAULT_ENTRIES = [
+        /* ===== 12月确定截止 ===== */
+        {
+          id: "xiongan_hitech",
+          name: "雄安高新区建设发展有限公司（含雄安航天卫星超级工厂）",
+          phase: "dec_fixed",
+          category: "xiongan_soe",
+          deadline: "2026-12-11",
+          windowLabel: "2026-12-11 报名截止",
+          cities: "河北雄安",
+          regions: ["河北"],
+          url: "https://www.ixahr.com/",
+          urlLabel: "雄才网报名入口",
+          altUrl: "https://www.baidu.com/s?wd=%E9%9B%84%E5%AE%89%E9%AB%98%E6%96%B0%E5%8C%BA%E5%BB%BA%E8%AE%BE%E5%8F%91%E5%B1%95%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8+2026%E5%B9%B412%E6%9C%88%E6%8B%9B%E8%81%98",
+          altLabel: "检索最新公告",
+          summary: "2026年12月公开招聘32人，涵盖雄安高新区建发、雄安航天卫星超级工厂、雄安高新商业发展三家单位。",
+          fitTip: "河北生源区位友好；登录雄才网按“雄安高新区建设发展”定位岗位表，确认是否收2027应届生及信息化/管理岗要求。",
+          warn: true
+        },
+        {
+          id: "xiongan_group",
+          name: "中国雄安集团有限公司 2027年度校园招聘",
+          phase: "dec_fixed",
+          category: "xiongan_soe",
+          deadline: "2026-12-12",
+          windowLabel: "2026-12-12 报名截止",
+          cities: "河北雄安",
+          regions: ["河北"],
+          url: "https://chinaxiongangroup.iguopin.com/jobCampus",
+          urlLabel: "国聘雄安校招专区",
+          altUrl: "https://www.ixahr.com/",
+          altLabel: "雄才网同步查",
+          summary: "“管培生”计划（含数智化类、投资类）与“铁军雄才”计划（含数智化类、研发类、运营管理类），要求硕士研究生及以上。",
+          fitTip: "高度契合你的硕士学历与AI/数据科学方向，但每人限报1个岗位且提交后不可随意修改，投前务必看清具体岗位专业明细。",
+          warn: true
+        },
+        {
+          id: "icfcc_2027",
+          name: "中国金融电子化集团有限公司（央行旗下）2027校招",
+          phase: "dec_fixed",
+          category: "fintech",
+          deadline: "2026-12-14",
+          windowLabel: "2026-12-14 18:00 截止",
+          cities: "北京（部分子公司含京外）",
+          regions: ["北京"],
+          url: "https://icfcc.zhiye.com",
+          urlLabel: "中国金电招聘官网",
+          altUrl: "https://www.icfcc.com/",
+          altLabel: "集团官网公告",
+          summary: "央行金融数字基础设施运营机构，2027校招设应用开发、系统开发、安全技术、安全评估、标准实施、研究等6类岗共16人，12月中旬线上测试。",
+          fitTip: "2027应届无社保记录完全符合；可重点核查“研究岗 / 标准实施岗 / 应用开发岗”是否认可管理科学与工程（人工智能与数据科学方向）。",
+          warn: false
+        },
+        {
+          id: "guoxin_dev",
+          name: "北京国新发展投资管理有限公司 2026年12月招聘",
+          phase: "dec_fixed",
+          category: "xiongan_soe",
+          deadline: "2026-12-14",
+          windowLabel: "原定 12-14 截止（先核状态）",
+          cities: "北京",
+          regions: ["北京"],
+          url: "https://www.iguopin.com/",
+          urlLabel: "国聘网检索入口",
+          altUrl: "https://www.baidu.com/s?wd=%E5%8C%97%E4%BA%AC%E5%9B%BD%E6%96%B0%E5%8F%91%E5%B1%95%E6%8A%95%E8%B5%84%E7%AE%A1%E7%90%86%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8+2026%E5%B9%B412%E6%9C%88%E6%8B%9B%E8%81%98",
+          altLabel: "核查公告状态",
+          summary: "中国国新旗下直投平台，原公告招4人；12月2日部分转载渠道显示状态变动，投前需先确认官网是否仍开放及是否接收应届生。",
+          fitTip: "风险提示：该批次规模小且偏社招/投资口，如确认已下线或限工作年限可直接标为“暂不考虑”。",
+          warn: true
+        },
+        {
+          id: "unionpay_2027",
+          name: "中国银联 2027年度校园招聘",
+          phase: "dec_fixed",
+          category: "fintech",
+          deadline: "2026-12-16",
+          windowLabel: "2026-12-16 24:00 截止",
+          cities: "北京、上海、京津冀及各省分公司",
+          regions: ["北京", "天津", "河北", "周边"],
+          url: "https://join.unionpay.com",
+          urlLabel: "银联官方网申系统",
+          altUrl: "https://www.baidu.com/s?wd=%E4%B8%AD%E5%9B%BD%E9%93%B6%E8%81%94+2027%E5%B9%B4%E5%BA%A6%E6%A0%A1%E5%9B%AD%E6%8B%9B%E8%81%98%E5%85%AC%E5%91%8A",
+          altLabel: "查看岗位说明",
+          summary: "央行批准的银行卡清算机构，共10大类岗位、招132人，含业务与产品类、技术开发类、分公司技术与运营类等，每人限报2岗。",
+          fitTip: "提交岗位申请后个人资料不可修改；建议优先看北京/天津/河北分公司的“技术与运营类”或“业务与产品类”。",
+          warn: false
+        },
+        {
+          id: "zhongban_2027",
+          name: "中央办公厅所属事业单位 2027年度公开招聘",
+          phase: "dec_fixed",
+          category: "gov",
+          deadline: "2026-12-18",
+          windowLabel: "2026-12-18 17:00 截止",
+          cities: "北京",
+          regions: ["北京"],
+          url: "https://www.sydwgkzp.cn/bgt/index.html#/home",
+          urlLabel: "中办专属报名入口",
+          altUrl: "https://www.sydwgkzp.cn",
+          altLabel: "人社部总平台",
+          summary: "面向2027届高校应届毕业生公开招聘10人，中央级在京事业编制。",
+          fitTip: "你具备中共党员身份，极具政治素养加分；进入系统后逐一核对10个岗位的专业代码、京籍/非京籍落户指标与成绩要求。",
+          warn: false
+        },
+        {
+          id: "bank_tianjin_2027",
+          name: "天津银行 2027年度校园招聘",
+          phase: "dec_fixed",
+          category: "fintech",
+          deadline: "2026-12-27",
+          windowLabel: "2026-12-27 24:00 截止",
+          cities: "天津总行及全区、北京、石家庄、唐山、保定、山东",
+          regions: ["天津", "北京", "河北", "周边"],
+          url: "https://bankoftianjin.zhaopin.com/",
+          urlLabel: "天津银行网申入口",
+          altUrl: "https://www.bankoftianjin.com/",
+          altLabel: "银行官网",
+          summary: "总行业务管理方向与信息科技方向均要求硕士及以上（地点天津）；分支机构覆盖天津、北京、石家庄、唐山、保定及山东多地。",
+          fitTip: "高匹配重点项！总行信息科技方向明确点名“具备人工智能、数据科学专业背景优先”，且工作地就在你家所在城市天津；网申需提前准备学信网学籍/学历验证报告。",
+          warn: false
+        },
+
+        /* ===== 12月滚动 / 长周期 ===== */
+        {
+          id: "xiongan_scipark",
+          name: "雄安科学园发展集团有限公司 2027管培生校招",
+          phase: "dec_rolling",
+          category: "xiongan_soe",
+          deadline: "",
+          windowLabel: "11月27日起，招满即止",
+          cities: "河北雄安",
+          regions: ["河北"],
+          url: "https://www.iguopin.com/company/jobs?id=225702996548256980",
+          urlLabel: "国聘直达职位页",
+          altUrl: "https://www.ixahr.com/",
+          altLabel: "雄才网",
+          summary: "招16名管培生，要求硕士及以上，下属含雄安人工智能教育科技有限公司、科技服务、创投管理等，覆盖科技研发、产业运营、技术经理人等方向。",
+          fitTip: "明确标注“中共党员优先”、转正可申领雄才卡，每人限报1岗，建议尽早投递防提前招满。",
+          warn: false
+        },
+        {
+          id: "xxcig_2027",
+          name: "新兴际华集团有限公司 2027年度校园招聘",
+          phase: "dec_rolling",
+          category: "xiongan_soe",
+          deadline: "",
+          windowLabel: "12月滚动开放（部分招满即止）",
+          cities: "北京、天津、石家庄、邯郸、武安、沧州等",
+          regions: ["北京", "天津", "河北", "周边"],
+          url: "https://www.iguopin.com/",
+          urlLabel: "国聘网搜“新兴际华集团”",
+          altUrl: "https://www.baidu.com/s?wd=%E6%96%B0%E5%85%B4%E9%99%85%E5%8D%8E%E9%9B%86%E5%9B%A2+2027%E5%B9%B4%E5%BA%A6%E6%A0%A1%E5%9B%AD%E6%8B%9B%E8%81%98%E5%B2%97%E4%BD%8D%E8%A1%A8",
+          altLabel: "查找附件岗位表",
+          summary: "国资委监管央企，计划招460余人、170余岗，覆盖科技研发、电气与信息（AI/大数据）、经管职能等，京津冀岗位密集。",
+          fitTip: "公告要求下载附件岗位表按各子公司邮箱投递，或同步在国聘网搜索“新兴际华集团”网申。",
+          warn: false
+        },
+        {
+          id: "ccteg_2027",
+          name: "中国煤炭科工集团（中国煤科）2027全球校招",
+          phase: "dec_rolling",
+          category: "xiongan_soe",
+          deadline: "",
+          windowLabel: "11月24日起，招满即止",
+          cities: "北京、天津、雄安、唐山、保定、太原、呼和浩特",
+          regions: ["北京", "天津", "河北", "周边"],
+          url: "https://cctegjob.iguopin.com/campus",
+          urlLabel: "中国煤科国聘校招页",
+          altUrl: "https://www.ccteg.cn/",
+          altLabel: "集团官网",
+          summary: "科研型央企集团，京津冀及晋蒙科研院所多，需求专业包含系统科学与工程、计算机/电子信息类及管理学相关方向。",
+          fitTip: "重点筛煤科总院、天地科技、北京/唐山/太原研究院的数字化、AI应用与信息化项目管理岗。",
+          warn: false
+        },
+        {
+          id: "cccc_yhj_2027",
+          name: "中交第一航务工程局（中交一航局）2027校招",
+          phase: "dec_rolling",
+          category: "xiongan_soe",
+          deadline: "",
+          windowLabel: "12月滚动开放",
+          cities: "天津、秦皇岛、大连、青岛、郑州等",
+          regions: ["天津", "河北", "周边"],
+          url: "https://zhaopin.ccccltd.cn/",
+          urlLabel: "中国交建招聘平台",
+          altUrl: "https://www.iguopin.com/",
+          altLabel: "国聘中交专区",
+          summary: "总部在天津的央企工程局，中交招聘平台可按单位筛选“中交一航局”及其在津/冀/鲁/豫/辽子公司。",
+          fitTip: "注意区分工程一线岗与总部/数智化/企业管理岗，优先筛选无需长期工地驻场的数字化或综合管理岗。",
+          warn: false
+        },
+        {
+          id: "cr_beijing_2027",
+          name: "中国铁路北京局集团有限公司 2027校招公告（一）",
+          phase: "dec_rolling",
+          category: "xiongan_soe",
+          deadline: "2027-04-15",
+          windowLabel: "2026-11-17 至 2027-04-15",
+          cities: "北京、天津、石家庄、唐山、保定、衡水等河北多地",
+          regions: ["北京", "天津", "河北"],
+          url: "https://rczp.china-railway.com.cn",
+          urlLabel: "中国铁路人才招聘网",
+          altUrl: "https://www.baidu.com/s?wd=%E4%B8%AD%E5%9B%BD%E9%93%81%E8%B7%AF%E5%8C%97%E4%BA%AC%E5%B1%80+2027%E5%B9%B4%E5%BA%A6%E6%8B%9B%E8%81%98%E9%AB%98%E6%A0%A1%E6%AF%95%E4%B8%9A%E7%94%9F%E5%85%AC%E5%91%8A",
+          altLabel: "查公告详情",
+          summary: "本批次招894人，覆盖京津冀铁路沿线站段与信息技术/运营管理相关岗位。",
+          fitTip: "尾字母 B 类岗位不限京籍（要求2027届本科及以上+英语四级425以上），长窗口期可先筛选专业代码完全匹配的岗位再报。",
+          warn: false
+        },
+        {
+          id: "bj_sydw_rolling",
+          name: "北京各区及在京中央部委直属事业单位（滚动监测）",
+          phase: "dec_rolling",
+          category: "gov",
+          deadline: "",
+          windowLabel: "全年分批滚动发布",
+          cities: "北京",
+          regions: ["北京"],
+          url: "https://www.sydwgkzp.cn",
+          urlLabel: "人社部中央事业单位平台",
+          altUrl: "https://rsj.beijing.gov.cn",
+          altLabel: "北京市人社局招聘栏",
+          summary: "各部委直属研究院/信息中心与北京各区事业单位全年不定期放岗，2026年12月至2027年5月为应届生密集期。",
+          fitTip: "重点筛“信息中心 / 数据中心 / 研究中心”且面向非京籍应届硕士（带落户指标）的岗位，每周至少巡检1次。",
+          warn: false
+        },
+
+        /* ===== 12月底 - 2月预热 ===== */
+        {
+          id: "hebei_xuandiao_2027",
+          name: "2027年度河北省定向选调生",
+          phase: "jan_feb",
+          category: "gov",
+          deadline: "",
+          windowLabel: "预计 2026年12月底发公告",
+          cities: "石家庄、雄安新区、河北各地市及县直",
+          regions: ["河北"],
+          url: "https://www.hebpta.com.cn",
+          urlLabel: "河北省人事考试网",
+          altUrl: "http://www.hebdj.gov.cn",
+          altLabel: "河北党建网",
+          summary: "定向即定岗，覆盖河北省直、市直、雄安新区及县直行政编制，笔试常考《综合能力测试》。",
+          fitTip: "超级重点！对外经济贸易大学往年在河北定向选调高校名单内，且你具备中共党员+硕士+河北户籍优势，12月中下旬起紧盯贸大就业网和“河北选调”公众号。",
+          warn: false
+        },
+        {
+          id: "hebei_sydw_2027",
+          name: "2027上半年河北省事业单位统一联考",
+          phase: "jan_feb",
+          category: "gov",
+          deadline: "",
+          windowLabel: "预计 2027年2月上中旬报名",
+          cities: "省直、石家庄、衡水、保定、廊坊、雄安等",
+          regions: ["河北"],
+          url: "https://www.hebpta.com.cn",
+          urlLabel: "河北省人事考试网",
+          altUrl: "https://rst.hebei.gov.cn",
+          altLabel: "河北省人社厅官网",
+          summary: "河北省直及各地市大规模事业编联考，岗位覆盖管理类、计算机/信息化类及综合类。",
+          fitTip: "可与2027河北省考同步备考《职测/行测》，衡水/石家庄/廊坊/保定等岗位对本省户籍与应届硕士非常友好。",
+          warn: false
+        },
+        {
+          id: "spic_2027_spring",
+          name: "国家电投（含电投数科 / 天津电力等）2027春招",
+          phase: "jan_feb",
+          category: "energy",
+          deadline: "",
+          windowLabel: "预计 2027年1月底起陆续启动",
+          cities: "北京、天津、河北、山西、山东等",
+          regions: ["北京", "天津", "河北", "周边"],
+          url: "https://spic2027.iguopin.com",
+          urlLabel: "国家电投国聘专场",
+          altUrl: "https://www.spic.com.cn/",
+          altLabel: "集团官网",
+          summary: "五大发电央企之一，旗下国家电投数字科技有限公司（电投数科）及京津冀二级电力公司均有数字化、AI与综合管理需求。",
+          fitTip: "秋招刚于11月30日结束，1月底至春季盯二级单位补录与春招，集团统一笔试考企业认知+行测。",
+          warn: false
+        },
+        {
+          id: "cmb_2027_spring",
+          name: "招商银行 2027春季校园招聘（京津冀分行）",
+          phase: "jan_feb",
+          category: "fintech",
+          deadline: "",
+          windowLabel: "预计 2027年2月率先启动",
+          cities: "北京、天津、石家庄、太原、济南等",
+          regions: ["北京", "天津", "河北", "周边"],
+          url: "https://career.cmbchina.com",
+          urlLabel: "招商银行官方招聘网",
+          altUrl: "https://www.cmbchina.com/",
+          altLabel: "招行官网",
+          summary: "股份制银行春招领跑者，含FinTech金融科技、数据分析、产品与综合管培方向，部分分行冬季/2月即提前放岗。",
+          fitTip: "2月起每周登录查看北京分行、天津分行、石家庄分行及总行数字金融/数据科技类补录。",
+          warn: false
+        },
+        {
+          id: "cib_2027_spring",
+          name: "兴业银行 2027春季校园招聘（含兴业数金）",
+          phase: "jan_feb",
+          category: "fintech",
+          deadline: "",
+          windowLabel: "预计 2027年2月至3月启动",
+          cities: "北京、天津、石家庄及周边省会",
+          regions: ["北京", "天津", "河北", "周边"],
+          url: "https://job.cib.com.cn/",
+          urlLabel: "兴业银行招聘官网",
+          altUrl: "https://www.cib.com.cn/",
+          altLabel: "兴业银行官网",
+          summary: "每人可报3家机构（总行/分行/子公司），含FinTech管培生（产品、数据、风控、平台）和综合方向。",
+          fitTip: "你六级511分满足总行/分行425分门槛，可重点投北京分行、天津分行及数字化相关岗位。",
+          warn: false
+        },
+        {
+          id: "sgcc_2027_b23",
+          name: "国家电网 2027年第二批 & 第三批招聘",
+          phase: "jan_feb",
+          category: "energy",
+          deadline: "",
+          windowLabel: "二批预计2月下旬公告；三批预计4月下旬",
+          cities: "北京、天津、冀北、河北南网、山东、山西、蒙东",
+          regions: ["北京", "天津", "河北", "周边"],
+          url: "https://zhaopin.sgcc.com.cn",
+          urlLabel: "国家电网招聘平台",
+          altUrl: "https://www.sgcc.com.cn/",
+          altLabel: "国网官网",
+          summary: "二批预计3至4月笔试，三批预计5月笔试；含各省电力公司补录及国网信通产业集团、国网数科（雄安金科）等产业单位。",
+          fitTip: "管理科学与工程一般归属管理类或部分单位计算机/通信相近口径，务必在二批公告后核查目标省公司（冀北/河北/天津/北京）及产业单位的专业对照表。",
+          warn: false
+        },
+
+        /* ===== 3月至4月春招主战场：国有六大行 ===== */
+        {
+          id: "boc_2027_spring",
+          name: "中国银行 2027春季校园招聘",
+          phase: "mar_apr",
+          category: "bigbank",
+          deadline: "",
+          windowLabel: "预计 2027年3月3日至18日",
+          cities: "北京（总行直属/软件中心/数资中心）、天津、河北及周边",
+          regions: ["北京", "天津", "河北", "周边"],
+          url: "https://www.boc.cn/aboutboc/bi4/",
+          urlLabel: "中行官方招聘公告栏",
+          altUrl: "https://campus.chinahr.com/",
+          altLabel: "中华英才网网申通道",
+          summary: "六大行春招通常最早启动；在京总行直属机构含软件中心、数据资产运营中心、银行卡中心、信息科技运营中心等。",
+          fitTip: "重点瞄准在京“数据资产运营中心/信息科技岗”以及北京、天津、河北分行。",
+          warn: false
+        },
+        {
+          id: "icbc_2027_spring",
+          name: "中国工商银行 2027春季校园招聘",
+          phase: "mar_apr",
+          category: "bigbank",
+          deadline: "",
+          windowLabel: "预计 2027年3月12日至28日",
+          cities: "北京（数据中心/软开/北分）、天津、河北及周边",
+          regions: ["北京", "天津", "河北", "周边"],
+          url: "https://job.icbc.com.cn",
+          urlLabel: "工行统一招聘官网",
+          altUrl: "https://www.icbc.com.cn/",
+          altLabel: "工行官网",
+          summary: "覆盖一级分行、数据中心（北京）、软件开发中心及综合化子公司，通常支持填报多个机构志愿。",
+          fitTip: "重点看北京数据中心“科技菁英”及京津冀分行科技/管培岗，下载岗位参考表核验管理科学与工程专业归属。",
+          warn: false
+        },
+        {
+          id: "abc_2027_spring",
+          name: "中国农业银行 2027春季校园招聘",
+          phase: "mar_apr",
+          category: "bigbank",
+          deadline: "",
+          windowLabel: "预计 2027年3月12日至28日",
+          cities: "北京（研发中心/数据中心/北分）、天津、河北及周边",
+          regions: ["北京", "天津", "河北", "周边"],
+          url: "https://career.abchina.com.cn",
+          urlLabel: "农行官方招聘网",
+          altUrl: "https://www.abchina.com/",
+          altLabel: "农行官网",
+          summary: "总行研发中心、数据中心及京津冀/周边省分行春招补录，含科技、数据分析、综合管理类。",
+          fitTip: "农行科技岗和管培岗对理工及管理科学与工程复合背景友好，注意提前核对各分行笔试时间冲突。",
+          warn: false
+        },
+        {
+          id: "ccb_2027_spring",
+          name: "中国建设银行 2027春季校园招聘",
+          phase: "mar_apr",
+          category: "bigbank",
+          deadline: "",
+          windowLabel: "预计 2027年3月12日至4月3日",
+          cities: "北京（建信金科/北分）、天津、河北、辽宁、内蒙古等",
+          regions: ["北京", "天津", "河北", "周边"],
+          url: "http://job.ccb.com",
+          urlLabel: "建行诚聘英才官网",
+          altUrl: "https://www.ccb.com/",
+          altLabel: "建行官网",
+          summary: "每位应聘者最多可填报2个志愿，覆盖京津冀及周边省分行和建信金融科技等直属机构。",
+          fitTip: "关注北京/天津/河北分行“科技类专项人才”与综合营销/管培岗，截止前最多可修改2次志愿。",
+          warn: false
+        },
+        {
+          id: "bankcomm_2027_spring",
+          name: "交通银行 2027春季校园招聘",
+          phase: "mar_apr",
+          category: "bigbank",
+          deadline: "",
+          windowLabel: "预计 2027年3月15日至4月14日",
+          cities: "北京、天津、河北、山东、山西等省直分行",
+          regions: ["北京", "天津", "河北", "周边"],
+          url: "https://job.bankcomm.com",
+          urlLabel: "交行官方招聘网",
+          altUrl: "https://www.bankcomm.com/",
+          altLabel: "交行官网",
+          summary: "六大行中网申窗口相对较宽，设金融“五篇大文章”方向、金融科技方向、金科储备生等，IT/数理/经管优先。",
+          fitTip: "总行、省直分行、子公司三类志愿名额分算，可同时布局北京分行与天津/河北分行。",
+          warn: false
+        },
+        {
+          id: "psbc_2027_spring",
+          name: "中国邮政储蓄银行 2027春季校园招聘",
+          phase: "mar_apr",
+          category: "bigbank",
+          deadline: "",
+          windowLabel: "预计 2027年3月初起分省启动",
+          cities: "北京（总行/北分/中邮信科）、天津、河北及周边",
+          regions: ["北京", "天津", "河北", "周边"],
+          url: "https://psbc2027.zhaopin.com",
+          urlLabel: "邮储银行校招专区",
+          altUrl: "https://www.psbc.com/",
+          altLabel: "邮储官网",
+          summary: "各省分行与金融科技条线分批启动春招，岗位覆盖科技研发、数据分析、综合管理及网点管培。",
+          fitTip: "邮储分省时间不完全统一，3月初起每周盯紧北京、天津、河北三省分行公告。",
+          warn: false
+        },
+
+        /* ===== 政策性银行 ===== */
+        {
+          id: "cdb_2027_spring",
+          name: "国家开发银行 2027春季校园招聘 / 补录",
+          phase: "mar_apr",
+          category: "bigbank",
+          deadline: "",
+          windowLabel: "预计 2027年2月中旬至3月",
+          cities: "北京总行及北分、天津、河北、周边省分行",
+          regions: ["北京", "天津", "河北", "周边"],
+          url: "https://www.cdb.com.cn",
+          urlLabel: "国开行官网公告栏",
+          altUrl: "https://cdb2027.zhaopin.com",
+          altLabel: "国开行网申系统",
+          summary: "直属国务院的国有开发性金融机构，岗位含产业投融（项目评审、数据分析挖掘）与信息科技方向。",
+          fitTip: "政策性银行春招批次短、竞争高，2月中旬起紧盯官网“信息公告-招聘公告”。",
+          warn: false
+        },
+        {
+          id: "eximbank_2027_spring",
+          name: "中国进出口银行 2027春季校园招聘 / 专项",
+          phase: "mar_apr",
+          category: "bigbank",
+          deadline: "",
+          windowLabel: "预计 2027年2月中旬至3月（专项至5月）",
+          cities: "北京总行及北分、河北分行、山东分行等",
+          regions: ["北京", "河北", "周边"],
+          url: "https://www.eximbank.gov.cn",
+          urlLabel: "进出口行官网人才招聘",
+          altUrl: "https://eximbank2027.iguopin.com",
+          altLabel: "国聘网申平台",
+          summary: "往年3月有北京分行春招、5月有总行系统开发专项校招；需求含信息科技类、理工及金融经济复合类、管理综合类。",
+          fitTip: "你六级511分满足450分高线要求，且贸大背景在进出口行认可度极高，务必重点盯防！",
+          warn: false
+        },
+        {
+          id: "adbc_2027_spring",
+          name: "中国农业发展银行 2027春季校园招聘 / 补录",
+          phase: "mar_apr",
+          category: "bigbank",
+          deadline: "",
+          windowLabel: "预计 2027年2月中旬至3月",
+          cities: "北京总行/金融科技中心、天津、河北及周边省分行",
+          regions: ["北京", "天津", "河北", "周边"],
+          url: "https://www.adbc.com.cn",
+          urlLabel: "农发行官网招聘栏",
+          altUrl: "https://campus.chinahr.com/pages/adbc2027/",
+          altLabel: "2027校招报名页",
+          summary: "明确招收“信息技术、人工智能、数据分析、数理统计、管理”等专业，总行与省行要求硕士+六级426分以上。",
+          fitTip: "你的学历、六级成绩与人工智能/数据专业完美契合总行金融科技中心与京津冀省行条件。",
+          warn: false
+        },
+
+        /* ===== 京津冀城商行 / 农商行 ===== */
+        {
+          id: "bob_2027_spring",
+          name: "北京银行 2027春季校园招聘",
+          phase: "mar_apr",
+          category: "fintech",
+          deadline: "",
+          windowLabel: "预计 2027年3月至4月",
+          cities: "北京总行及分行、天津、石家庄、济南、青岛等",
+          regions: ["北京", "天津", "河北", "周边"],
+          url: "https://bankofbeijing.zhiye.com",
+          urlLabel: "北京银行统一招聘平台",
+          altUrl: "https://www.bankofbeijing.com.cn/",
+          altLabel: "北京银行官网",
+          summary: "设“科技英才”（含AI开发、大数据应用与运营）及“金融英才”（数据分析、数字金融、产品研发），每人最多投3岗。",
+          fitTip: "鼓励理工科及复合背景报考，在京津冀及山东均设有分行，春招补录重点盯科技英才和数字金融方向。",
+          warn: false
+        },
+        {
+          id: "bjrcb_2027_spring",
+          name: "北京农商银行 2027春季校园招聘 / 补录",
+          phase: "mar_apr",
+          category: "fintech",
+          deadline: "",
+          windowLabel: "预计 2027年3月至4月",
+          cities: "北京（覆盖全市各区）",
+          regions: ["北京"],
+          url: "https://www.bjrcb.com",
+          urlLabel: "北京农商行官网招聘栏",
+          altUrl: "https://campus.chinahr.com/pages/bjrcbrczp/",
+          altLabel: "网申系统入口",
+          summary: "市属万亿级国资农商行，设“数智菁英培训生”与“金融科技培训生”（明确含大数据及人工智能方向、产品研发、数据管理，要求硕士）。",
+          fitTip: "进入官网“信息公开 > 人才招聘 > 校园招聘”查看春招或补录动态，注意核验非京籍硕士落户名额政策。",
+          warn: false
+        },
+        {
+          id: "hebbank_2027_spring",
+          name: "河北银行 2027春季校园招聘",
+          phase: "mar_apr",
+          category: "fintech",
+          deadline: "",
+          windowLabel: "预计 2027年3月至4月",
+          cities: "石家庄总行、河北11地市、天津、青岛",
+          regions: ["河北", "天津", "周边"],
+          url: "https://www.hebbank.com",
+          urlLabel: "河北银行官网人才招聘",
+          altUrl: "http://hebbank.zhiye.com",
+          altLabel: "北森招聘子站",
+          summary: "河北省唯一省属地方法人银行，在河北各地市及天津、青岛设13家分行级机构。",
+          fitTip: "兼顾河北生源与天津家庭两地选择，春季重点盯总行科技/数据及天津分行、石家庄分行岗位。",
+          warn: false
+        },
+        {
+          id: "trcbank_2027_spring",
+          name: "天津农商银行 2027春季校园招聘 / 补录",
+          phase: "mar_apr",
+          category: "fintech",
+          deadline: "",
+          windowLabel: "预计 2027年3月至4月",
+          cities: "天津",
+          regions: ["天津"],
+          url: "https://www.trcbank.com.cn",
+          urlLabel: "天津农商行官网招聘栏",
+          altUrl: "http://campus.51job.com/trcbank2027",
+          altLabel: "2027校招网申页",
+          summary: "天津本土网点最密的大型国资控股农商行，校招严格要求在校期间无社保缴纳记录（你完全符合）。",
+          fitTip: "进入官网“今日农商行 > 人才招聘 > 校园招聘”关注春季补录及总行信息科技/管培岗位。",
+          warn: false
+        },
+
+        /* ===== 三大运营商 ===== */
+        {
+          id: "cmcc_2027_spring",
+          name: "中国移动 2027春季校园招聘",
+          phase: "mar_apr",
+          category: "telecom",
+          deadline: "",
+          windowLabel: "预计 2027年2月底至3月启动，4至5月笔试",
+          cities: "北京（研究院/九天AI/北移）、天津、河北及周边省公司",
+          regions: ["北京", "天津", "河北", "周边"],
+          url: "https://job.10086.cn",
+          urlLabel: "中国移动官方招聘网",
+          altUrl: "https://xyzp.51job.com/zgyd/xz/",
+          altLabel: "校招专场备用页",
+          summary: "可同时投多个省公司和专业公司（研究院、云能力中心、信息技术中心、九天人工智能等），全集团统一在线行测+行业知识笔试。",
+          fitTip: "重点布局：北京公司、天津公司、河北公司、在京研究院与信息技术中心的大模型应用、AI产品、数据分析与政企解决方案岗。",
+          warn: false
+        },
+        {
+          id: "unicom_2027_spring",
+          name: "中国联通 2027春季校园招聘",
+          phase: "mar_apr",
+          category: "telecom",
+          deadline: "",
+          windowLabel: "预计 2027年2月底至3月启动，4至5月笔试",
+          cities: "北京（联通数科/研究院/北联）、天津、河北及周边省公司",
+          regions: ["北京", "天津", "河北", "周边"],
+          url: "https://www.chinaunicom.com",
+          urlLabel: "中国联通官网人力资源专区",
+          altUrl: "https://www.baidu.com/s?wd=%E4%B8%AD%E5%9B%BD%E8%81%94%E9%80%9A+2027%E6%98%A5%E5%AD%A3%E6%A0%A1%E5%9B%AD%E6%8B%9B%E8%81%98",
+          altLabel: "检索最新春招入口",
+          summary: "总部在北京，联通数字科技有限公司（联通数科）、联通研究院在京规模大，算力与AI专场岗位多。",
+          fitTip: "优先盯联通数科（北京）、联通研究院及京津冀省公司的AI产品、数据治理、解决方案与信息化管理岗。",
+          warn: false
+        },
+        {
+          id: "telecom_2027_spring",
+          name: "中国电信 2027春季校园招聘",
+          phase: "mar_apr",
+          category: "telecom",
+          deadline: "",
+          windowLabel: "预计 2027年2月底至3月启动，4至5月笔试",
+          cities: "北京（天翼云/AI研究院/北电）、天津、河北及周边省公司",
+          regions: ["北京", "天津", "河北", "周边"],
+          url: "https://job.chinatelecom.com.cn",
+          urlLabel: "中国电信官方校招网",
+          altUrl: "http://www.chinatelecom.com.cn/zp/",
+          altLabel: "电信集团招贤纳士",
+          summary: "覆盖研发、产数、产品、企业信息化、市场及综合支撑九大类；天翼云、中电信人工智能研究院总部均在北京。",
+          fitTip: "核查提醒：此前网申记录提示中国电信账号页面曾锁定错误出生日期，春招提交前务必核实并更正为本人真实出生日期。",
+          warn: true
+        },
+
+        /* ===== 三桶油与国家管网 ===== */
+        {
+          id: "cnpc_2027_spring",
+          name: "中国石油（中石油）2027春季招聘 / 补录",
+          phase: "mar_apr",
+          category: "energy",
+          deadline: "",
+          windowLabel: "预计 2027年3月至4月",
+          cities: "北京（昆仑数智/研究院）、天津（大港油田）、河北（华北油田/廊坊管道）",
+          regions: ["北京", "天津", "河北", "周边"],
+          url: "https://zhaopin.cnpc.com.cn",
+          urlLabel: "中石油统一招聘平台",
+          altUrl: "https://www.cnpc.com.cn/",
+          altLabel: "集团官网",
+          summary: "在京津冀拥有昆仑数智（北京）、大港油田（天津）、华北油田（河北任丘）、管道局（廊坊）及京津冀销售公司。",
+          fitTip: "六级511分满足中石油研究生425分外语硬线，春招优先筛昆仑数智、信息管理与经管/数据分析岗。",
+          warn: false
+        },
+        {
+          id: "sinopec_2027_spring",
+          name: "中国石化（中石化）2027春季招聘 / 补录",
+          phase: "mar_apr",
+          category: "energy",
+          deadline: "",
+          windowLabel: "预计 2027年3月至4月",
+          cities: "北京（石化盈科/燕山石化）、天津（天津石化）、河北、山东",
+          regions: ["北京", "天津", "河北", "周边"],
+          url: "http://job.sinopec.com",
+          urlLabel: "中石化人才招聘网",
+          altUrl: "http://www.sinopec.com/",
+          altLabel: "集团官网",
+          summary: "在京津冀及山东有石化盈科（IT数字化子公司）、燕山石化、天津石化、石家庄炼化、沧州炼化及胜利油田等单位。",
+          fitTip: "每人通常限报2家单位，春招重点盯石化盈科（北京）及京津冀子公司的信息化、数据运营与管理岗。",
+          warn: false
+        },
+        {
+          id: "cnooc_2027_spring",
+          name: "中国海油（中海油）2027春季招聘 / 补录",
+          phase: "mar_apr",
+          category: "energy",
+          deadline: "",
+          windowLabel: "预计 2027年3月至4月",
+          cities: "北京（总院/数智中心）、天津（渤海油田/塘沽基地）、河北",
+          regions: ["北京", "天津", "河北", "周边"],
+          url: "https://cnooc.zhaopin.com",
+          urlLabel: "中海油校园招聘网",
+          altUrl: "https://www.cnooc.com.cn/",
+          altLabel: "集团官网",
+          summary: "天津是中海油国内最大主力基地（渤海油田、海油工程、中海油服等），北京设有研究总院与数字化中心。",
+          fitTip: "天津家庭区位极度适配中海油天津板块！春招紧盯天津/北京的数智化、信息化、经管分析类补录。",
+          warn: false
+        },
+        {
+          id: "pipechina_2027_spring",
+          name: "国家管网集团 2027春季招聘 / 补录",
+          phase: "mar_apr",
+          category: "energy",
+          deadline: "",
+          windowLabel: "预计 2027年3月至4月",
+          cities: "北京总部、河北廊坊（研究总院/北方管道）、天津",
+          regions: ["北京", "天津", "河北", "周边"],
+          url: "https://zhaopin.pipechina.com.cn",
+          urlLabel: "国家管网招聘平台",
+          altUrl: "https://www.pipechina.com.cn/",
+          altLabel: "集团官网",
+          summary: "副部级央企，北京总部及河北廊坊基地（智网数科、研究总院、北方管道）岗位集中。",
+          fitTip: "重点盯国家管网“智网数科”及北京/廊坊/天津区域公司的信息化与数据管理类补录。",
+          warn: false
+        },
+
+        /* ===== 数据央企与烟草 ===== */
+        {
+          id: "cndg_2027_spring",
+          name: "国家数据集团有限公司（总部雄安）春招/补录盯防",
+          phase: "mar_apr",
+          category: "tobacco_data",
+          deadline: "",
+          windowLabel: "秋招11-30刚结束，重点盯2027春招/补录",
+          cities: "河北雄安（总部）、北京",
+          regions: ["河北", "北京"],
+          url: "https://cndg.iguopin.com/",
+          urlLabel: "国家数据集团国聘专区",
+          altUrl: "https://www.sydwgkzp.cn",
+          altLabel: "同步盯国家数据局直属事业编",
+          summary: "2026年10月新组建的国家级数据央企，秋招94个校招岗位覆盖研发、产品、解决方案、数据分析与治理，明确收管理学/AI/大数据专业。",
+          fitTip: "与你“人工智能与数据科学 + 字节/联想AI数据产品实习”契合度拉满！每隔两周刷一次国聘专区防漏掉补录/春招，同时留意国家数据局直属事业单位（去年5月有招）。",
+          warn: false
+        },
+        {
+          id: "tobacco_2027_spring",
+          name: "中国烟草 2027春季招聘 / 分省补录",
+          phase: "mar_apr",
+          category: "tobacco_data",
+          deadline: "",
+          windowLabel: "预计 2027年3月至5月",
+          cities: "京津冀及内蒙古、山西、山东、辽宁、河南",
+          regions: ["北京", "天津", "河北", "周边"],
+          url: "http://www.tobacco.gov.cn/",
+          urlLabel: "国家烟草专卖局官方总入口",
+          altUrl: "https://www.baidu.com/s?wd=%E4%B8%AD%E5%9B%BD%E7%83%9F%E8%8D%89+2027+%E6%8B%9B%E8%81%98%E5%85%AC%E5%91%8A",
+          altLabel: "检索各省最新烟草公告",
+          summary: "10月统一招考之后，3至5月通常迎来各省烟草专卖局及中烟工业公司另一波单独招聘或补录（如往年内蒙古烟草多在3月报名）。",
+          fitTip: "认准国家烟草专卖局官网“人才招聘”栏目；管理科学与工程可重点关注烟草信息中心、数据分析与综合管理岗。",
+          warn: false
+        }
+      ];
+
+      const PHASES = [
+        { id: "all", label: "全部入口" },
+        { id: "dec_fixed", label: "12月确定截止" },
+        { id: "dec_rolling", label: "12月滚动/长周期" },
+        { id: "jan_feb", label: "12月底至2月预热" },
+        { id: "mar_apr", label: "3月至4月春招主战场" }
+      ];
+
+      const CATEGORY_LABELS = {
+        gov: "事业单位与选调",
+        bigbank: "国有六大行与政策行",
+        fintech: "金融科技与股份/城商行",
+        telecom: "三大运营商",
+        energy: "石油能源与电网",
+        xiongan_soe: "雄安与京津冀国央企",
+        tobacco_data: "烟草与数据央企"
+      };
+
+      const STATUS_LABELS = {
+        unreviewed: "未查看",
+        priority: "重点盯",
+        checked: "已核公告",
+        applied: "已投递",
+        skipped: "暂不考虑"
+      };
+
+      const INITIAL_STATE = {
+        xiongan_group: { status: "priority", note: "", lastChecked: "" },
+        xiongan_scipark: { status: "priority", note: "", lastChecked: "" },
+        icfcc_2027: { status: "priority", note: "", lastChecked: "" },
+        unionpay_2027: { status: "priority", note: "", lastChecked: "" },
+        zhongban_2027: { status: "priority", note: "", lastChecked: "" },
+        bank_tianjin_2027: { status: "priority", note: "", lastChecked: "" },
+        hebei_xuandiao_2027: { status: "priority", note: "", lastChecked: "" },
+        cndg_2027_spring: { status: "priority", note: "", lastChecked: "" }
+      };
+
+      let userState = loadJson(STORAGE_KEY_STATE, INITIAL_STATE);
+      let customEntries = loadJson(STORAGE_KEY_CUSTOM, []);
+      let radarState = loadJson(STORAGE_KEY_RADAR, {});
+
+      let activePhase = "all";
+      let activeView = "cards";
+
+      function loadJson(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) return structuredClone(fallback);
+          return JSON.parse(raw);
+        } catch (err) {
+          return structuredClone(fallback);
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(userState));
+          localStorage.setItem(STORAGE_KEY_CUSTOM, JSON.stringify(customEntries));
+          localStorage.setItem(STORAGE_KEY_RADAR, JSON.stringify(radarState));
+        } catch (err) {
+          showToast("本地存储空间不足或受限，请及时导出 JSON 备份");
+        }
+      }
+
+      function getTodayDate() {
+        const now = new Date();
+        return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      }
+
+      function formatDateYmd(date) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, "0");
+        const d = String(date.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      }
+
+      function formatNowStamp() {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, "0");
+        const mm = String(now.getMinutes()).padStart(2, "0");
+        return `${formatDateYmd(now)} ${hh}:${mm}`;
+      }
+
+      function getDaysDiff(deadlineStr) {
+        if (!deadlineStr) return null;
+        const parts = deadlineStr.split("-").map(Number);
+        if (parts.length !== 3) return null;
+        const target = new Date(parts[0], parts[1] - 1, parts[2]);
+        const today = getTodayDate();
+        return Math.round((target.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+      }
+
+      function getAllEntries() {
+        const overrides = new Map(customEntries.filter(e => e._override).map(e => [e.id, e]));
+        const mergedDefaults = DEFAULT_ENTRIES.map(item => overrides.get(item.id) || item);
+        const added = customEntries.filter(e => !e._override);
+        return [...added, ...mergedDefaults];
+      }
+
+      function getEntryState(id) {
+        return userState[id] || { status: "unreviewed", note: "", lastChecked: "" };
+      }
+
+      function isCheckedWithinDays(stamp, days) {
+        if (!stamp) return false;
+        const datePart = stamp.split(" ")[0];
+        const parts = datePart.split("-").map(Number);
+        if (parts.length !== 3) return false;
+        const d = new Date(parts[0], parts[1] - 1, parts[2]);
+        const diff = (getTodayDate().getTime() - d.getTime()) / (1000 * 60 * 60 * 24);
+        return diff >= 0 && diff <= days;
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      function renderCountdownBadge(entry) {
+        const diff = getDaysDiff(entry.deadline);
+        if (diff === null) {
+          if (entry.phase === "dec_rolling") {
+            return `<span class="badge badge-open">${escapeHtml(entry.windowLabel)}</span>`;
+          }
+          return `<span class="badge badge-upcoming">${escapeHtml(entry.windowLabel)}</span>`;
+        }
+        if (diff < 0) {
+          return `<span class="badge badge-neutral badge-mono">已过 ${Math.abs(diff)} 天 · ${escapeHtml(entry.deadline)}</span>`;
+        }
+        if (diff === 0) {
+          return `<span class="badge badge-urgent badge-mono">今日截止 · ${escapeHtml(entry.deadline)}</span>`;
+        }
+        if (diff <= 14) {
+          return `<span class="badge badge-urgent badge-mono">剩 ${diff} 天 · ${escapeHtml(entry.deadline)}</span>`;
+        }
+        return `<span class="badge badge-open badge-mono">剩 ${diff} 天 · ${escapeHtml(entry.deadline)}</span>`;
+      }
+
+      function renderRadar() {
+        const grid = document.getElementById("radarGrid");
+        const todayStr = formatDateYmd(getTodayDate());
+        grid.innerHTML = WEEKLY_RADAR.map(item => {
+          const last = radarState[item.id] || "";
+          const isToday = last.startsWith(todayStr);
+          return `
+            <div class="radar-card">
+              <div>
+                <div class="radar-top">
+                  <div class="radar-name">${escapeHtml(item.name)}</div>
+                  <span class="badge badge-neutral">${escapeHtml(item.freq)}</span>
+                </div>
+                <div class="radar-scope">${escapeHtml(item.scope)}</div>
+              </div>
+              <div class="radar-bottom">
+                <span class="radar-time ${isToday ? "checked-today" : ""}">
+                  ${last ? `上次：${escapeHtml(last)}` : "尚未打卡"}
+                </span>
+                <a
+                  href="${escapeHtml(item.url)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-sm btn-primary"
+                  data-radar-open="${escapeHtml(item.id)}"
+                >打开并打卡</a>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        grid.querySelectorAll("[data-radar-open]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-radar-open");
+            radarState[id] = formatNowStamp();
+            saveState();
+            renderRadar();
+            showToast("已记录总站巡检时间");
+          });
+        });
+      }
+
+      function getFilteredEntries() {
+        const q = document.getElementById("searchInput").value.trim().toLowerCase();
+        const cat = document.getElementById("categoryFilter").value;
+        const region = document.getElementById("regionFilter").value;
+        const status = document.getElementById("statusFilter").value;
+
+        const all = getAllEntries();
+        return all.filter(entry => {
+          const st = getEntryState(entry.id);
+          if (activePhase !== "all" && entry.phase !== activePhase) return false;
+          if (cat !== "all" && entry.category !== cat) return false;
+          if (region !== "all" && !(entry.regions || []).includes(region)) return false;
+          if (status !== "all" && st.status !== status) return false;
+          if (q) {
+            const haystack = [
+              entry.name,
+              entry.cities,
+              entry.windowLabel,
+              entry.summary,
+              entry.fitTip,
+              CATEGORY_LABELS[entry.category] || "",
+              st.note || ""
+            ].join(" ").toLowerCase();
+            if (!haystack.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderKpis() {
+        const all = getAllEntries();
+        const urgentCount = all.filter(e => {
+          if (e.phase !== "dec_fixed") return false;
+          const st = getEntryState(e.id);
+          return st.status !== "applied" && st.status !== "skipped";
+        }).length;
+        const priorityCount = all.filter(e => getEntryState(e.id).status === "priority").length;
+        const appliedCount = all.filter(e => getEntryState(e.id).status === "applied").length;
+        const inspectedCount = all.filter(e => isCheckedWithinDays(getEntryState(e.id).lastChecked, 7)).length;
+
+        document.getElementById("kpiUrgent").textContent = String(urgentCount);
+        document.getElementById("kpiTotal").textContent = String(all.length);
+        document.getElementById("kpiPriority").textContent = String(priorityCount);
+        document.getElementById("kpiApplied").textContent = String(appliedCount);
+        document.getElementById("kpiInspected").textContent = String(inspectedCount);
+      }
+
+      function renderPhaseTabs() {
+        const all = getAllEntries();
+        const container = document.getElementById("phaseTabs");
+        container.innerHTML = PHASES.map(p => {
+          const count = p.id === "all" ? all.length : all.filter(e => e.phase === p.id).length;
+          return `
+            <button
+              type="button"
+              class="tab-chip ${activePhase === p.id ? "active" : ""}"
+              data-phase="${p.id}"
+            >${escapeHtml(p.label)}<span class="chip-count">${count}</span></button>
+          `;
+        }).join("");
+
+        container.querySelectorAll("[data-phase]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            activePhase = btn.getAttribute("data-phase");
+            renderAll();
+          });
+        });
+      }
+
+      function renderContent() {
+        const list = getFilteredEntries();
+        const total = getAllEntries().length;
+        document.getElementById("resultSummary").textContent =
+          `当前显示 ${list.length} / ${total} 个入口（已按时间紧迫度与京津冀优先排序）`;
+
+        const container = document.getElementById("contentContainer");
+        if (list.length === 0) {
+          container.innerHTML = `
+            <div class="empty-state">
+              没有符合当前筛选条件的入口。可以点击“重置筛选”或“+ 添加新公告/单位”。
+            </div>
+          `;
+          return;
+        }
+
+        if (activeView === "cards") {
+          renderCardsView(container, list);
+        } else {
+          renderTableView(container, list);
+        }
+      }
+
+      function renderCardsView(container, list) {
+        container.innerHTML = `<div class="cards-grid">${list.map(entry => {
+          const st = getEntryState(entry.id);
+          const diff = getDaysDiff(entry.deadline);
+          const isUrgent = entry.phase === "dec_fixed" && st.status !== "applied" && st.status !== "skipped" && (diff === null || diff >= 0);
+          const isCustom = customEntries.some(c => c.id === entry.id && !c._override);
+          const cardClasses = [
+            "entry-card",
+            isUrgent ? "is-urgent" : "",
+            st.status === "applied" ? "is-applied" : "",
+            st.status === "skipped" ? "is-skipped" : ""
+          ].filter(Boolean).join(" ");
+
+          return `
+            <article class="${cardClasses}" data-entry-id="${escapeHtml(entry.id)}">
+              <div class="card-header">
+                <div class="card-title-wrap">
+                  <h3 class="card-name">${escapeHtml(entry.name)}</h3>
+                  <div class="card-sub">地点：${escapeHtml(entry.cities)}</div>
+                </div>
+                <div class="badge-row">
+                  ${renderCountdownBadge(entry)}
+                </div>
+              </div>
+
+              <div class="badge-row">
+                <span class="badge badge-neutral">${escapeHtml(CATEGORY_LABELS[entry.category] || entry.category)}</span>
+                ${(entry.regions || []).map(r => `<span class="badge badge-neutral">${escapeHtml(r)}</span>`).join("")}
+                ${isCustom ? `<span class="badge badge-done">自定义</span>` : ""}
+              </div>
+
+              <p class="card-summary">${escapeHtml(entry.summary)}</p>
+
+              ${entry.fitTip ? `
+                <div class="fit-box ${entry.warn ? "warn" : ""}">
+                  <strong>${entry.warn ? "核查提醒：" : "适配建议："}</strong>${escapeHtml(entry.fitTip)}
+                </div>
+              ` : ""}
+
+              <div class="card-links">
+                <a
+                  href="${escapeHtml(entry.url)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-sm btn-primary"
+                  data-open-entry="${escapeHtml(entry.id)}"
+                >${escapeHtml(entry.urlLabel || "官方招聘入口")} &rarr;</a>
+                ${entry.altUrl ? `
+                  <a
+                    href="${escapeHtml(entry.altUrl)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-sm"
+                  >${escapeHtml(entry.altLabel || "备用入口")}</a>
+                ` : ""}
+                <button type="button" class="btn btn-sm" data-mark-checked="${escapeHtml(entry.id)}">
+                  今日已巡检
+                </button>
+                <button type="button" class="btn btn-sm" data-edit-entry="${escapeHtml(entry.id)}">
+                  编辑
+                </button>
+                ${isCustom ? `
+                  <button type="button" class="btn btn-sm" data-delete-entry="${escapeHtml(entry.id)}">删除</button>
+                ` : ""}
+              </div>
+
+              <div class="note-area">
+                <textarea
+                  class="note-input"
+                  rows="1"
+                  data-note-input="${escapeHtml(entry.id)}"
+                  placeholder="记录已选岗位、网申志愿、账号/笔试日期（自动保存）"
+                >${escapeHtml(st.note || "")}</textarea>
+              </div>
+
+              <div class="card-footer">
+                <div class="footer-left">
+                  <select
+                    class="status-select"
+                    data-status-select="${escapeHtml(entry.id)}"
+                    data-status="${escapeHtml(st.status)}"
+                    aria-label="跟进状态"
+                  >
+                    ${Object.entries(STATUS_LABELS).map(([k, v]) =>
+                      `<option value="${k}" ${st.status === k ? "selected" : ""}>${v}</option>`
+                    ).join("")}
+                  </select>
+                </div>
+                <span class="inspect-meta">
+                  ${st.lastChecked ? `上次巡检：${escapeHtml(st.lastChecked)}` : "尚未巡检"}
+                </span>
+              </div>
+            </article>
+          `;
+        }).join("")}</div>`;
+
+        bindEntryActions(container);
+      }
+
+      function renderTableView(container, list) {
+        container.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:24%">单位 / 项目</th>
+                  <th style="width:15%">时间窗口</th>
+                  <th style="width:13%">地点</th>
+                  <th style="width:14%">官方入口</th>
+                  <th style="width:12%">状态</th>
+                  <th style="width:12%">上次巡检</th>
+                  <th style="width:10%">操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${list.map(entry => {
+                  const st = getEntryState(entry.id);
+                  return `
+                    <tr class="${st.status === "skipped" ? "row-skipped" : ""}">
+                      <td>
+                        <div class="table-unit-name">${escapeHtml(entry.name)}</div>
+                        <div class="table-note-preview">${escapeHtml(st.note || entry.fitTip || "")}</div>
+                      </td>
+                      <td>${renderCountdownBadge(entry)}</td>
+                      <td>${escapeHtml(entry.cities)}</td>
+                      <td>
+                        <div style="display:flex; flex-direction:column; gap:5px; align-items:flex-start;">
+                          <a
+                            href="${escapeHtml(entry.url)}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn btn-sm btn-primary"
+                            data-open-entry="${escapeHtml(entry.id)}"
+                          >官网直达 &rarr;</a>
+                          ${entry.altUrl ? `
+                            <a href="${escapeHtml(entry.altUrl)}" target="_blank" rel="noopener noreferrer" style="font-size:11px; color:var(--cobalt); text-decoration:underline;">
+                              ${escapeHtml(entry.altLabel || "备用页")}
+                            </a>
+                          ` : ""}
+                        </div>
+                      </td>
+                      <td>
+                        <select
+                          class="status-select"
+                          data-status-select="${escapeHtml(entry.id)}"
+                          data-status="${escapeHtml(st.status)}"
+                        >
+                          ${Object.entries(STATUS_LABELS).map(([k, v]) =>
+                            `<option value="${k}" ${st.status === k ? "selected" : ""}>${v}</option>`
+                          ).join("")}
+                        </select>
+                      </td>
+                      <td>
+                        <div class="inspect-meta">${st.lastChecked ? escapeHtml(st.lastChecked) : "未巡检"}</div>
+                      </td>
+                      <td>
+                        <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                          <button type="button" class="btn btn-sm" data-mark-checked="${escapeHtml(entry.id)}">打卡</button>
+                          <button type="button" class="btn btn-sm" data-edit-entry="${escapeHtml(entry.id)}">改</button>
+                        </div>
+                      </td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+
+        bindEntryActions(container);
+      }
+
+      function bindEntryActions(container) {
+        container.querySelectorAll("[data-open-entry]").forEach(link => {
+          link.addEventListener("click", () => {
+            const id = link.getAttribute("data-open-entry");
+            const st = getEntryState(id);
+            userState[id] = {
+              ...st,
+              status: st.status === "unreviewed" ? "checked" : st.status,
+              lastChecked: formatNowStamp()
+            };
+            saveState();
+            renderKpis();
+            renderContent();
+          });
+        });
+
+        container.querySelectorAll("[data-mark-checked]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-mark-checked");
+            const st = getEntryState(id);
+            userState[id] = {
+              ...st,
+              status: st.status === "unreviewed" ? "checked" : st.status,
+              lastChecked: formatNowStamp()
+            };
+            saveState();
+            renderKpis();
+            renderContent();
+            showToast("已更新巡检时间");
+          });
+        });
+
+        container.querySelectorAll("[data-status-select]").forEach(sel => {
+          sel.addEventListener("change", () => {
+            const id = sel.getAttribute("data-status-select");
+            const st = getEntryState(id);
+            userState[id] = {
+              ...st,
+              status: sel.value,
+              lastChecked: st.lastChecked || formatNowStamp()
+            };
+            saveState();
+            renderKpis();
+            renderContent();
+            showToast(`状态已更新为：${STATUS_LABELS[sel.value]}`);
+          });
+        });
+
+        container.querySelectorAll("[data-note-input]").forEach(textarea => {
+          textarea.addEventListener("change", () => {
+            const id = textarea.getAttribute("data-note-input");
+            const st = getEntryState(id);
+            userState[id] = {
+              ...st,
+              note: textarea.value.trim()
+            };
+            saveState();
+            showToast("备注已自动保存");
+          });
+        });
+
+        container.querySelectorAll("[data-edit-entry]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-edit-entry");
+            const entry = getAllEntries().find(e => e.id === id);
+            if (entry) openModal(entry);
+          });
+        });
+
+        container.querySelectorAll("[data-delete-entry]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-delete-entry");
+            if (!confirm("确认删除这条自定义入口？")) return;
+            customEntries = customEntries.filter(e => e.id !== id);
+            delete userState[id];
+            saveState();
+            renderAll();
+            showToast("已删除自定义入口");
+          });
+        });
+      }
+
+      function openModal(entry) {
+        const modal = document.getElementById("entryModal");
+        document.getElementById("modalTitle").textContent = entry ? "编辑单位 / 招聘入口" : "添加新单位 / 招聘公告";
+        document.getElementById("editId").value = entry ? entry.id : "";
+        document.getElementById("fName").value = entry ? entry.name : "";
+        document.getElementById("fPhase").value = entry ? entry.phase : "dec_fixed";
+        document.getElementById("fCategory").value = entry ? entry.category : "xiongan_soe";
+        document.getElementById("fDeadline").value = entry ? (entry.deadline || "") : "";
+        document.getElementById("fWindowLabel").value = entry ? entry.windowLabel : "";
+        document.getElementById("fCities").value = entry ? entry.cities : "";
+        document.getElementById("fRegions").value = entry ? (entry.regions || []).join(",") : "北京";
+        document.getElementById("fUrl").value = entry ? entry.url : "";
+        document.getElementById("fAltUrl").value = entry ? (entry.altUrl || "") : "";
+        document.getElementById("fSummary").value = entry ? (entry.summary || "") : "";
+        document.getElementById("fFitTip").value = entry ? (entry.fitTip || "") : "";
+        modal.classList.add("open");
+      }
+
+      function closeModal() {
+        document.getElementById("entryModal").classList.remove("open");
+      }
+
+      function renderAll() {
+        document.getElementById("todayBadge").textContent = `当前日期：${formatDateYmd(getTodayDate())}`;
+        renderKpis();
+        renderRadar();
+        renderPhaseTabs();
+        renderContent();
+      }
+
+      // Event bindings
+      document.getElementById("searchInput").addEventListener("input", renderContent);
+      document.getElementById("categoryFilter").addEventListener("change", renderContent);
+      document.getElementById("regionFilter").addEventListener("change", renderContent);
+      document.getElementById("statusFilter").addEventListener("change", renderContent);
+
+      document.getElementById("viewCardsBtn").addEventListener("click", () => {
+        activeView = "cards";
+        document.getElementById("viewCardsBtn").classList.add("active");
+        document.getElementById("viewTableBtn").classList.remove("active");
+        renderContent();
+      });
+
+      document.getElementById("viewTableBtn").addEventListener("click", () => {
+        activeView = "table";
+        document.getElementById("viewTableBtn").classList.add("active");
+        document.getElementById("viewCardsBtn").classList.remove("active");
+        renderContent();
+      });
+
+      document.getElementById("btnResetFilters").addEventListener("click", () => {
+        activePhase = "all";
+        document.getElementById("searchInput").value = "";
+        document.getElementById("categoryFilter").value = "all";
+        document.getElementById("regionFilter").value = "all";
+        document.getElementById("statusFilter").value = "all";
+        renderAll();
+      });
+
+      document.getElementById("btnBatchOpen").addEventListener("click", () => {
+        const list = getFilteredEntries().slice(0, 5);
+        if (list.length === 0) {
+          showToast("当前筛选列表为空");
+          return;
+        }
+        const now = formatNowStamp();
+        list.forEach(entry => {
+          window.open(entry.url, "_blank", "noopener,noreferrer");
+          const st = getEntryState(entry.id);
+          userState[entry.id] = {
+            ...st,
+            status: st.status === "unreviewed" ? "checked" : st.status,
+            lastChecked: now
+          };
+        });
+        saveState();
+        renderAll();
+        showToast(`已尝试打开前 ${list.length} 个官网（如被浏览器拦截请允许弹窗）`);
+      });
+
+      document.getElementById("btnResetRadarToday").addEventListener("click", () => {
+        radarState = {};
+        saveState();
+        renderRadar();
+        showToast("已清空总站巡检记录");
+      });
+
+      document.getElementById("btnAddEntry").addEventListener("click", () => openModal(null));
+      document.getElementById("btnCancelModal").addEventListener("click", closeModal);
+      document.getElementById("entryModal").addEventListener("click", e => {
+        if (e.target.id === "entryModal") closeModal();
+      });
+
+      document.getElementById("entryForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const editId = document.getElementById("editId").value;
+        const isDefaultOverride = editId && DEFAULT_ENTRIES.some(d => d.id === editId);
+        const rawRegions = document.getElementById("fRegions").value
+          .split(/[,，、\s]+/)
+          .map(s => s.trim())
+          .filter(Boolean);
+
+        const payload = {
+          id: editId || `custom_${Date.now()}`,
+          name: document.getElementById("fName").value.trim(),
+          phase: document.getElementById("fPhase").value,
+          category: document.getElementById("fCategory").value,
+          deadline: document.getElementById("fDeadline").value.trim(),
+          windowLabel: document.getElementById("fWindowLabel").value.trim(),
+          cities: document.getElementById("fCities").value.trim(),
+          regions: rawRegions.length ? rawRegions : ["北京"],
+          url: document.getElementById("fUrl").value.trim(),
+          urlLabel: "官方招聘入口",
+          altUrl: document.getElementById("fAltUrl").value.trim(),
+          altLabel: "备用入口",
+          summary: document.getElementById("fSummary").value.trim(),
+          fitTip: document.getElementById("fFitTip").value.trim(),
+          warn: false,
+          _override: Boolean(isDefaultOverride)
+        };
+
+        const idx = customEntries.findIndex(c => c.id === payload.id);
+        if (idx >= 0) {
+          customEntries[idx] = payload;
+        } else {
+          customEntries.unshift(payload);
+        }
+        saveState();
+        closeModal();
+        renderAll();
+        showToast(editId ? "条目已更新" : "已新增到统一入口列表");
+      });
+
+      document.getElementById("btnExportJson").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify({
+          exportedAt: formatNowStamp(),
+          userState,
+          customEntries,
+          radarState
+        }, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `jjj-gov-soe-portal-backup-${formatDateYmd(getTodayDate())}.json`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast("已导出 JSON 备份文件");
+      });
+
+      document.getElementById("btnImportJson").addEventListener("click", () => {
+        document.getElementById("importFileInput").click();
+      });
+
+      document.getElementById("importFileInput").addEventListener("change", e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const data = JSON.parse(String(reader.result));
+            if (data.userState) userState = data.userState;
+            if (Array.isArray(data.customEntries)) customEntries = data.customEntries;
+            if (data.radarState) radarState = data.radarState;
+            saveState();
+            renderAll();
+            showToast("备份数据已恢复");
+          } catch (err) {
+            showToast("导入失败：JSON 格式无效");
+          }
+        };
+        reader.readAsText(file, "utf-8");
+        e.target.value = "";
+      });
+
+      document.getElementById("btnExportMd").addEventListener("click", () => {
+        const all = getAllEntries();
+        const lines = [
+          `# 京津冀考公与国央企信息搜集清单（导出于 ${formatNowStamp()}）`,
+          ""
+        ];
+        PHASES.filter(p => p.id !== "all").forEach(p => {
+          lines.push(`## ${p.label}`, "");
+          all.filter(e => e.phase === p.id).forEach(e => {
+            const st = getEntryState(e.id);
+            const mark = st.status === "applied" ? "x" : " ";
+            const notePart = st.note ? ` | 备注：${st.note}` : "";
+            lines.push(`- [${mark}] **${e.name}**（${e.windowLabel} | ${e.cities} | 状态：${STATUS_LABELS[st.status]}） - ${e.url}${notePart}`);
+          });
+          lines.push("");
+        });
+        const blob = new Blob([lines.join("\n")], { type: "text/markdown;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `jjj-gov-soe-checklist-${formatDateYmd(getTodayDate())}.md`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast("已导出 Markdown 投递清单");
+      });
+
+      document.getElementById("btnRestoreDefaults").addEventListener("click", () => {
+        if (!confirm("确认恢复内置默认入口和初始重点标记？（自定义条目与个人备注会被清空）")) return;
+        userState = structuredClone(INITIAL_STATE);
+        customEntries = [];
+        radarState = {};
+        saveState();
+        renderAll();
+        showToast("已恢复默认配置");
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
