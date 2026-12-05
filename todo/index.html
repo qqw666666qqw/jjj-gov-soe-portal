@@ -500,6 +500,18 @@
       color: #f6f3ec;
     }
 
+    .b-top {
+      background: #fff2d6;
+      color: #8f4f00;
+      border: 1px solid #e7c27d;
+    }
+
+    .b-rolling {
+      background: #eef4ff;
+      color: #24518c;
+      border: 1px solid #c6daf5;
+    }
+
     .b-src-assistant {
       background: var(--jade-soft);
       color: var(--jade);
@@ -845,11 +857,13 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="./todo-data.js?v=20261205r2"></script>
+  <script src="./todo-data.js?v=20261205r3"></script>
   <script>
     (function () {
       const STORAGE_KEY = "jjj_2027_todo_state_v1";
       const DATA = window.TODO_DATA || { meta: {}, items: [], dedupCompanies: [], excludedCompanies: [] };
+      const TOP_MATCH_SET = new Set(DATA.topMatchIds || []);
+      const ROLLING_SET = new Set(DATA.rollingIds || []);
 
       const PRIORITY_META = {
         P0: { label: "P0 最高优先", desc: "12月明确截止 × S级高适配", badgeClass: "b-p0" },
@@ -865,6 +879,7 @@
       let state = loadState();
       let filterPriority = "ALL";
       let filterStatus = "ALL"; // ALL | TODO | DONE
+      let filterQuick = "NONE"; // NONE | ROLLING | TOP
       let filterCity = "全部城市";
       let searchQuery = "";
 
@@ -1045,11 +1060,20 @@
           { key: "TODO", label: "未投待办", count: todoN },
           { key: "DONE", label: "已勾选", count: doneN }
         ];
+        const rollingTodoN = items.filter(i => ROLLING_SET.has(i.id) && !resolveItemStatus(i).done).length;
+        const topTodoN = items.filter(i => TOP_MATCH_SET.has(i.id) && !resolveItemStatus(i).done).length;
         document.getElementById("statusTabs").innerHTML = sTabs.map(t => `
           <button class="chip ${filterStatus === t.key ? "active" : ""}" data-status="${t.key}">
             ${escapeHtml(t.label)} <span class="count-pill">${t.count}</span>
           </button>
-        `).join("");
+        `).join("") + `
+          <button class="chip ${filterQuick === "ROLLING" ? "active" : ""}" data-quick="ROLLING">
+            明天滚动TODO <span class="count-pill">${rollingTodoN}</span>
+          </button>
+          <button class="chip ${filterQuick === "TOP" ? "active" : ""}" data-quick="TOP">
+            最匹配必冲 <span class="count-pill">${topTodoN}</span>
+          </button>
+        `;
 
         document.getElementById("cityTabs").innerHTML = CITY_FILTERS.map(c => `
           <button class="chip ${filterCity === c ? "active" : ""}" data-city="${c}">
@@ -1063,6 +1087,8 @@
         if (filterPriority !== "ALL" && item.priority !== filterPriority) return false;
         if (filterStatus === "TODO" && st.done) return false;
         if (filterStatus === "DONE" && !st.done) return false;
+        if (filterQuick === "ROLLING" && !ROLLING_SET.has(item.id)) return false;
+        if (filterQuick === "TOP" && !TOP_MATCH_SET.has(item.id)) return false;
         if (filterCity !== "全部城市") {
           const cityText = item.city || "";
           if (filterCity === "河北") {
@@ -1118,6 +1144,8 @@
               <div class="card-head">
                 <span class="badge ${pMeta.badgeClass}">${escapeHtml(item.priority)}</span>
                 ${item.fit ? `<span class="badge b-fit">${escapeHtml(item.fit)}</span>` : ""}
+                ${TOP_MATCH_SET.has(item.id) ? `<span class="badge b-top">最匹配</span>` : ""}
+                ${ROLLING_SET.has(item.id) ? `<span class="badge b-rolling">滚动招满即止</span>` : ""}
                 <span class="company-name">${escapeHtml(item.company)}</span>
                 ${statusBadge}
               </div>
@@ -1214,6 +1242,14 @@
         const sBtn = e.target.closest("[data-status]");
         if (sBtn) {
           filterStatus = sBtn.getAttribute("data-status");
+          render();
+          return;
+        }
+        const qBtn = e.target.closest("[data-quick]");
+        if (qBtn) {
+          const val = qBtn.getAttribute("data-quick");
+          filterQuick = filterQuick === val ? "NONE" : val;
+          if (filterQuick !== "NONE" && filterStatus === "ALL") filterStatus = "TODO";
           render();
           return;
         }

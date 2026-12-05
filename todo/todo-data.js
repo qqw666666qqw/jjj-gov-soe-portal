@@ -1,10 +1,45 @@
 window.TODO_DATA = {
   meta: {
-    version: "2026-12-05-r2",
-    updatedAt: "2026-12-05 19:52",
+    version: "2026-12-05-r3",
+    updatedAt: "2026-12-05 21:40",
     updatedBy: "assistant",
-    note: "已同步中国航信系统实测限投1岗（已满额），移除多余2条航信待办。"
+    note: "已新增「明天滚动TODO」与「最匹配必冲」快捷筛选标签。"
   },
+  topMatchIds: [
+    "caict",
+    "kylinos",
+    "cec",
+    "wondershare",
+    "gwamcc",
+    "leqee",
+    "bankoftianjin",
+    "nsfocus",
+    "szrcb",
+    "sse",
+    "szse",
+    "chinaunicom"
+  ],
+  rollingIds: [
+    "wondershare",
+    "kylinos",
+    "cec",
+    "chinaunicom",
+    "szrcb",
+    "smallrig",
+    "trunk",
+    "nsfocus",
+    "chery",
+    "casic-207",
+    "enn",
+    "sinochem",
+    "cmhk",
+    "crrcg",
+    "ceec",
+    "boqu",
+    "byd",
+    "schneider",
+    "cetc-auto"
+  ],
   items: [
     // ===== P0 最高优先 =====
     {
