@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 届投递 TODO 清单 · 京津冀及核心城市</title>
+  <style>
+    :root {
+      --bg: #f5f2eb;
+      --bg-grid: rgba(24, 34, 48, 0.038);
+      --surface: #ffffff;
+      --surface-muted: #faf8f4;
+      --surface-done: #f5f8f6;
+      --surface-ink: #17212e;
+      --ink: #18202b;
+      --ink-secondary: #525d6b;
+      --ink-tertiary: #7c8795;
+      --border: #e2ddd2;
+      --border-strong: #cfc8b8;
+      --cobalt: #1c4d7d;
+      --cobalt-soft: #eaf2f9;
+      --vermilion: #b83728;
+      --vermilion-soft: #fcedea;
+      --jade: #1e6b52;
+      --jade-soft: #e6f4ee;
+      --amber: #a86414;
+      --amber-soft: #fcf3e4;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+      --shadow-sm: 0 1px 2px rgba(23, 33, 46, 0.05);
+      --shadow-md: 0 8px 24px rgba(23, 33, 46, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; }
+
+    .page-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 16px 72px;
+    }
+
+    /* Masthead */
+    .masthead {
+      background: var(--surface-ink);
+      color: #f4f1ea;
+      border-radius: var(--radius-lg);
+      padding: 24px 26px 22px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #263447;
+      box-shadow: var(--shadow-md);
+    }
+
+    .masthead::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 320px;
+      height: 100%;
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.03),
+        rgba(255, 255, 255, 0.03) 8px,
+        transparent 8px,
+        transparent 16px
+      );
+      pointer-events: none;
+    }
+
+    .masthead-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #9cb6d1;
+      margin-bottom: 6px;
+    }
+
+    .masthead h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.25;
+    }
+
+    .masthead-sub {
+      margin: 8px 0 0;
+      font-size: 13px;
+      color: #c7d3e0;
+      max-width: 680px;
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #edf2f7;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: translateY(-1px);
+    }
+
+    /* Progress strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: #a9bacd;
+      margin-bottom: 2px;
+    }
+
+    .stat-val {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .stat-sub {
+      font-size: 11px;
+      color: #8fa6bf;
+      margin-top: 2px;
+    }
+
+    .progress-track {
+      margin-top: 14px;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.13);
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+      z-index: 1;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #34a882, #58c99e);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Toolbar */
+    .toolbar-card {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tab-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-muted);
+      color: var(--ink-secondary);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .chip:hover {
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+    }
+
+    .chip.active {
+      background: var(--surface-ink);
+      border-color: var(--surface-ink);
+      color: #ffffff;
+    }
+
+    .chip .count-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      opacity: 0.85;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 240px;
+      max-width: 340px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-muted);
+      color: var(--ink);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--cobalt);
+      background: #ffffff;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+      background: var(--cobalt-soft);
+    }
+
+    .btn-primary {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #163d64;
+      border-color: #163d64;
+      color: #ffffff;
+    }
+
+    .btn-jade {
+      background: var(--jade-soft);
+      border-color: rgba(30, 107, 82, 0.35);
+      color: var(--jade);
+    }
+
+    .btn-jade:hover {
+      background: var(--jade);
+      color: #ffffff;
+    }
+
+    /* Add form drawer */
+    .add-drawer {
+      display: none;
+      margin-top: 12px;
+      background: var(--surface);
+      border: 1px solid var(--cobalt);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .add-drawer.open { display: block; }
+
+    .add-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      margin-bottom: 4px;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface-muted);
+    }
+
+    .field.full { grid-column: 1 / -1; }
+
+    /* Group section */
+    .group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 22px 2px 10px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border-strong);
+    }
+
+    .group-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .group-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    /* Todo card list */
+    .todo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .todo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: start;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+    }
+
+    .todo-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .todo-card.is-done {
+      background: var(--surface-done);
+      border-color: #cfe3d9;
+    }
+
+    .todo-card.is-done .company-name {
+      text-decoration: line-through;
+      color: var(--ink-secondary);
+    }
+
+    .check-btn {
+      width: 24px;
+      height: 24px;
+      margin-top: 2px;
+      border-radius: 7px;
+      border: 2px solid var(--border-strong);
+      background: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: transparent;
+      transition: all 0.15s ease;
+      padding: 0;
+    }
+
+    .check-btn:hover {
+      border-color: var(--jade);
+      transform: scale(1.06);
+    }
+
+    .todo-card.is-done .check-btn {
+      background: var(--jade);
+      border-color: var(--jade);
+      color: #ffffff;
+    }
+
+    .todo-card.is-done.is-user-checked .check-btn {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+    }
+
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .company-name {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .b-p0 { background: var(--vermilion-soft); color: var(--vermilion); }
+    .b-p1 { background: var(--amber-soft); color: var(--amber); }
+    .b-p2 { background: var(--cobalt-soft); color: var(--cobalt); }
+    .b-p3 { background: #efede8; color: #545f6e; }
+    .b-exam { background: #ede9f8; color: #52369c; }
+
+    .b-fit {
+      font-family: var(--font-mono);
+      background: #17212e;
+      color: #f6f3ec;
+    }
+
+    .b-src-assistant {
+      background: var(--jade-soft);
+      color: var(--jade);
+      border: 1px solid rgba(30, 107, 82, 0.25);
+    }
+
+    .b-src-user {
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
+      border: 1px solid rgba(28, 77, 125, 0.25);
+    }
+
+    .b-pending {
+      background: var(--surface-muted);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .role-line {
+      margin-top: 4px;
+      font-size: 13.5px;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .meta-line {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .meta-line strong { color: var(--ink); font-weight: 600; }
+    .deadline-hot { color: var(--vermilion); font-weight: 600; }
+
+    .note-line {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      background: var(--surface-muted);
+      border-left: 3px solid var(--border-strong);
+      padding: 5px 10px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    .user-note-display {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--cobalt);
+      background: var(--cobalt-soft);
+      border-left: 3px solid var(--cobalt);
+      padding: 5px 10px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    .note-editor {
+      display: none;
+      margin-top: 8px;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .note-editor.open { display: flex; }
+
+    .note-editor input {
+      flex: 1;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--cobalt);
+      background: #ffffff;
+      font-size: 12.5px;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      min-width: 112px;
+    }
+
+    .apply-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-ink);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .apply-btn:hover { background: var(--cobalt); }
+
+    .todo-card.is-done .apply-btn {
+      background: var(--surface);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border-strong);
+    }
+
+    .sub-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .mini-link {
+      font-size: 11.5px;
+      color: var(--cobalt);
+      background: var(--cobalt-soft);
+      padding: 3px 8px;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .mini-link:hover { text-decoration: underline; }
+    .mini-link.danger { color: var(--vermilion); background: var(--vermilion-soft); }
+
+    /* Reference panels */
+    details.ref-panel {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+    }
+
+    details.ref-panel summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--ink);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.ref-panel summary::-webkit-details-marker { display: none; }
+
+    .dedup-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .dedup-tag {
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+    }
+
+    .excluded-list {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: var(--ink-secondary);
+      font-size: 13px;
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 32px 16px;
+      text-align: center;
+      color: var(--ink-secondary);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--surface-ink);
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 99;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .sync-hint {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--ink-tertiary);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    @media (max-width: 820px) {
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .add-grid { grid-template-columns: 1fr; }
+      .todo-card {
+        grid-template-columns: 28px minmax(0, 1fr);
+      }
+      .card-actions {
+        grid-column: 2 / -1;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-start;
+        margin-top: 4px;
+      }
+      .sub-actions { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="masthead">
+      <div class="masthead-top">
+        <div>
+          <div class="kicker">2027 APPLICATION TRACKER · DUAL SYNC</div>
+          <h1>2027 届求职与考公投递 TODO 清单</h1>
+          <p class="masthead-sub">
+            支持你随时手动勾选（自动保存在当前浏览器）与助手投完同步勾选；每次助手更新数据后会自动合并新勾选项，不覆盖你自己的手动记录。
+          </p>
+        </div>
+        <nav class="nav-pills">
+          <a class="nav-link" href="../">投递日历主页</a>
+          <a class="nav-link" href="../kg/">天津备考中心</a>
+        </nav>
+      </div>
+
+      <div class="stats-grid" id="statsGrid"></div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+      </div>
+    </header>
+
+    <section class="toolbar-card">
+      <div class="toolbar-row">
+        <div class="tab-group" id="priorityTabs"></div>
+        <div class="search-box">
+          <input id="searchInput" class="search-input" type="search" placeholder="搜索公司、岗位、城市、渠道..." />
+        </div>
+      </div>
+      <div class="toolbar-row">
+        <div class="tab-group" id="statusTabs"></div>
+        <div class="tab-group" id="cityTabs"></div>
+      </div>
+      <div class="toolbar-row">
+        <div class="action-row">
+          <button class="btn btn-primary" id="btnToggleAdd">+ 新增岗位</button>
+          <button class="btn btn-jade" id="btnCopySync">复制我的勾选给助手</button>
+          <button class="btn" id="btnExport">导出备份 JSON</button>
+          <button class="btn" id="btnImport">导入备份</button>
+          <input type="file" id="importFile" accept=".json" style="display:none" />
+          <button class="btn" id="btnResetLocal" title="清除当前浏览器里的手动覆盖，完全回到助手最新同步状态">恢复助手同步状态</button>
+        </div>
+      </div>
+      <div class="sync-hint">
+        <span id="metaSyncInfo">正在加载助手同步时间...</span>
+        <span>绿色勾 = 助手已同步勾选 · 蓝色勾 = 你在本设备手动勾选</span>
+      </div>
+    </section>
+
+    <section class="add-drawer" id="addDrawer">
+      <strong style="font-size:14px;">手动新增一条待投岗位（保存在本设备，点“复制我的勾选给助手”可同步进云端列表）</strong>
+      <form id="addForm" class="add-grid">
+        <div class="field">
+          <label>公司 / 单位名称 *</label>
+          <input name="company" required placeholder="例如：中国信通院" />
+        </div>
+        <div class="field">
+          <label>目标岗位 *</label>
+          <input name="role" required placeholder="例如：AI数据治理岗" />
+        </div>
+        <div class="field">
+          <label>优先级</label>
+          <select name="priority">
+            <option value="P0">P0 最高优先</option>
+            <option value="P1" selected>P1 招满即止抢投</option>
+            <option value="P2">P2 12月中下旬</option>
+            <option value="P3">P3 滚动及长周期</option>
+            <option value="EXAM">考公 / 选调 / 事业编</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>城市</label>
+          <input name="city" placeholder="例如：北京 / 天津" />
+        </div>
+        <div class="field">
+          <label>截止时间</label>
+          <input name="deadline" placeholder="例如：2026-12-25" />
+        </div>
+        <div class="field">
+          <label>投递链接</label>
+          <input name="url" placeholder="https://..." />
+        </div>
+        <div class="field full">
+          <label>备注</label>
+          <input name="note" placeholder="投递渠道、笔试安排、简历版本等" />
+        </div>
+        <div class="field full" style="display:flex; gap:8px;">
+          <button type="submit" class="btn btn-primary">添加到清单</button>
+          <button type="button" class="btn" id="btnCancelAdd">收起</button>
+        </div>
+      </form>
+    </section>
+
+    <main id="todoContainer"></main>
+
+    <details class="ref-panel" id="dedupPanel">
+      <summary>
+        <span>历史已投去重库（避免重复投递）</span>
+        <span id="dedupCount" style="font-family:var(--font-mono); font-size:12px; color:var(--ink-secondary);"></span>
+      </summary>
+      <div class="dedup-tags" id="dedupTags"></div>
+    </details>
+
+    <details class="ref-panel" id="excludedPanel">
+      <summary>
+        <span>已核验排除清单（不适配或仅社招）</span>
+        <span id="excludedCount" style="font-family:var(--font-mono); font-size:12px; color:var(--ink-secondary);"></span>
+      </summary>
+      <ul class="excluded-list" id="excludedList"></ul>
+    </details>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="./todo-data.js?v=20261205r1"></script>
+  <script>
+    (function () {
+      const STORAGE_KEY = "jjj_2027_todo_state_v1";
+      const DATA = window.TODO_DATA || { meta: {}, items: [], dedupCompanies: [], excludedCompanies: [] };
+
+      const PRIORITY_META = {
+        P0: { label: "P0 最高优先", desc: "12月明确截止 × S级高适配", badgeClass: "b-p0" },
+        P1: { label: "P1 抢投滚动", desc: "招满即止 × S/A+级主力", badgeClass: "b-p1" },
+        P2: { label: "P2 12月中下旬", desc: "明确截止日 × 国央企/互联网", badgeClass: "b-p2" },
+        P3: { label: "P3 长周期补漏", desc: "滚动及2027上半年兜底", badgeClass: "b-p3" },
+        EXAM: { label: "考公 / 选调 / 事业编", desc: "考试与公告节点跟踪", badgeClass: "b-exam" }
+      };
+
+      const PRIORITY_ORDER = ["P0", "P1", "P2", "P3", "EXAM"];
+      const CITY_FILTERS = ["全部城市", "北京", "天津", "深圳", "上海", "杭州", "河北"];
+
+      let state = loadState();
+      let filterPriority = "ALL";
+      let filterStatus = "ALL"; // ALL | TODO | DONE
+      let filterCity = "全部城市";
+      let searchQuery = "";
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { overrides: {}, notes: {}, customItems: [] };
+          const parsed = JSON.parse(raw);
+          return {
+            overrides: parsed.overrides || {},
+            notes: parsed.notes || {},
+            customItems: Array.isArray(parsed.customItems) ? parsed.customItems : []
+          };
+        } catch (e) {
+          return { overrides: {}, notes: {}, customItems: [] };
+        }
+      }
+
+      function saveState() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove("show"), 2400);
+      }
+
+      function getAllItems() {
+        return [...DATA.items, ...state.customItems];
+      }
+
+      function resolveItemStatus(item) {
+        const ov = state.overrides[item.id];
+        const assistantRev = item.assistantRev || 0;
+        if (ov && (ov.baseAssistantRev || 0) >= assistantRev) {
+          return {
+            done: Boolean(ov.done),
+            source: ov.done === Boolean(item.assistantDone) && item.assistantDone ? "assistant" : "user",
+            updatedAt: ov.updatedAt || ""
+          };
+        }
+        return {
+          done: Boolean(item.assistantDone),
+          source: item.assistantDone ? "assistant" : "none",
+          updatedAt: item.assistantDate || ""
+        };
+      }
+
+      function toggleDone(itemId) {
+        const item = getAllItems().find(x => x.id === itemId);
+        if (!item) return;
+        const current = resolveItemStatus(item);
+        const nextDone = !current.done;
+        const today = new Date().toISOString().slice(0, 10);
+        state.overrides[itemId] = {
+          done: nextDone,
+          baseAssistantRev: item.assistantRev || 0,
+          updatedAt: today
+        };
+        saveState();
+        render();
+        showToast(nextDone ? `已勾选：${item.company}` : `已取消勾选：${item.company}`);
+      }
+
+      function saveUserNote(itemId, text) {
+        const trimmed = text.trim();
+        if (trimmed) {
+          state.notes[itemId] = trimmed;
+        } else {
+          delete state.notes[itemId];
+        }
+        saveState();
+        render();
+        showToast("已保存个人备注");
+      }
+
+      function deleteCustomItem(itemId) {
+        state.customItems = state.customItems.filter(x => x.id !== itemId);
+        delete state.overrides[itemId];
+        delete state.notes[itemId];
+        saveState();
+        render();
+        showToast("已删除自定义岗位");
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderStats() {
+        const items = getAllItems();
+        let total = items.length;
+        let doneCount = 0;
+        let p0Total = 0, p0Done = 0;
+        let p1Total = 0, p1Done = 0;
+        let userChecked = 0;
+
+        items.forEach(item => {
+          const st = resolveItemStatus(item);
+          if (st.done) {
+            doneCount++;
+            if (st.source === "user") userChecked++;
+          }
+          if (item.priority === "P0") {
+            p0Total++;
+            if (st.done) p0Done++;
+          }
+          if (item.priority === "P1") {
+            p1Total++;
+            if (st.done) p1Done++;
+          }
+        });
+
+        const todoCount = total - doneCount;
+        const pct = total ? Math.round((doneCount / total) * 100) : 0;
+
+        document.getElementById("statsGrid").innerHTML = `
+          <div class="stat-box">
+            <div class="stat-label">总进度</div>
+            <div class="stat-val">${doneCount} / ${total}</div>
+            <div class="stat-sub">完成率 ${pct}%</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">待投递</div>
+            <div class="stat-val">${todoCount}</div>
+            <div class="stat-sub">剩余可冲刺项</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">P0 最急（12月截）</div>
+            <div class="stat-val">${p0Done} / ${p0Total}</div>
+            <div class="stat-sub">还剩 ${p0Total - p0Done} 项</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">P1 滚动抢投</div>
+            <div class="stat-val">${p1Done} / ${p1Total}</div>
+            <div class="stat-sub">还剩 ${p1Total - p1Done} 项</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">本设备手动勾选</div>
+            <div class="stat-val">${userChecked}</div>
+            <div class="stat-sub">可一键复制给助手</div>
+          </div>
+        `;
+        document.getElementById("progressFill").style.width = `${pct}%`;
+        document.getElementById("metaSyncInfo").textContent =
+          `助手同步版本：${DATA.meta.version || "-"}（${DATA.meta.updatedAt || "-"}）· ${DATA.meta.note || ""}`;
+      }
+
+      function renderTabs() {
+        const items = getAllItems();
+        const counts = { ALL: items.length };
+        PRIORITY_ORDER.forEach(p => { counts[p] = 0; });
+        let todoN = 0, doneN = 0;
+        items.forEach(item => {
+          counts[item.priority] = (counts[item.priority] || 0) + 1;
+          if (resolveItemStatus(item).done) doneN++; else todoN++;
+        });
+
+        const pTabs = [
+          { key: "ALL", label: "全部优先级", count: counts.ALL },
+          ...PRIORITY_ORDER.map(p => ({ key: p, label: PRIORITY_META[p].label, count: counts[p] }))
+        ];
+        document.getElementById("priorityTabs").innerHTML = pTabs.map(t => `
+          <button class="chip ${filterPriority === t.key ? "active" : ""}" data-priority="${t.key}">
+            ${escapeHtml(t.label)} <span class="count-pill">${t.count}</span>
+          </button>
+        `).join("");
+
+        const sTabs = [
+          { key: "ALL", label: "全部状态", count: items.length },
+          { key: "TODO", label: "未投待办", count: todoN },
+          { key: "DONE", label: "已勾选", count: doneN }
+        ];
+        document.getElementById("statusTabs").innerHTML = sTabs.map(t => `
+          <button class="chip ${filterStatus === t.key ? "active" : ""}" data-status="${t.key}">
+            ${escapeHtml(t.label)} <span class="count-pill">${t.count}</span>
+          </button>
+        `).join("");
+
+        document.getElementById("cityTabs").innerHTML = CITY_FILTERS.map(c => `
+          <button class="chip ${filterCity === c ? "active" : ""}" data-city="${c}">
+            ${escapeHtml(c)}
+          </button>
+        `).join("");
+      }
+
+      function matchesFilters(item) {
+        const st = resolveItemStatus(item);
+        if (filterPriority !== "ALL" && item.priority !== filterPriority) return false;
+        if (filterStatus === "TODO" && st.done) return false;
+        if (filterStatus === "DONE" && !st.done) return false;
+        if (filterCity !== "全部城市") {
+          const cityText = item.city || "";
+          if (filterCity === "河北") {
+            if (!/河北|雄安|廊坊|保定|石家庄|京津冀/.test(cityText)) return false;
+          } else if (filterCity === "北京") {
+            if (!/北京|京津|京\//.test(cityText)) return false;
+          } else if (filterCity === "天津") {
+            if (!/天津|京津/.test(cityText)) return false;
+          } else if (!cityText.includes(filterCity)) {
+            return false;
+          }
+        }
+        if (searchQuery) {
+          const q = searchQuery.toLowerCase();
+          const hay = [item.company, item.role, item.city, item.deadline, item.channel, item.note, state.notes[item.id] || ""].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }
+
+      function renderCard(item) {
+        const st = resolveItemStatus(item);
+        const pMeta = PRIORITY_META[item.priority] || PRIORITY_META.P3;
+        const userNote = state.notes[item.id] || "";
+        const isUrgent = !st.done && item.deadlineSort && item.deadlineSort <= "2026-12-18";
+        const isCustom = Boolean(item.isCustom);
+
+        let statusBadge = `<span class="badge b-pending">${escapeHtml(item.assistantTag || "待投递")}</span>`;
+        if (st.done && st.source === "assistant") {
+          statusBadge = `<span class="badge b-src-assistant">助手已勾${item.assistantTag ? " · " + escapeHtml(item.assistantTag) : ""}${st.updatedAt ? " (" + escapeHtml(st.updatedAt.slice(5)) + ")" : ""}</span>`;
+        } else if (st.done && st.source === "user") {
+          statusBadge = `<span class="badge b-src-user">手动已勾${st.updatedAt ? " (" + escapeHtml(st.updatedAt.slice(5)) + ")" : ""}</span>`;
+        }
+
+        const extraLinksHtml = (item.extraLinks || []).map(l => `
+          <a class="mini-link" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)} ↗</a>
+        `).join("");
+
+        const applyUrl = item.url || "";
+        const applyBtnHtml = applyUrl
+          ? `<a class="apply-btn" href="${escapeHtml(applyUrl)}" ${applyUrl.startsWith("http") ? 'target="_blank" rel="noopener noreferrer"' : ""}>${st.done ? "查看入口 ↗" : "去投递 ↗"}</a>`
+          : "";
+
+        return `
+          <article class="todo-card ${st.done ? "is-done" : ""} ${st.source === "user" ? "is-user-checked" : ""}" data-id="${escapeHtml(item.id)}">
+            <button class="check-btn" type="button" data-action="toggle" data-id="${escapeHtml(item.id)}" aria-label="勾选 ${escapeHtml(item.company)}" title="点击切换已投/未投">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                <path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+
+            <div class="card-body">
+              <div class="card-head">
+                <span class="badge ${pMeta.badgeClass}">${escapeHtml(item.priority)}</span>
+                ${item.fit ? `<span class="badge b-fit">${escapeHtml(item.fit)}</span>` : ""}
+                <span class="company-name">${escapeHtml(item.company)}</span>
+                ${statusBadge}
+              </div>
+              <div class="role-line">${escapeHtml(item.role)}</div>
+              <div class="meta-line">
+                <span>地点：<strong>${escapeHtml(item.city || "未标注")}</strong></span>
+                <span class="${isUrgent ? "deadline-hot" : ""}">截止：${escapeHtml(item.deadline || "滚动")}</span>
+                ${item.channel ? `<span>渠道：${escapeHtml(item.channel)}</span>` : ""}
+              </div>
+              ${item.note ? `<div class="note-line">${escapeHtml(item.note)}</div>` : ""}
+              ${userNote ? `<div class="user-note-display">我的备注：${escapeHtml(userNote)}</div>` : ""}
+              <div class="note-editor" id="note-editor-${escapeHtml(item.id)}">
+                <input type="text" value="${escapeHtml(userNote)}" placeholder="写下投递进度、笔试日期或岗位备注..." data-note-input="${escapeHtml(item.id)}" />
+                <button type="button" class="btn btn-primary" data-action="save-note" data-id="${escapeHtml(item.id)}">保存</button>
+              </div>
+            </div>
+
+            <div class="card-actions">
+              ${applyBtnHtml}
+              <div class="sub-actions">
+                <button type="button" class="mini-link" data-action="edit-note" data-id="${escapeHtml(item.id)}">${userNote ? "改备注" : "+ 备注"}</button>
+                ${extraLinksHtml}
+                ${isCustom ? `<button type="button" class="mini-link danger" data-action="delete-custom" data-id="${escapeHtml(item.id)}">删除</button>` : ""}
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderList() {
+        const container = document.getElementById("todoContainer");
+        const filtered = getAllItems().filter(matchesFilters);
+        if (!filtered.length) {
+          container.innerHTML = `<div class="empty-state">当前筛选条件下没有匹配的岗位，试试切换状态或清空搜索词。</div>`;
+          return;
+        }
+
+        const htmlParts = [];
+        PRIORITY_ORDER.forEach(pKey => {
+          const groupItems = filtered.filter(x => x.priority === pKey);
+          if (!groupItems.length) return;
+          // Unchecked items first, then sorted by deadlineSort
+          groupItems.sort((a, b) => {
+            const da = resolveItemStatus(a).done ? 1 : 0;
+            const db = resolveItemStatus(b).done ? 1 : 0;
+            if (da !== db) return da - db;
+            return (a.deadlineSort || "9999").localeCompare(b.deadlineSort || "9999");
+          });
+          const doneInGroup = groupItems.filter(x => resolveItemStatus(x).done).length;
+          const meta = PRIORITY_META[pKey];
+          htmlParts.push(`
+            <section>
+              <div class="group-header">
+                <div class="group-title">
+                  <span class="badge ${meta.badgeClass}">${escapeHtml(pKey)}</span>
+                  <span>${escapeHtml(meta.label)}</span>
+                  <span style="font-size:12px; font-weight:400; color:var(--ink-secondary);">${escapeHtml(meta.desc)}</span>
+                </div>
+                <div class="group-meta">已完成 ${doneInGroup} / ${groupItems.length}</div>
+              </div>
+              <div class="todo-list">
+                ${groupItems.map(renderCard).join("")}
+              </div>
+            </section>
+          `);
+        });
+        container.innerHTML = htmlParts.join("");
+      }
+
+      function renderReferences() {
+        const dedup = DATA.dedupCompanies || [];
+        document.getElementById("dedupCount").textContent = `${dedup.length} 家（点击展开）`;
+        document.getElementById("dedupTags").innerHTML = dedup.map(c => `<span class="dedup-tag">${escapeHtml(c)}</span>`).join("");
+
+        const excluded = DATA.excludedCompanies || [];
+        document.getElementById("excludedCount").textContent = `${excluded.length} 家（点击展开）`;
+        document.getElementById("excludedList").innerHTML = excluded.map(e => `<li><strong>${escapeHtml(e.name)}</strong>：${escapeHtml(e.reason)}</li>`).join("");
+      }
+
+      function render() {
+        renderStats();
+        renderTabs();
+        renderList();
+      }
+
+      // Event delegation
+      document.addEventListener("click", (e) => {
+        const pBtn = e.target.closest("[data-priority]");
+        if (pBtn) {
+          filterPriority = pBtn.getAttribute("data-priority");
+          render();
+          return;
+        }
+        const sBtn = e.target.closest("[data-status]");
+        if (sBtn) {
+          filterStatus = sBtn.getAttribute("data-status");
+          render();
+          return;
+        }
+        const cBtn = e.target.closest("[data-city]");
+        if (cBtn) {
+          filterCity = cBtn.getAttribute("data-city");
+          render();
+          return;
+        }
+        const act = e.target.closest("[data-action]");
+        if (!act) return;
+        const action = act.getAttribute("data-action");
+        const id = act.getAttribute("data-id");
+        if (action === "toggle") toggleDone(id);
+        if (action === "edit-note") {
+          const ed = document.getElementById("note-editor-" + id);
+          if (ed) {
+            ed.classList.toggle("open");
+            const inp = ed.querySelector("input");
+            if (ed.classList.contains("open") && inp) inp.focus();
+          }
+        }
+        if (action === "save-note") {
+          const inp = document.querySelector(`[data-note-input="${CSS.escape(id)}"]`);
+          if (inp) saveUserNote(id, inp.value);
+        }
+        if (action === "delete-custom") deleteCustomItem(id);
+      });
+
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        searchQuery = e.target.value.trim();
+        renderList();
+      });
+
+      // Add drawer
+      const addDrawer = document.getElementById("addDrawer");
+      document.getElementById("btnToggleAdd").addEventListener("click", () => addDrawer.classList.toggle("open"));
+      document.getElementById("btnCancelAdd").addEventListener("click", () => addDrawer.classList.remove("open"));
+      document.getElementById("addForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const item = {
+          id: "custom-" + Date.now(),
+          priority: fd.get("priority") || "P1",
+          company: String(fd.get("company") || "").trim(),
+          role: String(fd.get("role") || "").trim(),
+          city: String(fd.get("city") || "").trim() || "待补充",
+          deadline: String(fd.get("deadline") || "").trim() || "滚动",
+          deadlineSort: "2027-01-01",
+          fit: "自定义",
+          channel: "手动新增",
+          url: String(fd.get("url") || "").trim(),
+          note: String(fd.get("note") || "").trim(),
+          assistantDone: false,
+          assistantRev: 0,
+          isCustom: true
+        };
+        state.customItems.unshift(item);
+        saveState();
+        e.target.reset();
+        addDrawer.classList.remove("open");
+        render();
+        showToast(`已新增：${item.company}`);
+      });
+
+      // Copy sync text for Codex
+      document.getElementById("btnCopySync").addEventListener("click", async () => {
+        const newlyChecked = [];
+        const newlyUnchecked = [];
+        DATA.items.forEach(item => {
+          const st = resolveItemStatus(item);
+          if (st.source === "user" && st.done && !item.assistantDone) {
+            newlyChecked.push(`- [x] ${item.company}（${item.id}）${state.notes[item.id] ? " | 备注：" + state.notes[item.id] : ""}`);
+          } else if (st.source === "user" && !st.done && item.assistantDone) {
+            newlyUnchecked.push(`- [ ] ${item.company}（${item.id}）`);
+          }
+        });
+        const customLines = state.customItems.map(c => {
+          const st = resolveItemStatus(c);
+          return `- [${st.done ? "x" : " "}] [新增] ${c.company} · ${c.role}（${c.city} / ${c.deadline}）${c.url ? " " + c.url : ""}`;
+        });
+        const noteLines = Object.entries(state.notes)
+          .filter(([id]) => DATA.items.some(x => x.id === id))
+          .map(([id, text]) => {
+            const item = DATA.items.find(x => x.id === id);
+            return `- 备注 ${item.company}（${id}）：${text}`;
+          });
+
+        const lines = ["请帮我把下面最新的 TODO 勾选和备注同步到网页清单："];
+        if (newlyChecked.length) lines.push("\n我手动勾选已投递：", ...newlyChecked);
+        if (newlyUnchecked.length) lines.push("\n我取消勾选：", ...newlyUnchecked);
+        if (customLines.length) lines.push("\n我新增的岗位：", ...customLines);
+        if (noteLines.length) lines.push("\n我的岗位备注：", ...noteLines);
+        if (lines.length === 1) lines.push("\n（当前无新的手动勾选改动）");
+
+        const text = lines.join("\n");
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast("已复制同步文本，直接粘贴发给我即可云端同步");
+        } catch (err) {
+          window.prompt("复制以下内容发给助手即可同步：", text);
+        }
+      });
+
+      // Export / Import JSON
+      document.getElementById("btnExport").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `todo-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast("已导出本地备份 JSON");
+      });
+
+      document.getElementById("btnImport").addEventListener("click", () => {
+        document.getElementById("importFile").click();
+      });
+
+      document.getElementById("importFile").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || "{}"));
+            state = {
+              overrides: parsed.overrides || {},
+              notes: parsed.notes || {},
+              customItems: Array.isArray(parsed.customItems) ? parsed.customItems : []
+            };
+            saveState();
+            render();
+            showToast("已导入备份状态");
+          } catch (err) {
+            showToast("导入失败：JSON 格式无效");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      document.getElementById("btnResetLocal").addEventListener("click", () => {
+        if (!window.confirm("确定清除本设备的手动勾选覆盖并恢复为助手最新同步状态吗？（自定义新增岗位和备注会保留）")) return;
+        state.overrides = {};
+        saveState();
+        render();
+        showToast("已恢复为助手最新同步状态");
+      });
+
+      renderReferences();
+      render();
+    })();
+  </script>
+</body>
+</html>
