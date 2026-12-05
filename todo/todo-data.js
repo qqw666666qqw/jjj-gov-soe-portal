@@ -1,53 +1,12 @@
 window.TODO_DATA = {
   meta: {
-    version: "2026-12-05-r1",
-    updatedAt: "2026-12-05 19:30",
+    version: "2026-12-05-r2",
+    updatedAt: "2026-12-05 19:52",
     updatedBy: "assistant",
-    note: "已同步中国金电单岗投完、中国航信首岗投完、天津事业单位河西区缴费完成。"
+    note: "已同步中国航信系统实测限投1岗（已满额），移除多余2条航信待办。"
   },
   items: [
     // ===== P0 最高优先 =====
-    {
-      id: "travelsky-2",
-      priority: "P0",
-      company: "中国航信（2/3）· 天信达",
-      role: "开发工程师（大数据与人工智能方向）",
-      city: "北京顺义",
-      deadline: "预计 2026-12-08（招满即止）",
-      deadlineSort: "2026-12-08",
-      fit: "S",
-      channel: "大易官网",
-      url: "https://travelsky.hotjob.cn/SU6358e2600dcad448466b5464/pb/posDetail.html?postId=6aeaddbfe520070c28cb3d73&postType=campus",
-      extraLinks: [
-        { label: "校招列表", url: "https://travelsky.hotjob.cn/SU6358e2600dcad448466b5464/pb/school.html" }
-      ],
-      note: "复用已存简历（全集团限3岗、每家单位限1岗）。不卡工科代码，命中大模型/AI Agent/RAG/数据质量与数据标准。",
-      assistantDone: false,
-      assistantRev: 1,
-      assistantDate: "",
-      assistantTag: "待登录复用投递"
-    },
-    {
-      id: "travelsky-3",
-      priority: "P0",
-      company: "中国航信（3/3）· 移动科技（航旅纵横）",
-      role: "大数据工程师（实为 Agent 研发+评测） / 产品经理",
-      city: "北京石景山",
-      deadline: "预计 2026-12-08（招满即止）",
-      deadlineSort: "2026-12-08",
-      fit: "S",
-      channel: "大易官网",
-      url: "https://travelsky.hotjob.cn/SU6358e2600dcad448466b5464/pb/posDetail.html?postId=6aeade3be520070c28cb3e7e&postType=campus",
-      extraLinks: [
-        { label: "备选：产品经理/运营（不限专业）", url: "https://travelsky.hotjob.cn/SU6358e2600dcad448466b5464/pb/posDetail.html?postId=6aeade10e520070c28cb3e36&postType=campus" },
-        { label: "备选：云智科技·产品工程师", url: "https://travelsky.hotjob.cn/SU6358e2600dcad448466b5464/pb/posDetail.html?postId=6aeade3a2a94b3c602e35358&postType=campus" }
-      ],
-      note: "复用已存简历。大数据工程师 JD 明确做大模型智能体、评测闭环、MCP/skills/多智能体；若求稳不卡专业可改投同司产品经理/产品运营。",
-      assistantDone: false,
-      assistantRev: 1,
-      assistantDate: "",
-      assistantTag: "待登录复用投递"
-    },
     {
       id: "szse",
       priority: "P0",
@@ -673,7 +632,7 @@ window.TODO_DATA = {
     {
       id: "travelsky-1",
       priority: "P0",
-      company: "中国航信（1/3）· 股份公司",
+      company: "中国航信（股份公司）",
       role: "产品助理（AI方向）",
       city: "北京顺义",
       deadline: "预计 2026-12-08",
@@ -681,11 +640,11 @@ window.TODO_DATA = {
       fit: "S",
       channel: "大易官网",
       url: "https://travelsky.hotjob.cn/SU6358e2600dcad448466b5464/pb/account.html#/myDeliver",
-      note: "2026-12-05 12:07 提交，当前状态“投递中”，默认简历已保存。",
+      note: "2026-12-05 12:07 提交，系统实测限投 1 岗，已投满（投递中）。",
       assistantDone: true,
-      assistantRev: 1,
+      assistantRev: 2,
       assistantDate: "2026-12-05",
-      assistantTag: "助手核验已投"
+      assistantTag: "单岗已投满"
     },
     {
       id: "icfcc",
