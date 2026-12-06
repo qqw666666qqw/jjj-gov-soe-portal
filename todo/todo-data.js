@@ -1,9 +1,9 @@
 window.TODO_DATA = {
   meta: {
-    version: "2026-12-06-r1",
-    updatedAt: "2026-12-06 11:58",
+    version: "2026-12-06-r2",
+    updatedAt: "2026-12-06 14:35",
     updatedBy: "assistant",
-    note: "已同步勾选麒麟软件（产品经理 + AI研发工程师已投递），正在推进中国长城资产管理（北京总部）。"
+    note: "已同步勾选中国长城资产管理（J10510 业务数据分析 + J10515 应用开发 2/2 满额投完）。"
   },
   topMatchIds: [
     "caict",
@@ -107,11 +107,11 @@ window.TODO_DATA = {
       extraLinks: [
         { label: "应用开发岗(J10515)", url: "https://gwamcc.zhiye.com/campus/detail?jobAdId=04f616ac-61a3-4bc9-b7fa-917a0528eaf2" }
       ],
-      note: "金融+信息技术复合背景高度匹配，北森系统微信扫码登录。",
-      assistantDone: false,
-      assistantRev: 1,
-      assistantDate: "",
-      assistantTag: "待投递"
+      note: "业务数据分析管理岗（J10510）与应用开发岗（J10515）2 岗全部提交完成，已满额。",
+      assistantDone: true,
+      assistantRev: 2,
+      assistantDate: "2026-12-06",
+      assistantTag: "已投2/2满额"
     },
     {
       id: "bankoftianjin",
