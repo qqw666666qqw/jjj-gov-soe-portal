@@ -1,9 +1,9 @@
 window.TODO_DATA = {
   meta: {
-    version: "2026-12-05-r3",
-    updatedAt: "2026-12-05 21:40",
+    version: "2026-12-06-r1",
+    updatedAt: "2026-12-06 11:58",
     updatedBy: "assistant",
-    note: "已新增「明天滚动TODO」与「最匹配必冲」快捷筛选标签。"
+    note: "已同步勾选麒麟软件（产品经理 + AI研发工程师已投递），正在推进中国长城资产管理（北京总部）。"
   },
   topMatchIds: [
     "caict",
@@ -183,11 +183,11 @@ window.TODO_DATA = {
       extraLinks: [
         { label: "校招全部岗位", url: "https://kylinos.zhiye.com/campus/jobs" }
       ],
-      note: "22 岗在招，AI 研发职责直接命中 Agent/RAG/评测。",
-      assistantDone: false,
-      assistantRev: 1,
-      assistantDate: "",
-      assistantTag: "待投递"
+      note: "已投递「2027校招」产品经理与 AI研发工程师（最多可投4岗，如需补投 Python研发/测试开发/运营专员可随时继续）。",
+      assistantDone: true,
+      assistantRev: 2,
+      assistantDate: "2026-12-06",
+      assistantTag: "已投2岗"
     },
     {
       id: "szrcb",
