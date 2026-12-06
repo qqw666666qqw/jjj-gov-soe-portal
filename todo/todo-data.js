@@ -1,9 +1,9 @@
 window.TODO_DATA = {
   meta: {
-    version: "2026-12-06-r4",
-    updatedAt: "2026-12-06 17:05",
+    version: "2026-12-06-r5",
+    updatedAt: "2026-12-06 17:38",
     updatedBy: "assistant",
-    note: "已同步勾选万兴科技（AI产品经理已投递），当前推进天津银行（总行信息科技方向）。"
+    note: "已同步勾选中国电子 CEC（北京 4/4 满额投完：中资信创 AI for Data + 中电数创多模态 Agent & 产品经理 + 电子六所产品经理）。"
   },
   topMatchIds: [
     "caict",
@@ -217,11 +217,11 @@ window.TODO_DATA = {
       fit: "S",
       channel: "官网",
       url: "https://career.cec.com.cn/",
-      note: "在京央企数智主力，重点筛中电云、中电数创、中电空间。",
-      assistantDone: false,
-      assistantRev: 1,
-      assistantDate: "",
-      assistantTag: "待投递"
+      note: "全集团限投 4 岗已满额生效（均在北京）：中资信创 AI for Data应用工程师 + 中电数创算法工程师（多模态 Agent）& 产品经理 + 中国电子第六研究所产品经理。",
+      assistantDone: true,
+      assistantRev: 2,
+      assistantDate: "2026-12-06",
+      assistantTag: "已投4/4满额"
     },
     {
       id: "chinaunicom",
