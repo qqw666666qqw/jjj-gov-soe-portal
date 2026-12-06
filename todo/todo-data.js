@@ -1,9 +1,9 @@
 window.TODO_DATA = {
   meta: {
-    version: "2026-12-06-r3",
-    updatedAt: "2026-12-06 17:02",
+    version: "2026-12-06-r4",
+    updatedAt: "2026-12-06 17:05",
     updatedBy: "assistant",
-    note: "已同步勾选乐其集团 Leqee，万兴科技 AI产品经理草稿已填完待提交。"
+    note: "已同步勾选万兴科技（AI产品经理已投递），当前推进天津银行（总行信息科技方向）。"
   },
   topMatchIds: [
     "caict",
@@ -144,11 +144,11 @@ window.TODO_DATA = {
       extraLinks: [
         { label: "校招全部岗位", url: "https://wondersharecampus.zhiye.com/campus/jobs" }
       ],
-      note: "33 岗在招，专业不限，北森微信扫码登录。",
-      assistantDone: false,
-      assistantRev: 1,
-      assistantDate: "",
-      assistantTag: "待投递"
+      note: "AI产品经理（AI原生/创新方向）已于 2026-12-06 提交完成（万兴最多可投 5 岗，可按需复用补投 Agent 开发）。",
+      assistantDone: true,
+      assistantRev: 2,
+      assistantDate: "2026-12-06",
+      assistantTag: "已投递"
     },
     {
       id: "leqee",
