@@ -1,9 +1,9 @@
 window.TODO_DATA = {
   meta: {
-    version: "2026-12-06-r2",
-    updatedAt: "2026-12-06 14:35",
+    version: "2026-12-06-r3",
+    updatedAt: "2026-12-06 17:02",
     updatedBy: "assistant",
-    note: "已同步勾选中国长城资产管理（J10510 业务数据分析 + J10515 应用开发 2/2 满额投完）。"
+    note: "已同步勾选乐其集团 Leqee，万兴科技 AI产品经理草稿已填完待提交。"
   },
   topMatchIds: [
     "caict",
@@ -161,11 +161,11 @@ window.TODO_DATA = {
       fit: "S",
       channel: "官网直投",
       url: "https://www.zhipin.com/kj/lq2027",
-      note: "全站聚焦这三类核心 AI 岗。",
-      assistantDone: false,
-      assistantRev: 1,
-      assistantDate: "",
-      assistantTag: "待投递"
+      note: "已于 2026-12-06 提交完成。",
+      assistantDone: true,
+      assistantRev: 2,
+      assistantDate: "2026-12-06",
+      assistantTag: "已投递"
     },
 
     // ===== P1 招满即止抢投 =====
