@@ -280,6 +280,61 @@ code {
 .task-item input[type=checkbox] { margin-top: 5px; width: 17px; height: 17px; accent-color: var(--jade); flex-shrink: 0; }
 .task-item.done { background: var(--jade-soft); border-color: #b7dccf; }
 .task-item.done span { color: #2b5c4d; text-decoration: line-through; opacity: .82; }
+.day-group { margin: 16px 0 20px; }
+.day-group.is-overdue {
+  border-left: 4px solid var(--accent); background: #fff9f7;
+  border-radius: 10px; padding: 12px 14px;
+}
+.day-group.is-today {
+  border-left: 4px solid var(--jade); background: #f5fbf8;
+  border-radius: 10px; padding: 12px 14px;
+}
+.day-group-title {
+  font-size: 15px; font-weight: 700; color: var(--ink); margin: 0 0 8px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding-bottom: 6px; border-bottom: 1px dashed var(--border-strong);
+}
+.day-group-meta {
+  font-family: var(--mono); font-size: 12px; font-weight: 600;
+  color: var(--accent); background: var(--accent-soft); padding: 2px 9px; border-radius: 999px;
+}
+.day-status {
+  font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; white-space: nowrap;
+}
+.day-status.overdue { background: var(--accent); color: #fff; }
+.day-status.today { background: var(--jade); color: #fff; }
+.day-status.upcoming { background: #eceff4; color: #3d4857; }
+.hide-done .task-item.done { display: none; }
+.hide-done .day-group.all-done { display: none; }
+.all-done-banner {
+  display: none; background: var(--jade-soft); border: 1px solid #b7dccf; color: #164839;
+  border-radius: 10px; padding: 14px 16px; margin: 12px 0; font-size: 14px; font-weight: 600; text-align: center;
+}
+.hide-done.week-all-done .all-done-banner { display: block; }
+.week-goal-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 14px 0 24px;
+}
+@media (max-width: 720px) { .week-goal-grid { grid-template-columns: 1fr; } }
+.goal-card {
+  background: linear-gradient(180deg, #fffdf9 0%, #ffffff 100%);
+  border: 1px solid var(--border-strong); border-top: 4px solid var(--accent);
+  border-radius: 12px; padding: 15px 16px; box-shadow: var(--shadow);
+}
+.goal-card.jade { border-top-color: var(--jade); }
+.goal-card.gold { border-top-color: var(--gold); }
+.goal-card-kicker { font-size: 12px; font-weight: 700; color: var(--ink-muted); letter-spacing: 0.3px; }
+.goal-card-metric { font-family: var(--serif); font-size: 19px; font-weight: 700; color: var(--ink); margin: 5px 0 6px; line-height: 1.3; }
+.goal-card-desc { font-size: 13.5px; color: var(--ink-muted); margin: 0; line-height: 1.55; }
+.task-note-row { margin: 8px 0 0 27px; display: flex; align-items: flex-start; gap: 8px; }
+.task-note-input {
+  width: 100%; min-height: 34px; padding: 6px 10px; border-radius: 8px;
+  border: 1px dashed var(--border-strong); background: #fff; color: var(--ink);
+  font-family: var(--sans); font-size: 13px; line-height: 1.45; resize: none; overflow: hidden;
+  transition: border-color .15s ease, background .15s ease;
+}
+.task-note-input:focus { outline: none; border-style: solid; border-color: var(--jade); background: #fff; }
+.task-note-input.has-note { border-style: solid; border-color: #b7dccf; background: #fbfefc; }
+.task-item.done .task-note-input { text-decoration: none; opacity: 1; background: rgba(255,255,255,0.86); color: #164839; }
 .progress-card {
   background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px;
   padding: 14px 16px; margin: 12px 0 18px;
@@ -293,6 +348,31 @@ body.mask-mode .mem-key {
 body.mask-mode .mem-key:hover, body.mask-mode .mem-key.revealed {
   background: var(--gold-soft); color: var(--accent);
 }
+
+/* Time-block grouped TODO cards */
+.time-block {
+  margin: 10px 0 12px; padding: 12px 14px; border-radius: 11px;
+  background: #ffffff; border: 1px solid var(--border);
+  border-left: 4px solid var(--jade); box-shadow: 0 2px 8px rgba(29,36,48,0.03);
+}
+.time-block.tb-gold { border-left-color: var(--gold); }
+.time-block.tb-red { border-left-color: var(--accent); }
+.time-block.tb-done { opacity: 0.72; background: #f8fbf9; border-color: #cde3da; }
+#week1Tasks.hide-done .time-block.tb-done { display: none; }
+.tb-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.tb-title { font-weight: 700; font-size: 14.8px; color: var(--ink); }
+.tb-meta { font-family: var(--mono); font-size: 12px; color: var(--ink-muted); }
+.tb-goal {
+  font-size: 13px; color: #195140; background: #f2f8f5; border: 1px solid #d7eae1;
+  border-radius: 7px; padding: 6px 10px; margin-bottom: 10px; line-height: 1.5;
+}
+.time-block.tb-gold .tb-goal { color: #754e0b; background: #fdf8ec; border-color: #ecdab2; }
+.time-block.tb-red .tb-goal { color: #822916; background: #fff4f0; border-color: #f0cbc0; }
+.time-block .check-list { margin: 0; }
+
 /* Quiz styles */
 .quiz-toolbar {
   position: sticky; top: 62px; z-index: 40;
@@ -340,6 +420,62 @@ body.mask-mode .mem-key:hover, body.mask-mode .mem-key.revealed {
   font-family: var(--serif); font-size: 18px; font-weight: 700;
   margin: 26px 0 12px; padding-left: 12px; border-left: 4px solid var(--accent);
 }
+
+/* Enriched Quiz Explanations, Topic Extensions & Tianjin 100-Q Fill-in-Blank */
+.q-meta-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+.badge.topic { background: #eef2f7; color: #2a4365; border: 1px solid #d5dfec; }
+.badge.roi-hi { background: #fff0ea; color: #a52f16; border: 1px solid #f0c2b5; }
+.badge.roi-lo { background: #f2f1ed; color: #6c6a63; border: 1px solid #dedad0; }
+.q-explain {
+  margin-top: 12px; padding: 12px 14px; border-radius: 10px;
+  background: #faf8f3; border: 1px solid var(--border); font-size: 13.8px; line-height: 1.65;
+}
+.q-explain-row { margin-bottom: 6px; }
+.q-explain-row:last-child { margin-bottom: 0; }
+.q-explain-label { font-weight: 700; color: var(--ink); margin-right: 4px; }
+.q-explain-ext { color: #1a5443; }
+.q-rel-wrap {
+  margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--border);
+  display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: 12.5px;
+}
+.rel-chip {
+  display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px;
+  border: 1px solid var(--border-strong); background: #fff; color: var(--ink);
+  font-size: 12px; cursor: pointer; font-family: var(--sans); transition: all .15s ease;
+}
+.rel-chip:hover { border-color: var(--jade); background: var(--jade-soft); color: #124033; }
+.rel-chip.cross { border-color: #d9b56c; background: #fffaf0; color: #7a520b; }
+.rel-chip.cross:hover { border-color: var(--gold); background: var(--gold-soft); }
+@keyframes flashCard {
+  0% { box-shadow: 0 0 0 0 rgba(191,138,44,0.65); background: #fff9e8; }
+  70% { box-shadow: 0 0 0 8px rgba(191,138,44,0.12); background: #fffdf5; }
+  100% { box-shadow: 0 3px 14px rgba(29,36,48,0.04); }
+}
+.q-card.flash-focus { animation: flashCard 1.4s ease-out; border-color: var(--gold); }
+.quiz-filter-row {
+  display: flex; gap: 8px; flex-wrap: wrap; align-items: center; width: 100%;
+  padding-top: 10px; margin-top: 4px; border-top: 1px dashed var(--border);
+}
+.q-select {
+  padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border-strong);
+  background: #fff; color: var(--ink); font-family: var(--sans); font-size: 13px; cursor: pointer;
+}
+.tj-blank-wrap { display: inline-flex; align-items: center; vertical-align: baseline; margin: 0 3px; }
+.tj-blank-input {
+  width: 128px; max-width: 44vw; padding: 2px 8px; border: none; border-bottom: 2px solid var(--ink-muted);
+  background: #f8f5ec; color: var(--ink); font-family: var(--sans); font-size: 14.5px; font-weight: 600;
+  border-radius: 4px 4px 0 0; text-align: center; transition: all .15s ease;
+}
+.tj-blank-input:focus { outline: none; border-bottom-color: var(--jade); background: #fff; }
+.tj-blank-input.is-ok { border-bottom-color: var(--jade); background: var(--jade-soft); color: #124033; }
+.tj-blank-input.is-miss { border-bottom-color: var(--accent); background: var(--accent-soft); color: #7e2614; }
+.tj-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+.tj-ans-pill {
+  display: inline-block; padding: 2px 9px; border-radius: 6px;
+  background: var(--jade-soft); color: #124033; font-weight: 700; font-size: 14px;
+  border: 1px solid #a9d5c5; margin-right: 6px;
+}
+
 /* Syllabus styles */
 h4.sec-h4 { font-size: 15px; margin: 16px 0 8px; color: var(--jade); font-weight: 700; }
 .example-q {
@@ -402,8 +538,9 @@ details.ans-box p { margin: 8px 0 2px; color: #163d31; }
     </a>
     <nav class="nav-links" role="tablist" aria-label="备考功能切屏">
       <button type="button" class="nav-pill active" data-tab="home" onclick="switchTab('home')"><span class="pill-dot"></span>备考首页</button>
-      <button type="button" class="nav-pill" data-tab="plan" onclick="switchTab('plan')"><span class="pill-dot"></span>22天冲刺与时政</button>
+      <button type="button" class="nav-pill" data-tab="plan" onclick="switchTab('plan')"><span class="pill-dot"></span>21天冲刺与时政</button>
       <button type="button" class="nav-pill" data-tab="quiz" onclick="switchTab('quiz')"><span class="pill-dot"></span>河西55题刷题</button>
+      <button type="button" class="nav-pill" data-tab="tjsz" onclick="switchTab('tjsz')"><span class="pill-dot"></span>天津时政100题</button>
       <button type="button" class="nav-pill" data-tab="syllabus" onclick="switchTab('syllabus')"><span class="pill-dot"></span>官方大纲文字版</button>
       <button type="button" class="nav-pill" data-tab="readme" onclick="switchTab('readme')"><span class="pill-dot"></span>资料与刷题入口</button>
     <button type="button" class="nav-pill" onclick="openSyncModal()" title="手机/iPad/电脑互传打卡与错题进度">⇄ 同步进度</button><a class="nav-pill" href="../" title="返回京津冀考公与国央企日历">↗ 投递日历</a>
@@ -418,40 +555,41 @@ details.ans-box p { margin: 8px 0 2px; color: #163d31; }
     <div>
       <div class="hero-tag">2027第一批 · 河西区公共信用中心 · 价格认定岗（#590）</div>
       <h1>2027 天津事业单位备考统一入口</h1>
-      <p>所有官方招考原件、考试大纲、10 套天津历年真题、22 天冲刺打卡计划与 2026 时政市情速记均已整理归档。全部 Markdown 文档已转为离线可交互网页，打开即看、离线可用。</p>
+      <p>所有官方招考原件、考试大纲、10 套天津历年真题、21 天冲刺打卡计划与 2026 时政市情速记均已整理归档。已完成报名缴费与行测摸底，按最新 71.5 小时每周滚动排期冲刺笔试。</p>
       <div class="hero-actions">
-        <a class="hero-btn main" href="#plan" onclick="switchTab('plan');return false;">进入 22 天冲刺打卡 →</a>
-        <a class="hero-btn ghost" href="#quiz" onclick="switchTab('quiz');return false;">直接刷河西 55 题</a>
-        <a class="hero-btn ghost" href="https://zxbm.tjtalents.com.cn/wsbm_5t/index.html#/login" target="_blank" rel="noopener">查初审 / 网上缴费</a>
+        <a class="hero-btn main" href="#plan" onclick="switchTab('plan');return false;">进入 21 天冲刺打卡 →</a>
+        <a class="hero-btn ghost" href="#quiz" onclick="switchTab('quiz');return false;">河西 55 题（含解析）</a>
+        <a class="hero-btn ghost" href="#tjsz" onclick="switchTab('tjsz');return false;">天津时政 100 题填空</a>
+        <a class="hero-btn ghost" href="https://zxbm.tjtalents.com.cn/wsbm_5t/index.html#/login" target="_blank" rel="noopener">报名系统（准考证/查分）</a>
       </div>
     </div>
     <div class="countdown-box">
       <div class="cd-label">距离笔试开考（2026-12-26 13:30）</div>
       <div class="cd-num" id="cdNum">计算中...</div>
-      <div class="cd-sub">13:30–15:00 《职业能力测验》（90分钟）<br>15:30–17:30 《综合知识·文字综合类》（120分钟）</div>
+      <div class="cd-sub">《职业能力测验》（往年 90m/90题 或 120m/110题）<br>《综合知识·文字综合类》（按最严 90m 练，以准考证为准）</div>
     </div>
   </section>
 
   <section class="timeline">
-    <div class="tl-item urgent">
-      <div class="tl-date">截止 12-08 16:00</div>
-      <div class="tl-title">资格初审反馈</div>
-      <div class="tl-desc">提交后 48 小时内出结果，记得登录查审核状态</div>
-    </div>
-    <div class="tl-item urgent">
-      <div class="tl-date">截止 12-09 16:00</div>
-      <div class="tl-title">网上缴费（90元）</div>
-      <div class="tl-desc">初审通过后立即缴费，逾期未缴视为放弃</div>
-    </div>
     <div class="tl-item">
+      <div class="tl-date">已完成 ✓</div>
+      <div class="tl-title">报名、缴费与职测摸底</div>
+      <div class="tl-desc">前置流程已全部完成，12-05 起按 21 天计划专心冲刺</div>
+    </div>
+    <div class="tl-item urgent">
       <div class="tl-date">12-23 09:00 起</div>
       <div class="tl-title">打印笔试准考证</div>
       <div class="tl-desc">确认考场地址，提前备齐 2B 铅笔与黑色中性笔</div>
     </div>
-    <div class="tl-item">
+    <div class="tl-item urgent">
       <div class="tl-date">12-26 13:30</div>
       <div class="tl-title">正式笔试（下午连考）</div>
-      <div class="tl-desc">职测 90 分钟 + 综合知识（文字综合类）120 分钟</div>
+      <div class="tl-desc">职测（90m/90题或120m/110题）+ 综合知识（以准考证为准）</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">2027-01-15 09:00</div>
+      <div class="tl-title">笔试成绩查询</div>
+      <div class="tl-desc">总成绩 = 笔试÷2×50% + 结构化面试×50%（1:3 进面）</div>
     </div>
   </section>
 
@@ -470,14 +608,14 @@ details.ans-box p { margin: 8px 0 2px; color: #163d31; }
   <div class="sec-block" data-block="html">
     <h2 class="sec-title">网页版核心资料（原 Markdown 已全部转制为 HTML）<span class="sub">浏览器直接阅读 · 支持打卡与交互刷题</span></h2>
     <div class="card-grid">
-<div class="res-card featured" data-cat="plan" data-search="22天冲刺计划与时政市情速记 12月4日—25日每日复习排期（可勾选打卡），含 2026 全国/天津/河西区/信用体系“十五五”时政速记（支持遮盖背诵）与公文议论文模板。 核心手册">
+<div class="res-card featured" data-cat="plan" data-search="21天冲刺计划与时政市情速记 12月5日—25日每周滚动排期（71.5h，每日打卡置顶且勾选即隐藏），含资料分析稳准打法、2026 全国/天津/河西区时政速记与公文议论文模板。 核心手册">
   <div>
     <div class="res-top">
       <span class="badge red">核心手册</span>
       <span class="res-meta">交互网页 · 可打卡</span>
     </div>
-    <div class="res-title">22天冲刺计划与时政市情速记</div>
-    <p class="res-desc">12月4日—25日每日复习排期（可勾选打卡），含 2026 全国/天津/河西区/信用体系“十五五”时政速记（支持遮盖背诵）与公文议论文模板。</p>
+    <div class="res-title">21天冲刺计划与时政市情速记</div>
+    <p class="res-desc">12月5日—25日每周滚动排期（71.5h，每日打卡置顶且勾选即隐藏），含资料分析稳准打法、2026 全国/天津/河西区时政速记与公文议论文模板。</p>
   </div>
   <div class="res-foot">
     <a class="btn primary" href="#plan" onclick="switchTab('plan');return false;">进入阅读</a>
@@ -485,18 +623,33 @@ details.ans-box p { margin: 8px 0 2px; color: #163d31; }
   </div>
 </div>
 
-<div class="res-card featured" data-cat="zh" data-search="2020河西区《综合知识》真题精选（55题） 河西区本区真题完整 55 题交互版：点击选项自动判分、支持背题模式、只看错题与进度本地保存。 在线刷题">
+<div class="res-card featured" data-cat="zh" data-search="2020河西区《综合知识》真题精选（55题） 河西区本区真题 55 题升级版：新增逐题考点解析、20 天高产必救/可略标签、同主题题目一键延伸及天津新时政跨库联动。 在线刷题">
   <div>
     <div class="res-top">
       <span class="badge jade">在线刷题</span>
       <span class="res-meta">交互刷题 · 55题含答案</span>
     </div>
-    <div class="res-title">2020河西区《综合知识》真题精选（55题）</div>
+    <div class="res-title">2020河西区《综合知识》真题精选（55题·含解析延伸）</div>
     <p class="res-desc">河西区本区真题完整 55 题交互版：点击选项自动判分、支持背题模式、只看错题与进度本地保存。</p>
   </div>
   <div class="res-foot">
     <a class="btn primary" href="#quiz" onclick="switchTab('quiz');return false;">进入阅读</a>
     
+  </div>
+</div>
+
+
+<div class="res-card featured" data-cat="zh plan" data-search="2025—2026天津本市时政填空100题 政策战略 京津冀 上合 天开园 生态民生 交互填空 必背核心 解析">
+  <div>
+    <div class="res-top">
+      <span class="badge gold">本市时政</span>
+      <span class="res-meta">交互填空 · 100题含解析</span>
+    </div>
+    <div class="res-title">天津本市时政填空 100 题（2025—2026）</div>
+    <p class="res-desc">按 5 大主题与 3 天批次拆解（更新至 2026 年 9 月），支持直接填空核对、必背核心与冷门小数分层、逐题解析与同主题联动。</p>
+  </div>
+  <div class="res-foot">
+    <a class="btn primary" href="#tjsz" onclick="switchTab('tjsz');return false;">开始刷题</a>
   </div>
 </div>
 
@@ -835,17 +988,17 @@ details.ans-box p { margin: 8px 0 2px; color: #163d31; }
   <div class="doc-layout">
     <aside class="toc-box">
       <div class="toc-title">本页目录</div>
-      <ul class="toc-list"><li><a class="" href="#plan-sec-1">一、考务时间线与笔试科目结构</a></li>
-<li><a class="sub" href="#plan-sub-1">0基础 × 66小时（每天3小时）战略取舍原则</a></li>
-<li><a class="" href="#plan-sec-2">二、22 天冲刺日程表（0基础·每天3小时精准排期，12月4日晚—12月25日）</a></li>
-<li><a class="sub" href="#plan-sub-2">第一阶段：0基础扫盲 + 方法速成（12月4日—12月11日，8天 × 3h = 24h）</a></li>
-<li><a class="sub" href="#plan-sub-3">第二阶段：奇偶日分科限时真题实战（12月12日—12月20日，9天 × 3h = 27h）</a></li>
-<li><a class="sub" href="#plan-sub-4">第三阶段：错题清零 + 模板固化（12月21日—12月25日，5天 × 3h = 15h）</a></li>
-<li><a class="" href="#plan-sec-3">三、2026 全国与天津高频时政市情速记（已核实）</a></li>
+      <ul class="toc-list"><li><a class="" href="#plan-sec-1">一、本周每日计划与打卡（12-05 至 12-11）</a></li>
+<li><a class="" href="#plan-sec-2">二、本周必须达成的目标与水平</a></li>
+<li><a class="" href="#plan-sec-3">三、三周总里程碑、战略与考务</a></li>
+<li><a class="sub" href="#plan-sub-1">1. 第 2 周 &amp; 第 3 周目标水平</a></li>
+<li><a class="sub" href="#plan-sub-2">2. 摸底定制战略取舍原则</a></li>
+<li><a class="sub" href="#plan-sub-3">3. 待办考务节点与科目结构</a></li>
+<li><a class="" href="#plan-sec-4">四、2026 全国与天津高频时政市情速记</a></li>
 <li><a class="sub" href="#plan-sub-5">1. 2026 年全国两会《政府工作报告》（2026-03-05，十四届全国人大四次会议）</a></li>
 <li><a class="sub" href="#plan-sub-6">2. 2026 年天津市《政府工作报告》（2026-01-26，市十八届人大四次会议）</a></li>
 <li><a class="sub" href="#plan-sub-7">3. 河西区与公共信用体系重点素材（大作文 &amp; 面试直击）</a></li>
-<li><a class="" href="#plan-sec-4">四、《综合知识（文字综合类）》主观题速成模板</a></li>
+<li><a class="" href="#plan-sec-5">五、《综合知识（文字综合类）》主观题速成模板</a></li>
 <li><a class="sub" href="#plan-sub-8">1. 应用文/公文标准结构（拿满格式分）</a></li>
 <li><a class="sub" href="#plan-sub-9">2. 大作文（800—1000 字议论文）高分五段框架</a></li></ul>
       <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px">
@@ -854,75 +1007,279 @@ details.ans-box p { margin: 8px 0 2px; color: #163d31; }
       </div>
     </aside>
     <article class="paper">
-      <div class="page-kicker">0基础 · 每天3小时（66小时）定制版 · 河西区价格认定岗（#590）</div>
-      <h1 class="doc-title">2026 天津事业单位 22 天冲刺计划与时政市情速记</h1>
-      <div class="doc-meta">针对零考公基础 × 每天 3 小时定制：8 天扫盲速成 + 9 天奇偶日分科刷卷 + 5 天错题与作文固化（支持每日勾选打卡与时政数字遮盖背诵）</div>
-      <div class="callout jade">更新日期：2026-12-04（0基础·每天3小时定制版，总计约66小时）｜ 笔试日期：2026-12-26（周六）下午 ｜ 目标岗位：<code>#590</code> 天津市河西区发展和改革委员会下属 · 天津市河西区公共信用中心 · 价格认定岗（专技岗，招 1 人，限 2027 届应届硕士）</div>
-<h2 class="sec-h2" id="plan-sec-1">一、考务时间线与笔试科目结构</h2>
-<table class="styled">
-<tr><th>节点</th><th>时间</th><th>要点</th></tr>
-<tr><td>网上报名</td><td>2026-12-01 09:00 至 <strong>12-07 16:00</strong></td><td>尽快提交，避免最后一天审核拥堵</td></tr>
-<tr><td>资格初审</td><td>截止 <strong>2026-12-08 16:00</strong></td><td>提交后 48 小时内反馈</td></tr>
-<tr><td>网上缴费</td><td>截止 <strong>2026-12-09 16:00</strong></td><td>两科共 90 元（未缴费视为放弃）</td></tr>
-<tr><td>打印准考证</td><td><strong>2026-12-23 09:00 起</strong></td><td>留意考点地址与入场要求</td></tr>
-<tr><td>笔试科目 1</td><td><strong>12-26 13:30—15:00（90分钟）</strong></td><td><code>《职业能力测验》</code>（满分 100 分，全客观题，100 题左右）</td></tr>
-<tr><td>笔试科目 2</td><td><strong>12-26 15:30—17:30（120分钟）</strong></td><td><code>《综合知识（文字综合类）》</code>（满分 100 分，公基客观题 + 主观写作题）</td></tr>
-<tr><td>笔试成绩</td><td>预计 2027 年 1 月公布</td><td>笔试总分 = 职测×50% + 综合知识×50%（以岗位表与公告为准）</td></tr>
-</table>
-<h3 class="sec-h3" id="plan-sub-1">0基础 × 66小时（每天3小时）战略取舍原则</h3>
-<ul class="clean-list">
-<li><strong>核心原则：抓大放小，只啃 22 天内能稳定涨分的模块</strong>，零基础绝对不要买厚教材从头啃，也不要在低性价比冷门常识上耗时间。</li>
-<li><strong><code>《职业能力测验》</code>（目标 72–78+）</strong>：</li>
-<li style="margin-left:18px;list-style-type:circle"><strong>必拿高分（占 60%+ 分值）</strong>：① <strong>资料分析</strong>（理工/数据背景学 4 小时公式+速算就能稳 80–90%）；② <strong>判断推理</strong>（图推/定义/类比/逻辑口诀化，短期涨分最快）；③ <strong>天津特色数字推理</strong>（3 小时掌握 6 大规律）。</li>
-<li style="margin-left:18px;list-style-type:circle"><strong>战略控时</strong>：言语理解抓转折/因果/对策主旨句稳 70%+；<strong>复杂数学运算</strong>（行程/排列组合难题）考场超过 60 秒直接跳过，最后统一蒙 B/C。</li>
-<li><strong><code>《综合知识（文字综合类）》</code>（目标 70–76+）</strong>：</li>
-<li style="margin-left:18px;list-style-type:circle"><strong>主观写作是半壁江山（约 50–60 分）</strong>：用 12 小时吃透公文格式 + 材料关键词摘抄法 + 议论文五段三分框架，考前<strong>亲手写满 4 篇完整卷</strong>，比死背公基涨分快 3 倍。</li>
-<li style="margin-left:18px;list-style-type:circle"><strong>客观公基只抓 3 大高产块</strong>：① <strong>2025–2026 时政与天津市情</strong>；② <strong>马哲/中特/二十届四中全会</strong>；③ <strong>法定公文常识 + 事业单位人事管理条例 + 宪法/行政法/民法典高频考点</strong>。文史/地理/科技冷门散题<strong>战略放弃</strong>，靠刷真题顺带记即可。</li>
-<li><strong>免费速成视频搭配建议</strong>：B 站搜“粉笔资料分析速成/花生十三资料”“粉笔判断推理规律”“天津数字推理速成”“事业单位公文与大作文五段三分”，<strong>每天看课不超过 1 小时，其余 2 小时必须用来做题、背诵和动手写</strong>。</li>
-</ul>
-<h2 class="sec-h2" id="plan-sec-2">二、22 天冲刺日程表（0基础·每天3小时精准排期，12月4日晚—12月25日）</h2>
+      <div class="page-kicker">剩余 21 天 · 71.5小时（今日剩2h · 周末5h/周三五4h/其余2.5h）· 河西区价格认定岗（#590）</div>
+      <h1 class="doc-title">2026 天津事业单位 21 天冲刺计划与时政市情速记</h1>
+      <div class="doc-meta">每日计划置顶：已完成任务勾选即隐藏，之前日期累计未完成任务自动标红保留置顶；资料分析采用“弃花式速算、截位直除一招通吃、先准后快”路线</div>
+      <div class="callout jade">更新日期：2026-12-05 午后版（今日剩余 2h，本周 22.5h，三周总计 71.5h）｜ 笔试日期：2026-12-26（周六）下午 ｜ 目标岗位：<code>#590</code> 天津市河西区发展和改革委员会下属 · 天津市河西区公共信用中心 · 价格认定岗（专技岗，招 1 人，限 2027 届应届硕士）</div>
+
+<h2 class="sec-h2" id="plan-sec-1">一、本周每日计划与打卡（12月5日—12月11日，共 22.5h · 勾选即隐藏）</h2>
 
 <div class="progress-card no-print">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-    <div><strong>22 天打卡进度（0基础·每日3小时）</strong>：<span id="planStat">已完成 0 项</span></div>
-    <button class="btn" type="button" onclick="resetPlanChecks()">重置打卡</button>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+    <div><strong>第 1 周打卡进度（按大时间块拆分为 34 个分步小项）</strong>：<span id="planStat">已完成 0 / 34 小项（0%）</span></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" type="button" id="toggleDoneBtn" onclick="toggleHideDone()">显示已完成 (0)</button>
+      <button class="btn jade" type="button" id="copyReviewBtn" onclick="copyWeekReview()">复制本周复盘汇总</button>
+      <button class="btn" type="button" onclick="resetPlanChecks()">重置本周打卡</button>
+    </div>
   </div>
   <div class="pbar"><div id="planFill" class="pbar-fill"></div></div>
 </div>
 
-<h3 class="sec-h3" id="plan-sub-2">第一阶段：0基础扫盲 + 方法速成（12月4日—12月11日，8天 × 3h = 24h）</h3>
-<ul class="check-list">
-<li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_plan_v2_day_1"><span><strong>Day 1（今晚 12-04，裸考摸底日，3h）</strong>：① 1.5h 严格限时 90 分钟裸考本地 <code>2020-08-20_天津河西区_职业能力测验真题.docx</code>（铃响即停笔，记下各模块耗时与未做完题数）；② 0.5h 对照卷末答案统计言语/数量（含数推）/判断/资料各模块正确率；③ 1h 在本站【河西 55 题刷题】限时 30 分钟裸测完 55 道公基题，另花 30 分钟通读【官方大纲文字版】，把摸底数据发给 AI 定制薄弱项补强清单。</span></label></li>
-<li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_plan_v2_day_2"><span><strong>Day 2（12-05，3h）</strong>：① 1.5h 针对摸底最易提分项攻克<strong>资料分析 6 大公式</strong>（基期/现期/增长率/增长量/比重/平均数）+ 截位直除，专项刷 20 题；② 1h 速学天津特色<strong>数字推理 6 大规律</strong>并练 15 题；③ 0.5h 复盘 Day 1 职测错题与河西 55 题错题。</span></label></li>
-<li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_plan_v2_day_3"><span><strong>Day 3（12-06，3h）</strong>：① 2h 速学<strong>判断推理前半部分</strong>（图形推理位置/样式/属性/数量规律 + 逻辑翻译推理口诀），粉笔刷 35 题；② 1h 背诵本页“2026 全国两会《政府工作报告》”核心数字（开启<strong>遮盖背诵模式</strong>自测）。</span></label></li>
-<li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_plan_v2_day_4"><span><strong>Day 4（12-07，3h）</strong>：① 1.5h 速学<strong>判断推理后半部分</strong>（加强削弱论证 + 定义判断/类比推理）并刷 30 题；② 1.5h 速学<strong>言语理解</strong>（中心理解抓转折/因果/对策句 + 逻辑填空找对应词），刷 30 题。</span></label></li>
-<li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_plan_v2_day_5"><span><strong>Day 5（12-08，3h）</strong>：① 1.5h 公基高产块①：过一遍<strong>马哲核心原理 + 中特/二十届四中全会</strong>高频考点，并背诵本页“2026 天津市政府工作报告与河西市情”；② 1.5h 粉笔 App 刷天津事业单位<strong>政治/时政</strong> 60 题并收藏错题。</span></label></li>
-<li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_plan_v2_day_6"><span><strong>Day 6（12-09，3h｜务必确认 16:00 前完成 90 元缴费！）</strong>：① 1.5h 公基高产块②：速背<strong>15 种法定公文文种与行文规则 + 事业单位人事管理条例 + 宪法/行政法/民法典高频点</strong>；② 1.5h 刷本地 <code>2020-09-05_天津东丽区_综合知识文字综合类真题.docx</code> 客观题并核对答案。</span></label></li>
-<li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_plan_v2_day_7"><span><strong>Day 7（12-10，3h）</strong>：① 1.5h 攻克<strong>主观题①（材料概括 + 小公文）</strong>：熟记通知/倡议书/工作方案/简报格式与“材料高频词摘抄 + 分类加小标题”套路；② 1.5h 找 1 道天津/联考应用文真题<strong>亲手在纸上写完整 1 篇</strong>，对照参考答案修改要点。</span></label></li>
-<li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_plan_v2_day_8"><span><strong>Day 8（12-11，3h）</strong>：① 1.5h 攻克<strong>主观题②（800–1000 字议论文）</strong>：背熟下方“五段三分式”框架，提前备好 3 组通用分论点素材（数智创新、基层治理/诚信、民生服务）；② 1.5h 限时<strong>亲手写完第 1 篇 900 字大作文</strong>（不求文采，求结构完整、字迹工整）。</span></label></li>
+
+<details class="ans-box" open style="background:#fffdf7;border-color:#d9c39a;margin:14px 0 20px">
+  <summary style="color:var(--accent);font-size:15.5px">📌 资料分析 1 页纸救命速查卡（正面 6 大公式口诀 + 背面 5 组易混词，前 3 天允许开卷对照！）</summary>
+  <div style="margin-top:10px;font-size:13.8px;line-height:1.7;color:var(--ink)">
+    <p style="margin:0 0 8px"><strong>第一步｜20 秒建数据地图（严禁读数字！）</strong>：拿到材料先看<strong>标题</strong>（主体/范围/年份）→ 看<strong>时间</strong>（现期/基期、同比/环比）→ 圈<strong>主体</strong>（文字只看每段首句圈简称如“国/民/外”；表格确认<strong>行还是列是主体</strong>防串行；图形看柱/折/饼与坐标轴）。读题干 5 秒圈 3 处：① <strong>时间（同比/环比圈两遍）</strong>；② <strong>主体词</strong>；③ <strong>结尾问法与单位</strong>。</p>
+    <p style="margin:0 0 8px;padding:6px 10px;background:#fff4f0;border:1px solid #f0cbc0;border-radius:7px"><strong>⚠️ 5 组必防文字易混词（背到不用想）</strong>：① <code>同比 vs 环比</code> ｜ ② <code>百分点 vs 百分比(%)</code> ｜ ③ <code>是几倍 (A÷B) vs 多几倍 (A÷B-1)</code> ｜ ④ <code>增长率(%) vs 增长量(带单位)</code> ｜ ⑤ <code>基期(早一年) vs 现期(同年)</code></p>
+    <table class="styled" style="margin:8px 0 10px;font-size:13.2px">
+      <tr><th>6 大高频题型（覆盖 90% 考题）</th><th>题干一眼识别词</th><th>唯一公式 + 句子口诀记形法</th></tr>
+      <tr><td><strong>1. 基期量</strong></td><td>时间比材料<strong>早一年</strong>，问具体数值（带单位）</td><td><code>基期 = 现期 ÷ (1 + r)</code>（下降用 <code>1 - |r|</code>）</td></tr>
+      <tr><td><strong>2. 增长率 r</strong></td><td>问增长/下降了<strong>百分之几（%）</strong>、增速快慢</td><td><code>r = 增长量 ÷ 基期 = (现期 - 基期) ÷ 基期</code>；混合增长率口诀：<strong>“中间偏大（偏基期大）”</strong></td></tr>
+      <tr><td><strong>3. 增长量</strong></td><td>问比上年<strong>增加/减少多少</strong>（<strong>一定带单位</strong>！）</td><td><code>现期 - 基期</code>；给 <code>r≈1/N</code>：增长 <code>现期÷(N+1)</code>，下降 <code>现期÷(N-1)</code>；比较：<strong>大大则大</strong>，一大一小比 <code>现期×r</code></td></tr>
+      <tr><td><strong>4. 现期比重 / 平均 / 倍数</strong></td><td>时间<strong>同年</strong>：问“A 占 B”“平均每 B 有多少 A”“是/多几倍”</td><td>比重 <code>A÷B</code>；平均数<strong>后÷前</strong>（“每/单位”后放分母）；平均数增长率口诀：<strong>“总量减份数，除以一加份数”</strong> <code>(a-b)/(1+b)</code></td></tr>
+      <tr><td><strong>5. 基期比重 / 平均 / 倍数</strong></td><td>时间<strong>早一年</strong>，问占比 / 平均 / 倍数</td><td><code>现期 (A ÷ B) × (1 + b) ÷ (1 + a)</code>（<code>a</code> 分子增速，<code>b</code> 分母增速；先除 <code>A÷B</code> 再看后半项大于/小于 1 秒选）</td></tr>
+      <tr><td><strong>6. 两期比重升降 / 变化量</strong></td><td>问今年占比比上年<strong>上升/下降几个百分点</strong></td><td><strong>免算送分！</strong><code>a &gt; b</code> 上升、<code>a &lt; b</code> 下降，差值必 <strong>&lt; |a - b|</strong>；精准口诀：<strong>“部分减整体，除以一加部分”</strong> 再乘现期比重</td></tr>
+    </table>
+    <p style="margin:0 0 6px"><strong>第二步｜先看选项定精度 + 截位量级铁律</strong>：① 选项<strong>首位不同</strong> → 截 2 位直除，商出第 1 位即停；② <strong>首位同、次位不同</strong> → 截 3 位竖式直除；③ 极接近（如 325/327/329）→ 截 4 位或精算。<strong>致命避坑：分子分母必须保持数量级同步变小（如 12345÷6789 → 123÷68），绝不能一个截 2 位一个截 4 位！</strong> 乘法巧算用<strong>整数拆分</strong>（如 <code>345×18% = 345×20% - 345×2% = 69 - 6.9 = 62.1</code>）。</p>
+    <p style="margin:0"><strong>第三步｜12 个保命百化分（记关键锚点往旁推）</strong>：<code>1/2=50%</code> · <code>1/3=33.3%</code> · <code>1/4=25%</code> · <code>1/5=20%</code> · <strong><code>1/6=16.7%</code></strong> · <code>1/7=14.3%</code> · <strong><code>1/8=12.5%</code></strong> · <code>1/9=11.1%</code> · <code>1/10=10%</code> · <code>1/11=9.1%</code> · <code>1/12=8.3%</code> · <code>1/13=7.7%</code>（<code>1/14=7.1%</code> · <code>1/15=6.7%</code> · <code>1/16=6.25%</code>）。忘了就用 <code>100 ÷ 百分数 ≈ N</code>。</p>
+  </div>
+</details>
+
+<div id="week1Tasks" class="hide-done">
+  <div class="all-done-banner">第 1 周全部任务已清空！点上方「复制本周复盘汇总」发给 AI，自动读取每个小项记录并定制第 2 周精细计划。</div>
+
+  <div class="day-group" data-date="2026-12-05">
+    <div class="day-group-title"><span>Day 1 · 12-05（周六，已完成）｜资料初测 + 河西公基摸底与言语查因</span><span style="display:inline-flex;gap:6px;align-items:center"><span class="day-status upcoming"></span><span class="day-group-meta">2.0h · 2 小项</span></span></div>
+    <div class="time-block">
+      <div class="tb-head"><span class="tb-title">模块 A · 2.0h｜首日摸底查因</span><span class="tb-meta"></span></div>
+      <div class="tb-goal">🎯 <strong>本块目的</strong>：查清资料慢错根因、摸底河西 55 题公基基线、定位言语未归类 10 题真身（已确认=篇章阅读）。</div>
+      <ul class="check-list">
+        <li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_w1b_d1_t1"><span><strong>[1.0h] 资料专题 A（基期/现期 + 增长率，纯截位直除）</strong>：不限时精刷 15 道基期与增长率单题，强制圈出时间与主体词。</span></label></li>
+        <li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_w1b_d1_t2"><span><strong>[1.0h] 河西 55 题公基摸底 + 查明言语未归类 10 题</strong>：在本站【河西 55 题刷题】完成摸底并查清言语未归类题型。</span></label></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="day-group" data-date="2026-12-06">
+    <div class="day-group-title"><span>Day 2 · 12-06（周日 · 未完成项次日自动标红顺延置顶）｜资料摸索 + 篇章定位法 + 天津时政 1–35</span><span style="display:inline-flex;gap:6px;align-items:center"><span class="day-status upcoming"></span><span class="day-group-meta">5.0h · 4 小项</span></span></div>
+    <div class="time-block tb-red">
+      <div class="tb-head"><span class="tb-title">模块 A · 3.0h｜资料分析基础试水与拆解</span><span class="tb-meta"></span></div>
+      <div class="tb-goal">🎯 <strong>本块目的</strong>：熟悉 12 个百化分与增长量/倍数公式，暴露真实卡点（已确认核心卡点在「不会读题 + 不会识题型」，明日集中爆破）。</div>
+      <ul class="check-list">
+        <li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_w1b_d2_t1"><span><strong>Step 1 [1.5h] 资料百化分 + 增长量/倍数精刷（15 题）</strong>：默熟 <code>1/2–1/13</code> 百化分，粉笔刷增长量 10 题 + 倍数 5 题并复盘。</span></label></li>
+        <li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_w1b_d2_t2"><span><strong>Step 2 [1.5h] 资料止血拆解练（只认题型列式 + 竖式直除）</strong>：对着上方速查卡练 20 题只识题型/找数/列式（禁算），再竖式直除算 10 题。</span></label></li>
+      </ul>
+    </div>
+    <div class="time-block">
+      <div class="tb-head"><span class="tb-title">模块 B · 1.0h｜言语篇章阅读止血 + 类比语义补丁</span><span class="tb-meta"></span></div>
+      <div class="tb-goal">🎯 <strong>本块目的</strong>：改掉大长篇从头顺读的恐慌习惯，用「先题干定位词 → 回原文读前后 2 句」把篇章阅读正确率拉到 ≥ 70%。</div>
+      <ul class="check-list">
+        <li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_w1b_d2_t3"><span><strong>Step 1 [1.0h] 篇章阅读先题后文定位法 + 类比语义 15 题</strong>：复盘河西卷篇章错题 + 限时 20m 做 <code>2021-05-23</code> 联考 2 篇（10 题，目标 ≥ 7/10）+ 粉笔中心理解 10 题 + 类比语义 15 题。</span></label></li>
+      </ul>
+    </div>
+    <div class="time-block tb-gold">
+      <div class="tb-head"><span class="tb-title">模块 C · 1.0h｜天津本市时政 1–35 题 + 全国两会 + 河西错题止损</span><span class="tb-meta"></span></div>
+      <div class="tb-goal">🎯 <strong>本块目的</strong>：用站内【天津时政 100 题】拿下 2025—2026 高频市情词，并在河西 55 题里筛出高产必救题、放弃地理文史焦虑。</div>
+      <ul class="check-list">
+        <li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_w1b_d2_t4"><span><strong>Step 1 [1.0h] 天津时政 1–35 核心 + 全国两会遮盖自测 + 河西高产筛选</strong>：30m 进【天津时政 100 题】点 <code>今日 Day2 (1–35)</code> + <code>🔥 只看必背核心</code>；20m 本页遮盖自测全国两会 2 轮；10m 进【河西 55 题刷题】点 <code>只看错题</code> + <code>🔥 只看高产必救</code> 划定复盘范围。</span></label></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="day-group" data-date="2026-12-07">
+    <div class="day-group-title"><span>Day 3 · 12-07（周一 · 2.5h + 优先清完昨日顺延）｜文字资料读题识别 + 一套资料找感觉 + 数字推理速成</span><span style="display:inline-flex;gap:6px;align-items:center"><span class="day-status upcoming"></span><span class="day-group-meta">2.5h+ · 3 大块 / 6 小项</span></span></div>
+    <div class="time-block tb-red">
+      <div class="tb-head"><span class="tb-title">模块 A · 1.5h｜资料分析：纯文字材料读题识别 + 一套真题找手感</span><span class="tb-meta"></span></div>
+      <div class="tb-goal">🎯 <strong>本块目的</strong>：彻底解决「不会读题 + 不会识题型 + 盲搜找数」，先用纯文字材料拆解练出读题条件反射，再整套实战找回稳准节奏（定位错/列式错大幅下降）。</div>
+      <ul class="check-list">
+        <li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_w1b_d3_b1_s1"><span><strong>Step 1 [20m] A4 速查卡准备 + 5 篇纯文字「20 秒看骨架 → 合上复述」</strong>：把上方速查卡（正面 6 大公式口诀 + 背面 5 组易混词）放桌边；拿粉笔或本地真题 5 篇<strong>纯文字材料</strong>，每篇只看 20 秒（只看标题、年份、每段首句圈主体简称，严禁读数字），合上口头复述每段主体，达标 <strong>≥ 7 成</strong>。</span></label></li>
+        <li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_w1b_d3_b1_s2"><span><strong>Step 2 [25m] 10 道纯文字资料「只读题干识题型 + 找数 + 写列式（严禁计算！）」</strong>：挑 2 篇纯文字资料共 10 题，每题 5 秒圈出「时间（同比/环比圈两遍）+ 主体 + 考点词」，只写<code>题型 + 哪段找的数 + 列式</code>直接对答案，目标 <strong>10 分钟写完 10 题、列式对 ≥ 8/10</strong>。</span></label></li>
+        <li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_w1b_d3_b1_s3"><span><strong>Step 3 [45m] 做 1 套完整资料分析（3 篇 15 题，先求稳找感觉）+ 错因三分类</strong>：用本地 <code>历年真题/2020下半年_天津市联考_职业能力测验真题.docx</code>（或粉笔天津职测）最后 15 题，每做完 1 篇瞄表记耗时；动笔前看选项定截位（<strong>分子分母必须同比例缩</strong>，次位近强制截 3 位竖式），做完统计「定位错 / 列式错 / 计算错」各几题填入下方。</span></label></li>
+      </ul>
+    </div>
+    <div class="time-block tb-gold">
+      <div class="tb-head"><span class="tb-title">模块 B · 1.0h｜数量关系：数字推理 6 大规律速成（提前优先抢分）</span><span class="tb-meta"></span></div>
+      <div class="tb-goal">🎯 <strong>本块目的</strong>：把原本全蒙的 5 道数字推理变成考场 4 分钟稳拿 4/5 题的铁分，发挥数学强项性价比远超图推。</div>
+      <ul class="check-list">
+        <li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_w1b_d3_b2_s1"><span><strong>Step 1 [20m] 吃透天津数推 6 大固定规律 + 平方立方锚点</strong>：速过「多级做差、倍数/递推、多次方修正、分数数列、多重分组交叉、机械拆分」6 步扫描顺序（可看 B 站 15m 速成“天津数字推理 6 大规律”），顺记 1–20 平方与 1–10 立方。</span></label></li>
+        <li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_w1b_d3_b2_s2"><span><strong>Step 2 [40m] 粉笔集中刷 30 道天津数字推理真题 + 错题归类</strong>：粉笔 App 切换「天津事业单位 → 数量关系 → 数字推理」刷 30 题，单题超 45 秒直接看解析标规律，目标正确率 <strong>≥ 75–80%</strong>，在下方记下正确率与卡壳规律。</span></label></li>
+      </ul>
+    </div>
+    <div class="time-block">
+      <div class="tb-head"><span class="tb-title">模块 C · 碎片 20m（可选加餐）｜天津时政 36–70 核心题</span><span class="tb-meta"></span></div>
+      <div class="tb-goal">🎯 <strong>本块目的</strong>：趁通勤/睡前碎片时间滚雪球推进天津本土时政，不挤占整块黄金刷题时间（若需先补完昨日顺延 TODO，本块可挪到 Day 4）。</div>
+      <ul class="check-list">
+        <li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_w1b_d3_b3_s1"><span><strong>Step 1 [20m 碎片] 本站【天津时政 100 题】刷 Day3 (36–70) 必背核心</strong>：点 <code>明日 Day3 (36–70)</code> + 勾 <code>🔥 只看必背核心</code>，过完科创/天开园/港口自贸核心词。</span></label></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="day-group" data-date="2026-12-08">
+    <div class="day-group-title"><span>Day 4 · 12-08（周二 · 2.5h）｜数学运算提分提速 + 资料专题 C 稳准 + 时政收尾</span><span style="display:inline-flex;gap:6px;align-items:center"><span class="day-status upcoming"></span><span class="day-group-meta">2.5h · 2 大块 / 5 小项</span></span></div>
+    <div class="time-block tb-gold">
+      <div class="tb-head"><span class="tb-title">模块 A · 1.0h｜数量关系：数学运算高频补齐与 15m 限时提速</span><span class="tb-meta"></span></div>
+      <div class="tb-goal">🎯 <strong>本块目的</strong>：在你摸底 10/15 基础上补齐薄弱高频题型，练成“不会 5 秒跳过”，15 分钟稳挑 12/15 题。</div>
+      <ul class="check-list">
+        <li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_w1b_d4_b1_s1"><span><strong>Step 1 [25m] 数学运算丢分题型补齐（10 题）</strong>：粉笔专项挑摸底失分块（经济利润/排列组合/几何/年龄日期）精做 10 题，重点练代入排除、赋值与比例法。</span></label></li>
+        <li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_w1b_d4_b1_s2"><span><strong>Step 2 [25m] 15m 限时实战 15 道数学运算 + 10 道数推保手感</strong>：严卡 15 分钟挑做 15 道数学运算（目标 ≥ 11–12 题）+ 10 分钟刷 10 道数推防手生，余 10m 复盘。</span></label></li>
+      </ul>
+    </div>
+    <div class="time-block tb-red">
+      <div class="tb-head"><span class="tb-title">模块 B · 1.5h｜资料专题 C（比重/平均数）整组稳准 + 公基时政 71–100</span><span class="tb-meta"></span></div>
+      <div class="tb-goal">🎯 <strong>本块目的</strong>：打穿比重/平均数公式（两期比重升降免算秒杀），资料整组稳进 24–25m / 80%，并收尾天津时政 100 题。</div>
+      <ul class="check-list">
+        <li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_w1b_d4_b2_s1"><span><strong>Step 1 [20m] 比重与平均数 10 题「只认题型写列式（禁算）」</strong>：对照速查卡第 4/5/6 项写 10 题列式（重点秒杀两期比重只比 a 与 b）。</span></label></li>
+        <li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_w1b_d4_b2_s2"><span><strong>Step 2 [40m] 资料整组 15 题（24–25m 稳准练）+ 错因复盘</strong>：每篇瞄表，单题超 1m 标记跳过，目标稳拿 <strong>≥ 12/15（80%）</strong>。</span></label></li>
+        <li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_w1b_d4_b2_s3"><span><strong>Step 3 [30m] 天津时政 71–100 核心收尾 + 马哲高频速过</strong>：进【天津时政 100 题】点 <code>后日 Day4 (71–100)</code> 过核心词，顺过马哲三大块与二十届四中全会考点。</span></label></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="day-group" data-date="2026-12-09">
+    <div class="day-group-title"><span>Day 5 · 12-09（周三 · 4.0h）｜数量双套实战定型 + 公文法律高产块 + 资料压进 23m</span><span style="display:inline-flex;gap:6px;align-items:center"><span class="day-status upcoming"></span><span class="day-group-meta">4.0h · 3 大块 / 6 小项</span></span></div>
+    <div class="time-block tb-gold">
+      <div class="tb-head"><span class="tb-title">模块 A · 1.5h｜数量关系双套 20 题整组实战定型（王牌拉分项）</span><span class="tb-meta"></span></div>
+      <div class="tb-goal">🎯 <strong>本块目的</strong>：通过连续两套完整 20 题（数推 5 + 数学 15）定时实战，把数量定型为「18–20 分钟稳拿 15–16 题」的绝对优势。</div>
+      <ul class="check-list">
+        <li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_w1b_d5_b1_s1"><span><strong>Step 1 [40m] 连续完成 2 套 20 题数量关系（每套严卡 18–20m）</strong>：先 4m 秒数推 5 题 → 15m 挑做数学 15 题（不会 5 秒跳），记录两套各自用时与对题数。</span></label></li>
+        <li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_w1b_d5_b1_s2"><span><strong>Step 2 [50m] 逐题复盘卡壳题 + 沉淀 5 个常用速解模型</strong>：核对错题与跳过题，总结最适合自己的方程/赋值/十字交叉/代入排除套路。</span></label></li>
+      </ul>
+    </div>
+    <div class="time-block">
+      <div class="tb-head"><span class="tb-title">模块 B · 1.5h｜公基高产块②（法定公文 + 高频法）与天津真题</span><span class="tb-meta"></span></div>
+      <div class="tb-goal">🎯 <strong>本块目的</strong>：把公基客观题里规则最死板、性价比最高的公文与高频法条拿下，冲刺公基稳对 32–35/45 题。</div>
+      <ul class="check-list">
+        <li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_w1b_d5_b2_s1"><span><strong>Step 1 [50m] 速背 15 种法定公文 + 事业单位人事条例 + 高频法</strong>：重点记行文规则/文种辨析、宪法机构职权、行政处罚/复议、民法典继承与行为能力。</span></label></li>
+        <li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_w1b_d5_b2_s2"><span><strong>Step 2 [40m] 刷本地东丽真题客观题 + 粉笔天津政治时政 30 题</strong>：刷 <code>历年真题/2020-09-05_天津东丽区_综合知识文字综合类真题.docx</code> 客观题与粉笔 30 题，记录正确率。</span></label></li>
+      </ul>
+    </div>
+    <div class="time-block tb-red">
+      <div class="tb-head"><span class="tb-title">模块 C · 1.0h｜资料分析整组压进 23m / ≥ 80%（不断手）</span><span class="tb-meta"></span></div>
+      <div class="tb-goal">🎯 <strong>本块目的</strong>：稳固“20 秒建图 + 5 秒识题 + 看选项截位”节奏，把 15 题稳定压进 23 分钟内且对 ≥ 12 题。</div>
+      <ul class="check-list">
+        <li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_w1b_d5_b3_s1"><span><strong>Step 1 [10m] 截位直除热身 + 默背 1 遍 A4 公式卡</strong>：练 10 道三位数÷三位数竖式，1 分钟默出 6 大核心公式。</span></label></li>
+        <li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_w1b_d5_b3_s2"><span><strong>Step 2 [50m] 严卡 23m 刷 3 篇 15 题 + 错因三分类复盘</strong>：每篇结束瞄表（超 5m 加速），第 5 题超 90 秒果断跳，记录用时/正确率/三类错因。</span></label></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="day-group" data-date="2026-12-10">
+    <div class="day-group-title"><span>Day 6 · 12-10（周四 · 2.5h）｜主观题①材料概括/公文动笔写 + 言语判断数推保速</span><span style="display:inline-flex;gap:6px;align-items:center"><span class="day-status upcoming"></span><span class="day-group-meta">2.5h · 2 大块 / 4 小项</span></span></div>
+    <div class="time-block">
+      <div class="tb-head"><span class="tb-title">模块 A · 1.5h｜《综合知识》主观小题：单一概括 + 小公文亲手落笔</span><span class="tb-meta"></span></div>
+      <div class="tb-goal">🎯 <strong>本块目的</strong>：打通“材料原词摘抄 + 分类短小标题”踩点法并备好公文格式，真正动笔写完首道真题小题。</div>
+      <ul class="check-list">
+        <li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_w1b_d6_b1_s1"><span><strong>Step 1 [35m] 熟记津派小题踩点铁律与 4 类小公文格式</strong>：精读本页第五部分，记牢通知/倡议书/工作方案/简报格式与“重归纳、轻整合”原则。</span></label></li>
+        <li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_w1b_d6_b1_s2"><span><strong>Step 2 [55m] 亲手在纸上写完 1 道天津真题小题并标漏点</strong>：按 20 分钟限时落笔写完，对照参考答案红笔标出漏掉的采分原词。</span></label></li>
+      </ul>
+    </div>
+    <div class="time-block tb-gold">
+      <div class="tb-head"><span class="tb-title">模块 B · 1.0h｜言语篇章 + 判断 + 数推限时保速（不断手）</span><span class="tb-meta"></span></div>
+      <div class="tb-goal">🎯 <strong>本块目的</strong>：保持言语篇章定位法与逻辑判断手速，穿插 5 道数推与 1 篇资料保持数字敏感度。</div>
+      <ul class="check-list">
+        <li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_w1b_d6_b2_s1"><span><strong>Step 1 [38m] 限时保速包：言语 30 题（18m）+ 判断 20 题（14m）+ 数推 5 题（4m）</strong>：严格卡点切换，篇章只用定位法绝不通读。</span></label></li>
+        <li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_w1b_d6_b2_s2"><span><strong>Step 2 [22m] 复盘言语错题 + 1 篇 5 题资料保手感</strong>：确保资料每天不断手，记录言语各题型正确率。</span></label></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="day-group" data-date="2026-12-11">
+    <div class="day-group-title"><span>Day 7 · 12-11（周五 · 4.0h）｜首篇 900 字大作文 + 资料/数量双验收 + 图推轻量止损 + 周复盘</span><span style="display:inline-flex;gap:6px;align-items:center"><span class="day-status upcoming"></span><span class="day-group-meta">4.0h · 4 大块 / 7 小项</span></span></div>
+    <div class="time-block">
+      <div class="tb-head"><span class="tb-title">模块 A · 1.5h｜《综合知识》大作文：首篇 900 字议论文动笔落地</span><span class="tb-meta"></span></div>
+      <div class="tb-goal">🎯 <strong>本块目的</strong>：按最严 90 分钟考场节奏（作文 45–50m）亲手写完第 1 篇完整 900 字议论文，打通开头结尾与天津本土案例套用。</div>
+      <ul class="check-list">
+        <li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_w1b_d7_b1_s1"><span><strong>Step 1 [30m] 背熟五段三分框架、通用首尾句与 3 个天津本土案例</strong>：记熟天开园+河西数字岛、诚信天津“两书同达”、十项行动/海河治理 3 个万能素材。</span></label></li>
+        <li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_w1b_d7_b1_s2"><span><strong>Step 2 [60m] 限时 45–50m 亲手写完 900 字完整大作文</strong>：求字迹工整、分论点对仗、结构完整不跑题，记下实际手写耗时与字数。</span></label></li>
+      </ul>
+    </div>
+    <div class="time-block tb-red">
+      <div class="tb-head"><span class="tb-title">模块 B · 1.0h｜本周核心拉分盘双验收（资料 15 题 + 数量 20 题）</span><span class="tb-meta"></span></div>
+      <div class="tb-goal">🎯 <strong>本块目的</strong>：检验第 1 周两大提分引擎是否达标——资料 22–23m 稳对 ≥ 12/15，数量 18m 稳对 ≥ 15–16/20。</div>
+      <ul class="check-list">
+        <li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_w1b_d7_b2_s1"><span><strong>Step 1 [23m] 资料分析 15 题本周验收</strong>：严格卡 22–23m 做 3 篇 15 题，核对正确率与定位/列式/计算三类错因。</span></label></li>
+        <li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_w1b_d7_b2_s2"><span><strong>Step 2 [37m] 数量关系 20 题本周验收（18m 做 + 19m 双块复盘）</strong>：严卡 18m 做数推 5 + 数学 15，记录两块实测成绩。</span></label></li>
+      </ul>
+    </div>
+    <div class="time-block tb-gold">
+      <div class="tb-head"><span class="tb-title">模块 C · 1.0h｜图推轻量止损（只抓 3 律）+ 河西高产错题清零</span><span class="tb-meta"></span></div>
+      <div class="tb-goal">🎯 <strong>本块目的</strong>：用最少时间拿下图推最常考的 3 个特征（不贪多不陷深坑），同时二刷清空河西 55 题高产错题。</div>
+      <ul class="check-list">
+        <li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_w1b_d7_b3_s1"><span><strong>Step 1 [35m] 图推只学 3 大高命中规律 + 刷 15 题</strong>：只看对称性、位置平移/旋转、一笔画与面数，考场超 25 秒看不出立刻蒙跳。</span></label></li>
+        <li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_w1b_d7_b3_s2"><span><strong>Step 2 [25m] 河西 55 题高产错题二刷 + 天津时政待强化复习</strong>：进【河西 55 题刷题】点 <code>只看错题</code> + <code>🔥 只看高产必救</code> 过一遍，同步复盘【天津时政 100 题】未掌握项。</span></label></li>
+      </ul>
+    </div>
+    <div class="time-block">
+      <div class="tb-head"><span class="tb-title">模块 D · 0.5h｜第 1 周汇总复盘（交给 AI 自动读记录定制第 2 周）</span><span class="tb-meta"></span></div>
+      <div class="tb-goal">🎯 <strong>本块目的</strong>：一键导出本周全部大块与每个小项的实测记录，动态生成第 2 周整卷套题与顺序拍板方案。</div>
+      <ul class="check-list">
+        <li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_w1b_d7_b4_s1"><span><strong>Step 1 [30m] 点顶部「复制本周复盘汇总」发给 AI 定制第 2 周</strong>：检查每个小项的用时/正确率记录是否填全，复制发给 AI 即可。</span></label></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<h2 class="sec-h2" id="plan-sec-2">二、本周必须达成的目标与水平（12-11 验收标准）</h2>
+<div class="week-goal-grid">
+  <div class="goal-card">
+    <div class="goal-card-kicker">职测头号增量 · 资料分析（15 题）</div>
+    <div class="goal-card-metric">先保准：22–24 分钟 · 正确率 ≥ 80%</div>
+    <p class="goal-card-desc">弃用花式速算，只用「看选项差距 + 截位直除」一招通吃；分 3 专题打穿找数与列式，每天 10 分钟纯笔算练手，先稳对 12/15 再提速。</p>
+  </div>
+  <div class="goal-card gold">
+    <div class="goal-card-kicker">王牌拉分项 · 数量关系（数推 5 + 数学 15）</div>
+    <div class="goal-card-metric">18–20 分钟稳拿 15–16 题（75–80%）</div>
+    <p class="goal-card-desc">提前优先主攻高性价比的数量板块：速成天津数推 6 大规律稳拿 4/5，叠加数学运算提速稳挑 11–12/15；图推后置只抓 3 大高频律、不贪多。</p>
+  </div>
+  <div class="goal-card jade">
+    <div class="goal-card-kicker">止血提速 · 言语阅读 &amp; 数学运算</div>
+    <div class="goal-card-metric">言语 ≥ 70%（篇章定位法止血）· 图推轻量防踩坑</div>
+    <p class="goal-card-desc">用“先题后文定位法”把篇章阅读从 3/10 拉到 7–8/10，补齐类比语义；图推仅学对称/位置/笔画面数，超 25 秒果断蒙跳。</p>
+  </div>
+  <div class="goal-card jade">
+    <div class="goal-card-kicker">半壁江山 · 综合知识（文字综合类）</div>
+    <div class="goal-card-metric">写完 1 篇公文 + 1 篇 900 字大作文</div>
+    <p class="goal-card-desc">完成河西 55 题公基摸底，背熟 2026 全国/天津两会数字与政治/公文/法律高产块，亲手落笔完成首轮实战写作。</p>
+  </div>
+</div>
+
+<h2 class="sec-h2" id="plan-sec-3">三、三周总里程碑、战略取舍与待办考务</h2>
+<h3 class="sec-h3" id="plan-sub-1">1. 第 2 周 &amp; 第 3 周目标水平（按每周复盘动态细化每日清单）</h3>
+<table class="styled">
+<tr><th>周次与周期</th><th>时长</th><th>职测要达到的水平</th><th>综合知识（文字综合类）要达到的水平</th><th>周末复盘节点</th></tr>
+<tr><td><strong>第 1 周（本周）</strong><br>12-05 至 12-11</td><td>22.5h</td><td>资料 15 题稳到 <strong>22–24m / ≥ 80%</strong>；<strong>提前主攻数量关系（18–20m 稳拿 15–16/20，数推 4/5 + 数学 11–12/15）</strong>；言语篇章定位止血冲 70%+；图推后置只抓 3 大高频律</td><td>完成河西 55 题摸底与高产复盘；刷完天津时政 100 题核心项与全国两会数字；过完政治/公文/法律高产块；<strong>亲手写完 1 篇概括/公文 + 第 1 篇大作文</strong></td><td>12-11 晚汇报实测数据，动态定制第 2 周每日清单</td></tr>
+<tr><td><strong>第 2 周</strong><br>12-12 至 12-18</td><td>25.5h</td><td>12-12 测方案 B、12-14 测方案 A 后<strong>拍板考场顺序</strong>；90m 做完 110 题，资料顺压到 <strong>20–22m / 80%+</strong>，模考总分冲 <strong>70–74 分</strong></td><td>完成 3 套天津文字综合真题限时实战；累计亲手写满 <strong>3 篇大作文 + 2 篇公文/材料概括</strong>；120m 写完留检查，公基客观稳 70%+</td><td>12-18 晚汇报顺序实测对比与写作耗时，定制第 3 周清单</td></tr>
+<tr><td><strong>第 3 周</strong><br>12-19 至 12-25</td><td>23.5h</td><td>12-20（周日）完成唯一一次 <strong>13:30–17:30 双科全真连考 + 当天复盘</strong>；清零资料陷阱题与数推/图推/言语错题，稳在 <strong>74–78+ 分</strong></td><td>12-23 打印准考证；刷 2 套 2026 时政押题 + 全页时政遮盖默写 2 轮；定稿 2 大高频主题提纲与 1 篇 900 字范文，稳在 <strong>72–76+ 分</strong></td><td>12-25 轻装收尾 2h，备齐证件文具早睡迎考</td></tr>
+</table>
+
+<h3 class="sec-h3" id="plan-sub-2">2. 摸底定制 × 71.5小时（12月5日—25日）战略取舍原则</h3>
+<ul class="clean-list">
+<li><strong>核心原则：聚焦尚未完成的提分动作，不听无用基础课，严格按长短日排布任务</strong>（短日 2.5h 放职测限时卷或公基刷题，周三/五 4h 与周末 5h 放《综合知识》整卷手写写作 + 职测专项爆破）。</li>
+<li><strong><code>《职业能力测验》</code>（110 题 / 90 分钟，目标 75–80 分）</strong>：</li>
+<li style="margin-left:18px;list-style-type:circle"><strong>头号增量（资料分析 96–110 题，15 题｜不擅长速算专用打法）</strong>：彻底弃用花式心算（假设分配、错位加减等全放弃），<strong>只用「先看选项差距 → 截两位/三位直除，商出首位能锁定即停」一招通吃</strong>；拆成 3 个小专题（基期增长率 / 增长量倍数 / 比重平均数）先练到 80%+ 正确率，每天 10 分钟纯笔算三位数除法，第 1 周稳在 <strong>22–24 分钟 / ≥ 80%</strong>，第 2 周再顺压到 <strong>20–22 分钟 / 80%+</strong>。</li>
+<li style="margin-left:18px;list-style-type:circle"><strong>王牌拉分优先（数量关系：数推 5 题 + 数学运算 15 题）</strong>：数推规律极封闭，Day 3 优先花 50 分钟速成 6 大规律稳拿 4/5；数学运算本身 10/15 基础好，Day 4–5 集中补齐丢分题型并双套实战，目标 <strong>18–20 分钟稳拿 15–16/20 题</strong>。图形推理考点太散、性价比低，压到 Day 7 花 35 分钟只看对称/位置/笔画面数 3 律，考场超 25 秒直接蒙跳。</li>
+<li style="margin-left:18px;list-style-type:circle"><strong>精准止血（言语阅读块）</strong>：逻辑填空（80%）不用背词库；只花 2 小时修补中心理解（转折/因果/对策句）、细节判断避坑及未归类 10 题（病句或篇章阅读），其余纯限时刷题提速。</li>
+<li style="margin-left:18px;list-style-type:circle"><strong>强项零听课纯提速（数学运算 15 题 + 逻辑/定义 25 题）</strong>：数学运算（67%）与逻辑判断（75%）/定义（80%）基础扎实，不再听基础课，只练“不会 5 秒跳过”和限时提速；类比推理花 15 分钟补语义关系。</li>
+<li style="margin-left:18px;list-style-type:circle"><strong>防连续大量阅读的考场顺序（12-12 与 12-14 各测一套后二选一定型）</strong>：① <strong>方案 B（首选最稳，算→逻→算→读）</strong>：<code>资料 20m → 判断 23m → 数量 20m → 言语 24m（先 4m 秒 10 题逻辑填空）+ 涂卡核对 3m</code>；② <strong>方案 A（手感最顺，严卡红线）</strong>：<code>数量 18–20m（到点即切）→ 判断 23m → 资料 20m → 言语 24–26m + 涂卡核对 3m</code>。</li>
+<li><strong><code>《综合知识（文字综合类）》</code>（目标 70–76+，注意区分联考纯主观卷）</strong>：</li>
+<li style="margin-left:18px;list-style-type:circle"><strong>真实卷面结构</strong>：天津自主命题《综合知识（文字综合类）》<strong>同时考客观公基选择题（约 30–40 分，40 题左右）+ 主观写作（约 60–70 分，概括/应用文 + 议论文）</strong>；不要和全国联考《综合应用能力 A 类》（纯主观无选择题）混淆。</li>
+<li style="margin-left:18px;list-style-type:circle"><strong>主观写作占 65% 精力（约 60–70 分）</strong>：吃透公文格式 + 材料关键词摘抄法 + 议论文五段三分框架，考前<strong>亲手写满 4 篇完整写作</strong>，比死背公基涨分快 3 倍。</li>
+<li style="margin-left:18px;list-style-type:circle"><strong>客观公基占 35% 精力（只抓 3 大高产块）</strong>：① <strong>2025–2026 时政与天津市情</strong>；② <strong>马哲/中特/二十届四中全会</strong>；③ <strong>法定公文常识 + 事业单位人事管理条例 + 宪法/行政法/民法典高频考点</strong>。文史/地理/科技冷门散题<strong>战略放弃</strong>，靠刷真题顺带记即可。</li>
+<li><strong>免费速成视频搭配建议</strong>：B 站只搜真正要补的 4 块——“粉笔/花生十三资料分析速成”“图形推理 5 大规律速成”“天津数字推理 6 大规律”“事业单位公文与大作文五段三分”，<strong>数学运算与逻辑判断零听课，把时间全部用来限时刷题、背时政和动手写</strong>。</li>
 </ul>
-<h3 class="sec-h3" id="plan-sub-3">第二阶段：奇偶日分科限时真题实战（12月12日—12月20日，9天 × 3h = 27h）</h3>
-<ul class="check-list">
-<li class="callout" style="list-style:none"><strong>核心节奏（适配每天 3 小时）</strong>：不强行工作日连考双科，改为<strong>奇数日练《职测》（90m 限时做卷 + 60m 复盘 + 30m 时政背诵）</strong>、<strong>偶数日练《综合知识》（120m 限时含手写写作 + 60m 对照复盘）</strong>；仅在 <strong>12-20 周日下午</strong>安排 1 次完整双科连考，演练体力与涂卡节奏。</li>
-<li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_plan_v2_day_9"><span><strong>Day 9（12-12，职测卷 1，3h）</strong>：限时 90 分钟做本地 <code>2020-08-20_天津河西区_职业能力测验真题.docx</code>（河西本区卷）→ 60 分钟逐题复盘 → 30 分钟遮盖背诵时政。</span></label></li>
-<li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_plan_v2_day_10"><span><strong>Day 10（12-13，综合卷 1，3h）</strong>：限时做本地 <code>2021-05-23_天津市联考_综合知识文字综合岗真题.docx</code> + 配套手写 1 篇公文/材料分析题 → 60 分钟复盘错题与修改写作要点。</span></label></li>
-<li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_plan_v2_day_11"><span><strong>Day 11（12-14，职测卷 2，3h）</strong>：限时 90 分钟做本地 <code>2021-05-23_天津市联考_职业能力测验真题.docx</code> → 60 分钟复盘（重点统计资料/判断正确率）→ 30 分钟刷粉笔每日时政。</span></label></li>
-<li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_plan_v2_day_12"><span><strong>Day 12（12-15，综合卷 2，3h）</strong>：限时做本地 <code>2020-11-08_天津市联考_综合知识真题.docx</code> + 限时手写第 2 篇 900 字大作文（主题：新质生产力/AI赋能高质量发展）→ 60 分钟对照复盘。</span></label></li>
-<li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_plan_v2_day_13"><span><strong>Day 13（12-16，职测卷 3，3h）</strong>：限时 90 分钟做本地 <code>2024-03-30_天津市联考_职业能力倾向测验A类真题.docx</code>（最新题风）→ 60 分钟复盘 → 30 分钟背诵天津市情与河西区素材。</span></label></li>
-<li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_plan_v2_day_14"><span><strong>Day 14（12-17，综合卷 3，3h）</strong>：用夸克网盘/粉笔 App 刷 <strong>2024 天津四区《综合知识（文字综合）》</strong>（120m 限时含写作）→ 60 分钟精研解析与参考范文。</span></label></li>
-<li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_plan_v2_day_15"><span><strong>Day 15（12-18，职测卷 4，3h）</strong>：用夸克网盘/粉笔 App 刷 <strong>2025 天津滨海新区/联考《职业能力测验》</strong>（90m 限时）→ 60 分钟复盘错题 → 30 分钟重刷本站河西 55 题“只看错题”。</span></label></li>
-<li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_plan_v2_day_16"><span><strong>Day 16（12-19，综合卷 4，3h）</strong>：做本地 <code>2024-03-30_天津市联考_综合应用能力A类真题.docx</code> 精选材料题 + 粉笔刷 50 道天津公基高频错题 → 60 分钟梳理写作金句与万能段首句。</span></label></li>
-<li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_plan_v2_day_17"><span><strong>Day 17（12-20 周日下午，唯一全真双科连考，3.5h）</strong>：严格按 <strong>13:30–15:00《职测》+ 15:30–17:30《综合知识》</strong> 用粉笔 App 最新天津套卷/模考卷连考一次，测准考场做题顺序、涂卡耗时和手写速度。</span></label></li>
-</ul>
-<h3 class="sec-h3" id="plan-sub-4">第三阶段：错题清零 + 模板固化（12月21日—12月25日，5天 × 3h = 15h）</h3>
-<ul class="check-list">
-<li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_plan_v2_day_18"><span><strong>Day 18（12-21，3h）</strong>：职测错题清零日——重做前 4 套卷的资料分析、判断推理、数字推理错题（2h）+ 固化考场 90 分钟分配：<strong>言语 25m → 资料 25m → 判断 25m → 数推/简单数学 10m + 涂卡检查 5m</strong>（1h）。</span></label></li>
-<li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_plan_v2_day_19"><span><strong>Day 19（12-22，3h）</strong>：公基与时政冲刺日——粉笔 App 刷 2 套 2026 年度时政押题（1.5h）+ 重看马哲/法律/公文错题本与本页全部时政遮盖自测 2 轮（1.5h）。</span></label></li>
-<li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_plan_v2_day_20"><span><strong>Day 20（12-23，3h｜09:00起打印准考证！）</strong>：打印准考证并查好赴考路线（0.5h）+ 针对两大高概率主题（<strong>① 人工智能+/新质生产力 ② 基层治理/优化营商环境与诚信天津</strong>）各列完整提纲并限时手写 1 篇 900 字定稿范文（2.5h）。</span></label></li>
-<li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_plan_v2_day_21"><span><strong>Day 21（12-24，3h）</strong>：职测最后一次限时 90 分钟轻模拟保手感（1.5h）+ 默写一遍法定公文格式、2026 全国/天津核心数字、作文开头结尾模板（1.5h）。</span></label></li>
-<li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_plan_v2_day_22"><span><strong>Day 22（12-25，2h 轻装收尾）</strong>：绝不做新难题！只快速翻看错题本、时政数字卡片与作文万能句，备齐身份证、准考证、2B 铅笔、橡皮、2 支黑色中性笔、机械手表，22:30 前入睡养精蓄锐。</span></label></li>
-</ul>
-<h2 class="sec-h2" id="plan-sec-3">三、2026 全国与天津高频时政市情速记（已核实）</h2>
+
+<h3 class="sec-h3" id="plan-sub-3">3. 待办考务节点与笔试科目结构</h3>
+<table class="styled">
+<tr><th>节点</th><th>时间</th><th>要点</th></tr>
+<tr><td>前置事项</td><td><strong>已完成 ✓</strong></td><td>网上报名、资格初审、90 元缴费及职测 110 题裸考摸底均已完成，专心冲刺笔试</td></tr>
+<tr><td>打印准考证</td><td><strong>2026-12-23 09:00 起</strong></td><td>登录报名网站下载打印，确认考点地址与入场要求</td></tr>
+<tr><td>笔试科目 1</td><td><strong>12-26 13:30—15:00（90分钟）</strong></td><td><code>《职业能力测验》</code>（往年为 <strong>90 分钟 90 题</strong> 或 <strong>120 分钟 110 题</strong>，110 题多在言语与逻辑；今年暂以准考证/卷面为准，平时仍按最严节奏练：数量 + 言语含篇章阅读 + 判断含图推 + 资料 15）</td></tr>
+<tr><td>笔试科目 2</td><td><strong>12-26 下午（以准考证为准，按最严 90 分钟训练）</strong></td><td><code>《综合知识（文字综合类）》</code>（满分 100 分；天津官方大纲及 2026-01-24 河西区为 <strong>90 分钟</strong>：<strong>客观公基约 35–45 题[20–25m] + 主观小题[20m] + 大作文[45m]</strong>；若准考证给到 120 分钟则更充裕）</td></tr>
+<tr><td>笔试成绩查询</td><td><strong>2027-01-15 09:00 起</strong></td><td>总成绩 = 笔试÷2×50% + 结构化面试×50%（1:3 进面）</td></tr>
+</table>
+
+<h2 class="sec-h2" id="plan-sec-4">四、2026 全国与天津高频时政市情速记（已核实）</h2>
 
 <div class="callout accent no-print" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
   <span><strong>背诵自测模式</strong>：可一键遮盖下方所有加粗高频数字与政策关键词，悬停或点击即可核对。</span>
@@ -972,8 +1329,16 @@ details.ans-box p { margin: 8px 0 2px; color: #163d31; }
 <li style="margin-left:18px;list-style-type:circle">推行<strong class="mem-key" tabindex="0" title="点击或悬停查看">以专项信用报告代替有无违法违规证明</strong>，实现行政处罚信用修复全领域<strong class="mem-key" tabindex="0" title="点击或悬停查看">“唯一入口、全程网办”</strong>及<strong class="mem-key" tabindex="0" title="点击或悬停查看">“两书同达”</strong>；</li>
 <li style="margin-left:18px;list-style-type:circle">升级天津市融资信用服务平台，推进“银税互动”，累计发放信用贷款近 3500 亿元，惠及中小微企业超 44.5 万户，推动京津冀晋信用体系协同发展。</li>
 </ul>
-<h2 class="sec-h2" id="plan-sec-4">四、《综合知识（文字综合类）》主观题速成模板</h2>
-<h3 class="sec-h3" id="plan-sub-8">1. 应用文/公文标准结构（拿满格式分）</h3>
+<h3 class="sec-h3" id="plan-sub-7b">4. 天津本土必背高频热词与地标对应（公基多选/判断 &amp; 选词通用）</h3>
+<ul class="clean-list">
+<li><strong class="mem-key" tabindex="0" title="点击或悬停查看">“一基地三区”功能定位</strong>：<strong class="mem-key" tabindex="0" title="点击或悬停查看">全国先进制造研发基地</strong>、<strong class="mem-key" tabindex="0" title="点击或悬停查看">北方国际航运核心区</strong>、<strong class="mem-key" tabindex="0" title="点击或悬停查看">金融创新运营示范区</strong>、<strong class="mem-key" tabindex="0" title="点击或悬停查看">改革开放先行区</strong>；坚持<strong class="mem-key" tabindex="0" title="点击或悬停查看">制造业立市</strong>，重点打造 12 条重点产业链。</li>
+<li><strong class="mem-key" tabindex="0" title="点击或悬停查看">海河生态治理与“871”工程</strong>：推进<strong class="mem-key" tabindex="0" title="点击或悬停查看">七里海、北大港、大黄堡、团泊</strong>四大湿地保护修复与绿色生态屏障建设。</li>
+<li><strong class="mem-key" tabindex="0" title="点击或悬停查看">“海河英才”行动计划</strong>：天津引才核心品牌，覆盖<strong class="mem-key" tabindex="0" title="点击或悬停查看">学历型、资格型、技能型、创业型、急需型</strong>五类人才（公基多选高频）。</li>
+<li><strong class="mem-key" tabindex="0" title="点击或悬停查看">天津地标与行政区对应</strong>：<strong class="mem-key" tabindex="0" title="点击或悬停查看">河西</strong>（天塔、文化中心、陈塘科技商务区、新八大里、天津数字岛）；<strong class="mem-key" tabindex="0" title="点击或悬停查看">和平</strong>（五大道、瓷房子、劝业场）；<strong class="mem-key" tabindex="0" title="点击或悬停查看">南开</strong>（古文化街、鼓楼、天开园核心区）；<strong class="mem-key" tabindex="0" title="点击或悬停查看">红桥</strong>（天津之眼、西站、西北角）；<strong class="mem-key" tabindex="0" title="点击或悬停查看">河北</strong>（意风区、天津站）；<strong class="mem-key" tabindex="0" title="点击或悬停查看">滨海</strong>（国家海洋博物馆、泰达航母、天津港、自贸试验区）；<strong class="mem-key" tabindex="0" title="点击或悬停查看">西青</strong>（杨柳青年画、霍元甲故居）；<strong class="mem-key" tabindex="0" title="点击或悬停查看">蓟州</strong>（盘山、独乐寺）。</li>
+</ul>
+<h2 class="sec-h2" id="plan-sec-5">五、《综合知识（文字综合类）》主观题速成模板</h2>
+<h3 class="sec-h3" id="plan-sub-8">1. 2 道主观小题（以单一归纳概括为主：重归纳、轻整合）+ 公文格式备底</h3>
+<div class="callout jade"><strong>津派小题得分铁律（120m 分配：公基45题 30m → 2小题 35m → 大作文 50m + 检查 5m）</strong>：近年天津事业编小题多考单一概括（概括原因/问题/做法/影响），应用文极少考但需备格式。材料往往琐碎分散，作答核心是<strong>按维度分类摘抄高频原词、加 6–10 字短小标题（如“一、健全制度机制。……”）</strong>，踩点为王，不硬拔高。</div>
 <ul class="clean-list">
 <li><strong>标题</strong>：<code>关于 + 事由 + 的 + 文种</code>（居中，如《关于开展河西区优化营商环境暨诚信建设专项宣传活动的通知》）</li>
 <li><strong>主送机关</strong>：顶格 + 冒号（如 <code>各街道办事处，区政府各委、办、局：</code>）</li>
@@ -987,7 +1352,8 @@ details.ans-box p { margin: 8px 0 2px; color: #163d31; }
 <ul class="clean-list">
 <li><strong>落款</strong>：发文机关名称 + 成文日期（右对齐，数字用阿拉伯数字，如 <code>2026年12月26日</code>）</li>
 </ul>
-<h3 class="sec-h3" id="plan-sub-9">2. 大作文（800—1000 字议论文）高分五段框架</h3>
+<h3 class="sec-h3" id="plan-sub-9">2. 大作文（800—1000 字：重表达、轻立意，通用开头结尾直接套用）</h3>
+<div class="callout"><strong>通用开头/结尾速背句</strong>：开头可用“<em>治国有常，利民为本。当前正值‘十五五’开局新阶段，城市治理与高质量发展对 [主题词] 提出更高要求。材料反映 [痛点/做法]，启示我们唯有统筹推进 [分论点1/2/3]，方能行稳致远。</em>”；结尾可用“<em>道阻且长，行则将至。站在‘十五五’新起点，唯有将 [分论点1] 落到实处、把 [分论点2] 推向纵深、让 [分论点3] 惠及于民，方能为全面建设社会主义现代化大都市写下厚重答卷。</em>”；万能本土案例常备 3 个：<strong>天开园+河西数字岛、诚信天津“两书同达”/银税互动、十项行动+海河治理/城市更新</strong>。</div>
 <ol class="clean-list">
 <li><strong>标题</strong>：对仗式或动宾式，直点总论点（例：《以数智赋能提质效 以实干担当谱新篇》）。</li>
 <li><strong>第一段（引论，约 130 字）</strong>：概括给定材料现象/时代背景（“十五五”开局、高质量发展、基层治理现代化）→ 引出核心矛盾/意义 → 亮明中心论点。</li>
@@ -1004,10 +1370,10 @@ details.ans-box p { margin: 8px 0 2px; color: #163d31; }
   <!-- TAB 3: HEXI 55-QUESTION INTERACTIVE QUIZ -->
   <section id="panel-quiz" class="tab-panel" style="max-width:960px;margin:0 auto">
     <div class="paper" style="padding:26px 28px;margin-bottom:18px">
-      <div class="page-kicker">河西区本区真题 · 在线刷题判分版</div>
+      <div class="page-kicker">河西区本区真题 · 逐题解析 + 高产分层 + 同主题延伸</div>
       <h1 class="doc-title">2020 年 8 月 20 日天津市河西区事业单位《综合知识》真题精选</h1>
       <div class="doc-meta" style="margin-bottom:0;padding-bottom:0;border:none">
-        共 55 题（45 道单选 + 10 道判断，全部附官方参考答案）· 点击选项自动判分并本地记录错题，可随时切换“背题模式”或“只看错题”。
+        共 55 题（45 单选 + 10 判断）· 已补齐<strong>逐题详细解析</strong>、<strong>考点延伸</strong>与<strong>20 天高产必救 / 低频可略标签</strong>；点击每题底部的<strong>同主题延伸题</strong>可一键跳转串联复习，相关市情题还支持直跳「天津时政 100 题」。
       </div>
     </div>
     <div class="quiz-toolbar no-print">
@@ -1019,11 +1385,68 @@ details.ans-box p { margin: 8px 0 2px; color: #163d31; }
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn" id="btnWrongOnly" onclick="toggleWrongOnly()">只看错题</button>
-        <button class="btn" id="btnRevealAll" onclick="toggleRevealAll()">背题模式（显示全部答案）</button>
+        <button class="btn" id="btnHighRoiOnly" onclick="toggleHighRoiOnly()">🔥 只看高产必救</button>
+        <button class="btn" id="btnRevealAll" onclick="toggleRevealAll()">背题模式（显示全部答案解析）</button>
         <button class="btn" onclick="resetQuiz()">重置重刷</button>
+      </div>
+      <div class="quiz-filter-row">
+        <span style="font-size:12.5px;color:var(--ink-muted)">按主题筛选：</span>
+        <select class="q-select" id="hexiTopicSel" onchange="setHexiTopic(this.value)">
+          <option value="all">全部 8 大主题（55 题）</option>
+          <option value="时政与天津市情">时政与天津市情（6 题）</option>
+          <option value="政治与基层治理">政治与基层治理（10 题）</option>
+          <option value="经济与分配">经济与分配（10 题）</option>
+          <option value="马哲与价值观">马哲与价值观（7 题）</option>
+          <option value="法律法规">法律法规（4 题）</option>
+          <option value="党史与国情">党史与国情（3 题）</option>
+          <option value="历史与文化">历史与文化（13 题·多低频）</option>
+          <option value="地理与自然">地理与自然（2 题·低频）</option>
+        </select>
+        <span style="font-size:12.5px;color:var(--ink-muted)" id="hexiFilterHint">🔥 高产必救 38 题（政治/时政/经济/马哲/法律/高频党史） · ⚡ 低频可略 17 题（地理/文史细碎题）</span>
       </div>
     </div>
     <div id="quizRoot"></div>
+  </section>
+
+  
+  <!-- TAB 3B: TIANJIN 100 CURRENT-AFFAIRS FILL-IN-THE-BLANK -->
+  <section id="panel-tjsz" class="tab-panel" style="max-width:960px;margin:0 auto">
+    <div class="paper" style="padding:26px 28px;margin-bottom:18px">
+      <div class="page-kicker">2025—2026 天津本市高频时政 · 100 题交互填空刷题版</div>
+      <h1 class="doc-title">天津本市时政填空 100 题（分批速背 + 必背/了解分层）</h1>
+      <div class="doc-meta" style="margin-bottom:0;padding-bottom:0;border:none">
+        涵盖政策战略、京津冀协同与上合、科创与天开园、产业港口自贸、生态民生与重大活动（更新至 2026 年 9 月）。支持<strong>直接填空核对</strong>、<strong>遮盖自测</strong>、<strong>按天分批（1–35 / 36–70 / 71–100）</strong>与<strong>只看必背核心词</strong>（自动避开低性价比冷门小数），每题均带考点解析与同主题一键跳转。
+      </div>
+    </div>
+    <div class="quiz-toolbar no-print">
+      <div class="quiz-stats">
+        <span class="badge jade" id="tjOk">已掌握 0 / 100</span>
+        <span class="badge red" id="tjMiss">待强化 0</span>
+        <span class="badge gold" id="tjCoreStat">必背核心 75 题</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" id="btnTjReveal" onclick="toggleTjRevealAll()">背题模式（亮全部答案解析）</button>
+        <button class="btn" onclick="resetTjState()">重置进度</button>
+      </div>
+      <div class="quiz-filter-row">
+        <button class="btn primary" id="tjF_all" onclick="setTjFilter('batch','all')">全部 100 题</button>
+        <button class="btn" id="tjF_d2" onclick="setTjFilter('batch','d2')">今日 Day2 (1–35)</button>
+        <button class="btn" id="tjF_d3" onclick="setTjFilter('batch','d3')">明日 Day3 (36–70)</button>
+        <button class="btn" id="tjF_d4" onclick="setTjFilter('batch','d4')">后日 Day4 (71–100)</button>
+        <button class="btn" id="tjF_core" onclick="toggleTjFlag('coreOnly')">🔥 只看必背核心</button>
+        <button class="btn" id="tjF_miss" onclick="toggleTjFlag('todoOnly')">❌ 只看未掌握</button>
+        <select class="q-select" id="tjThemeSel" onchange="setTjFilter('theme', this.value)">
+          <option value="all">全部主题</option>
+          <option value="政策战略与政务">政策战略与政务（1–15）</option>
+          <option value="京津冀协同与上合">京津冀协同与上合（16–29）</option>
+          <option value="科技创新与天开园">科技创新与天开园（30–49）</option>
+          <option value="产业经济与港口自贸">产业经济与港口自贸（50–63）</option>
+          <option value="生态民生与重大活动">生态民生与重大活动（64–100）</option>
+        </select>
+        <input class="q-select" id="tjSearch" type="search" placeholder="搜关键词/题号..." oninput="renderTjQuiz()" style="min-width:140px" />
+      </div>
+    </div>
+    <div id="tjQuizRoot"></div>
   </section>
 
   <!-- TAB 4: OFFICIAL SYLLABUS -->
@@ -1057,7 +1480,7 @@ details.ans-box p { margin: 8px 0 2px; color: #163d31; }
       <div class="page-kicker">官方大纲 · 职测 + 综合知识（含官方样题）</div>
       <h1 class="doc-title">天津市部分事业单位公开招聘工作人员考试大纲</h1>
       <div class="doc-meta">转换自原版官方大纲 Word 文档 · 样题解答默认折叠，可先自测再展开核对</div>
-      <div class="callout accent">说明：此为原版官方大纲 <code>.doc</code> 的纯文本易读版；<strong>注意：2026—2027年天津市事业单位集中公开招聘（含河西区公共信用中心·价格认定岗）笔试实际时长为：《职业能力测验》90分钟（13:30-15:00，满分100分，全客观题），《综合知识（文字综合类）》120分钟（15:30-17:30，满分100分，客观题+主观写作题，写作部分占比高）</strong>。</div><p>附件3</p><p>考试大纲</p><h2 class="sec-h2" id="syl-part-1">第一部分：《职业能力测试》考试大纲</h2><h3 class="sec-h3" id="syl-h-2">一、考试形式</h3><p>《职业能力测试》采取闭卷考试的方式，全部为客观性试题，考试时限为90分钟，满分为100分。</p><h3 class="sec-h3" id="syl-h-3">二、作答要求</h3><p>应试者务必携带的考试文具包括黑色墨水的钢笔或签字笔、2B铅笔和橡皮。应试者必须用2B铅笔在答题卡上作答。在试题题本上或其他位置作答的一律无效。</p><h3 class="sec-h3" id="syl-h-4">三、《职业能力测试》简介</h3><h4 class="sec-h4" id="syl-sub-5">（一）测试内容</h4><p>《职业能力测试》主要测查应考者从事事业单位工作应具备的基本潜能和技能。考试结构包括数量关系、言语理解与表达、判断推理、资料分析四个部分。</p><h4 class="sec-h4" id="syl-sub-6">（二）题型介绍</h4><h4 class="sec-h4" id="syl-sub-7">1．数量关系</h4><p>数量关系主要考查应考者理解、把握事物间量化关系和解决数量关系问题的能力。主要涉及数字和数据关系的分析、推理、判断、运算等。根据考试目标，试题一般有两种题型：数字推理和数学运算。</p><p>（1）数字推理</p><p>试题给出一个数列，但其中缺少一项（或两项），要求通过仔细观察这个数列各数之间的关系，找出其排列规律，然后从四个（组）供选择的答案中选出最适合的一个（组）填补空缺项，使之符合原数列的排列规律。这个（组）选项就是正确答案。</p><div class="example-q"><strong>例题1.  2， 5， 8， 11， （  ），  17</strong></div><div class="example-opt">A．12			B．13				C．14			D．16</div><details class="ans-box"><summary>点击查看官方解答</summary><p>解答：正确答案为C。这是一种很简单的等差数列排列方式，其特征为相邻两个数字之间的差是一个常数。从该题中很容易发现相邻两个数字的差均为3，所以括号中的数字应为14。</p></details><p>（2）数学运算</p><p>试题一般给出的是一道算式，或是表述数量关系的一段文字，要求考生运用心算和简单的计算得出结果。备选答案只有一项是正确的，与考生所得结果一致的选项即为正确答案。</p><div class="example-q"><strong>例题2. 78，59.50，121.61，12.43及66.50的总和是（  ）。</strong></div><div class="example-opt">A．343.73		B．343.85		C．344.76		D．338.04</div><details class="ans-box"><summary>点击查看官方解答</summary><p>解答：正确答案为D。实际上你只要把最后一位小数加一下，就会发现和的最后一位小数是4，只有D符合要求，就是说你可以动脑筋想出解题的捷径。</p></details><div class="example-q"><strong>例题3. 甲、乙、丙、丁四个班级中，甲、乙两班共有83名学生，乙、丙两班共有86名学生，丙、丁两班共有89名学生，问甲、丁两班共有多少名学生？（  ）</strong></div><div class="example-opt">A．83			B．84				C．85				D．86</div><details class="ans-box"><summary>点击查看官方解答</summary><p>解答：正确答案为D。根据题目中给出的条件，可知：甲、乙两班共有83人，丙、丁两班共有89人，则甲乙丙丁四个班共有83+89=172人，而乙丙两班共有86人，据此可知，甲丁两班共有172-86=86人。</p></details><h4 class="sec-h4" id="syl-sub-8">2．言语理解与表达</h4><p>言语理解与表达着重考查应考者对语言文字的理解与表达能力。根据考试目标，共有三种题型：选词填空、语句表达和阅读理解。</p><p>（1）选词填空</p><p>试题给出一个不完整的句子，要求你从所给的四个（组）词中选出一个（组）填入句中括号内，从而使句子的意思表达最准确。</p><div class="example-q"><strong>例题1. 这个地区，在多年的发展过程中，既造就了一批有作为的弄潮儿，也（  ）了一些意志薄弱者。</strong></div><div class="example-opt">A．暴露	      B.出现	   C．清除	     D．淘汰</div><details class="ans-box"><summary>点击查看官方解答</summary><p>解答：由于题目中前面讲到“造就了……”，所以后面用“淘汰了……”最贴切，故正确答案应选D。</p></details><p>（2）语句表达</p><p>试题要求从语法、语气、语义等方面对有关语句做出判断。分为两种类型，即歧义句辨析和病句判断。</p><div class="example-q"><strong>例题2. 下列句子中有歧义的一句是（  ）。</strong></div><div class="example-opt">A．张老师的女儿说她生病了</div><div class="example-opt">B．生物学家的研究表明，人是从猿进化来的</div><div class="example-opt">C．铁路托运需要办理很多繁杂的手续</div><div class="example-opt">D．北京市中级人民法院驳回了被告的上诉请求</div><details class="ans-box"><summary>点击查看官方解答</summary><p>解答：该题的正确答案是A。A选项的表述存在歧义，既可以理解为张老师生病了，亦可理解为张老师的女儿生病了。</p></details><div class="example-q"><strong>例题3. 从给出的几句话中选出没有语病的一句（  ）。</strong></div><div class="example-opt">A．三年前，电脑上网对人们可能是陌生的</div><div class="example-opt">B．通过参观访问，使我们开阔了眼界</div><div class="example-opt">C．环境污染问题已经引起了社会各界的广泛关注</div><div class="example-opt">D．清晨，雄鸡报晓三更时分，我就起床出发了</div><details class="ans-box"><summary>点击查看官方解答</summary><p>解答：该题的正确答案是C。A选项因介词误用，导致主客体颠倒；B选项缺主语；D选项中“清晨，雄鸡报晓”与“三更时分”矛盾。</p></details><p>（3）阅读理解</p><p>包括片段阅读和短文阅读。每道试题都给出一段（篇）文章，在段落（文章）后面有一个（几个）不完整的陈述，要求考生从四个备选答案中选出一个来完成这一陈述。</p><div class="example-q"><strong>例题4. 日前，上海华联家电维修公司等来自北京、上海、河南、黑龙江等地的8家家电服务企业聚集京城，打出“我是中国家电服务商”的旗帜，欲做这一新兴行业的领头羊。目前全国每年销售彩电2000万台，以1500元一台和1%的服务费计算，彩电服务这块就有了3个亿的市场。</strong></div><p>这段报导传达了这样一个信息，即（  ）。</p><div class="example-opt">A．全国8家家电服务企业抢滩京城市场</div><div class="example-opt">B．家电维修服务将成为崛起的新兴产业</div><div class="example-opt">C．彩电售后服务有广阔的市场</div><div class="example-opt">D．应当重视家电的质量</div><details class="ans-box"><summary>点击查看官方解答</summary><p>解答：正确答案为B。题目中给出了这样的信息：上海华联家电维修公司等8家家电服务企业集聚京城争当家电服务业领头羊，紧接着以“家电服务”中的“彩电服务”为例展望家电服务业的市场前景。因此，本题的正确选择是B。其它选项要么是对段落某句话的复述，要么结论简单化，没有抓住段落的主题。</p></details><div class="example-q"><strong>例题5.阅读下面文字，并回答题后的问题。</strong></div><p>人工智能是一门新兴的边缘学科，这项技术是一个有可能导致对社会产生重大影响的新技术。它主要研究怎么能使计算机来做原来只有人工才能做的具有智能性质的工作。智能，就是指人在脑力活动中所表现出来的能力，如感知观察能力、记忆能力、逻辑思维能力和语言表达能力等。</p><p>有关人工智能研究，目前有两种不同的探索途径来实现对人脑智能的模拟：一是通过仿生学手段，从结构上进行模拟，以达到功能模拟。目前科学家正在想方设法“确定人类的思维模式”，即弄清大脑中的1000多亿个神经元是如何工作的。另一个是直接通过启发式程序模拟人脑能力。目前，在制造某些专业化机器时，这一研究已取得了一个又一个成功。如能识别邮政编码的机器，能读取支票信息的机器。不久前，国际商用机器公司的“深蓝”击败了国际象棋大师卡斯帕罗夫，说明在这一领域科学家已取得了实质性的进展。也有科学家在设想把机器人与一部百科全书相连，这样它就“懂得”了许多事情，一个机器人就可完成多项工作。</p><p>人工智能仍有它的局限性。首先是在学习方面。对一个人来说，学习和掌握知识是一件十分自然的事，但要让机器也这样做就相当困难了。当一个孩子发现自己的想法不再能够解释周围世界的时候，他就会去学习、改变它，他也因此而成熟起来。这一神秘的变化对于没有创造力的计算机来说，实在是一个无法解决的问题。另外还有感觉及观察方面。人可以感觉到空气的不新鲜而主动打开窗户换一下新鲜空气。机器人能否用自己掌握的物理知识对周围环境做出判断，这是一个难题。不过，有关的程序仍在不断取得进展。在向机器说明人类是如何理解事物这方面，人们的步子迈得越来越大。一些革命性的软件不断问世。例如，美国人道格拉斯·莱纳特设计的“EURISKO”软件就是其中之一。这种软件能够按照自然淘汰的法则自己修改所贮存的内容和规则。</p><p>1.本文讨论的主要对象是（  ）。</p><div class="example-opt">A.人脑功能		B.人工智能		C.计算机			D.程序设计</div><p>2.对智能的含义解释恰当而全面的是（  ）。</p><div class="example-opt">A.记忆能力							B.观察能力</div><div class="example-opt">C.逻辑思维能力						D.人脑的活动能力</div><p>3.人工智能的局限性突出表现在（  ）。</p><div class="example-opt">A.程序问题							B.存储器问题</div><div class="example-opt">C.不能自我学习、提高				D.不能进行创造性思维</div><p>4.下列判断，与文意最符合的一项是（  ）。</p><div class="example-opt">A.人工智能就是要求机器人掌握比较全面的知识</div><div class="example-opt">B.人工智能就是对人脑结构的模仿</div><div class="example-opt">C.人工智能就是模拟人的感觉和思维，使计算机做具有智能性质的工作</div><div class="example-opt">D.人工智能研究需要解决硬件问题</div><details class="ans-box"><summary>点击查看官方解答</summary><p>解答：	1题的正确答案是B；</p></details><p>2题的正确答案是D；</p><p>3题的正确答案是C；</p><p>4题的正确答案是C。</p><div class="example-q"><strong>例题中，1题的解答相对简单，看完全文，可知本文讨论的对象是人工智能，正确答案应该选择B；2题所给的选项中，前三个选项包容在第四个选项中，选项D的表达更准确。因此，正确答案应该选择D；3题，这篇文章讲到人工智能的局限性时提到两点，一是在学习和掌握知识方面，二是在感觉观察方面，选项A、B、D都不符合，只有选项C与局限性第一点相符，正确答案应该是选项C；4题，这道题要求考生通过阅读全文，对什么是人工智能有全面的认识和概括。计算机趋向智能化的两个最重要的标志就是：一、趋向思维机器（能模仿人的思维）；二、能模仿人的感觉、观察能力，对环境变化做出灵敏的反应。选项A、B论述不全面，选项D明显不符合文意，只有选项C的论述符合文意。因此，正确答案应该是选项C。</strong></div><h4 class="sec-h4" id="syl-sub-9">3．判断推理</h4><p>判断推理主要考查应考者的逻辑推理及判断能力。判断推理能力测试分为语言文字和图形两大类，试题分为事件排序、图形推理、演绎推理等三种类型。</p><p>（1）事件排序</p><p>事件排序试题主要考查应考者在未掌握全部必要事实的条件下解决问题的能力。每个事件均以简短语句表述，接着给出事件假定发生顺序的4个数字序列，请你选择其中最合乎逻辑的一种事件顺序。</p><div class="example-q"><strong>例题1.	（1）支付违约金  		（2）提起诉讼        （3）法庭判决</strong></div><p>（4）单方违约        （5）订合同</p><div class="example-opt">A．5-4-2-3-1    		B．4-5-3-2-1</div><div class="example-opt">C．1-5-2-3-4    		D．4-5-1-2-3</div><details class="ans-box"><summary>点击查看官方解答</summary><p>解析：答案为A。首先第一步应该为“订合同”，否则其他各事件都无从谈起。根据“首项判断法”可以直接选A。</p></details><p>（2）图形推理</p><p>图形推理试题主要考查应考者抽象推理的能力。要求考生从四个备选答案中选择最符合规律的一个，替代题干中的问号，使图形呈现出一定的规律性。试题包括多种类型，仅举其中一种类型为例。</p><div class="example-q"><strong>例题2.</strong></div><details class="ans-box"><summary>点击查看官方解答</summary><p>解答：正确答案为C。因为在第一套图形中的后两个图形叠加在一起正好合成第一个图形；在第二套图形中的问号处如果为C项则与第一套图形的规律一致。</p></details><p>（3）演绎推理</p><p>试题给出一段陈述，这段陈述被假设是正确的，不容置疑的，要求根据这段陈述选择一个答案。注意，正确的答案应与所给的陈述符合，不需要任何附加说明即可以从陈述中直接推出。</p><div class="example-q"><strong>例题3. 对于穿鞋来说，正合脚的鞋子比大一些的鞋子好。不过，在寒冷的天气，尺寸稍大一点的毛衣与一件正合身的毛衣差别并不大。这意味着（  ）。</strong></div><div class="example-opt">A．不合脚的鞋子不能在冬天穿</div><div class="example-opt">B．毛衣的大小只不过是式样问题，与其功能无关</div><div class="example-opt">C．不合身的衣物有时仍然有使用价值</div><div class="example-opt">D．在买礼物时，尺寸不如用途那样重要</div><details class="ans-box"><summary>点击查看官方解答</summary><p>解答：只有C是可以从陈述中直接推出，故正确答案为C。</p></details><h4 class="sec-h4" id="syl-sub-10">4．资料分析</h4><p>资料分析着重考查应考者对数据资料的理解、分析和计算能力。根据考试目标，资料分析试题一般有三种题型：图形、表格及文字试题的分析、计算。</p><p>（1）图形资料</p><p>统计图是运用几何图形或具体事物形象来表示现象之间数量关系的图形。具体种类有：条形图、曲线图、饼图等。考生根据统计图给出的信息加以分析、计算并回答有关问题。</p><div class="example-q"><strong>例题1：</strong></div><p>根据上图回答1-3题：</p><p>1．从1993年到1997年中，该国共从亚洲国家进口多少小麦（）？</p><div class="example-opt">A．450			B．400			C．350			D．300</div><p>2．该国小麦年进口量大于200的年份有几个？（  ）</p><div class="example-opt">A．2	        B．5	   		C．6	         D．8</div><p>3．该国在哪一年，自亚洲以外其他国家进口的小麦数量最多？（  ）</p><div class="example-opt">A．2003       B．2001	   	C．1998       	D．1996</div><details class="ans-box"><summary>点击查看官方解答</summary><p>解析：从1993年到1997年共计5个年份，根据图示，该国共从亚洲国家进口小麦约为450；该国小麦进口量曲线在200以上的年份共有六个，故题2答案为C;题3问该国在哪一年，自亚洲以外其他国家进口的小麦数量最多，根据题意：小麦进口总量减去自亚洲国家进口小麦总量即为自亚洲以外其他国家进口的小麦数量，由图可见1996年该值为最大，故答案为D。</p></details><p>（2）表格资料</p><p>统计表是统计资料的一种表现形式，即把统计对象及其指标按一定顺序填列在表内，具有简明扼要、条理清晰、提纲挈领等特点。任何一种统计表都是表格和统计数字的结合体。</p><div class="example-q"><strong>例2：下面是某日几个城市的天气预报</strong></div><p>城市</p><p>天气</p><p>风力</p><p>最高气温</p><p>最低气温</p><p>空气污染指数</p><p>北京</p><p>晴</p><p>1～2级</p><p>35℃</p><p>26℃</p><p>轻度污染</p><p>汕头</p><p>雷阵雨</p><p>≤3级</p><p>33℃</p><p>20℃</p><p>优</p><p>成都</p><p>多云转阴</p><p>4～6级</p><p>27℃</p><p>19℃</p><p>良</p><p>天津</p><p>晴</p><p>2～3级</p><p>29℃</p><p>22℃</p><p>良</p><p>哈尔滨</p><p>多云</p><p>4～6级</p><p>20℃</p><p>14℃</p><p>良</p><p>大同</p><p>小雨</p><p>2～3级</p><p>24℃</p><p>15℃</p><p>中度污染</p><p>在这一天，温差最小的是哪个城市?（   ）</p><div class="example-opt">A．成都			B．天津			C．大同		    D．哈尔滨</div><p>汕头的最高温度比哈尔滨的最低温度高多少? （   ）</p><div class="example-opt">A．19℃			B．18℃			C．14℃			D．9℃</div><p>六个城市的最高温度的平均值为（   ）。</p><div class="example-opt">A．25℃			B．26℃			C．28℃			D．30℃</div><details class="ans-box"><summary>点击查看官方解答</summary><p>解析：日最高气温与最低气温值最小的即为温差最小，故题1的正确答案为D；题2中汕头最高气温为33℃，哈尔滨最低气温为14℃，差值为19，故题2应选A；六个城市最高温度的平均值为28℃，故题3答案为C。</p></details><p>（3）文字资料</p><p>文字资料试题是资料分析试题中较难、较复杂的部分，因为它不像统计图表那样直观、一目了然，而是在一段文字中通过文字描述来表达事物的数量关系。应考者必须在较短的时间内迅速、准确的把握字里行间包含的各种数量关系及其逻辑关系，并进行分析、计算、判断，才能得出正确答案。</p><div class="example-q"><strong>例题3.根据下面文字所提供的信息回答1-3题。</strong></div><p>对某企业工时利用率进行调查统计，结果如下：</p><p>实行44小时（每周）工时制和进行人员精简等改革前，该企业的制度工时利用率为85%，也就是说有15%的制度工时没有被利用。其中缺勤占去50%，停工占去40%，非生产性工时占去10%。</p><p>实行40小时工时制并进行人员精简等改革后，该企业的制度工时利用率提高了5个百分点，缺勤时间和非生产性工时都有所下降，其中人均每周缺勤时间和非生产性工时分别为1.6小时和0.4小时。</p><p>1．实行40小时工时制后，该企业的制度工时利用率为（   ）。</p><div class="example-opt">A．80% 	        	B．90%	      C．20%	 		D．10%</div><p>2．实行44小时工时制时，该企业人均每周缺勤时间为（   ）。</p><div class="example-opt">A．3.3小时   		B．4小时      C．4.4小时	  	D．6.6小时</div><p>3．实行40小时工时制后，在没有被利用的工时中，停工占去百分之几？（   ）</p><div class="example-opt">A．10	          	B．45	      	C．50	  			D．56</div><details class="ans-box"><summary>点击查看官方解答</summary><p>解析：题1的问题是“实行40小时工时制后，该企业的制度工时利用率”，根据题意，实行44小时工时制时，该企业的制度工时利用率为85%，实行40小时工时制后，该企业的制度工时利用率提高了5个百分点，故题1的答案为B;实行44小时工时制时，15%的制度工时未被利用，且其中缺勤占去50%，故题2的答案为：44×15%×50%=3.3小时。实行40小时工时制后，没有被利用的工时为40×10%=4小时，人均每周缺勤时间和非生产性工时分别为1.6小时和0.4小时，则停工所占比例为(4-1.6-0.4)/4×100%=50%，故答案为C。</p></details><h2 class="sec-h2" id="syl-part-11">第二部分：《综合知识》考试大纲</h2><h3 class="sec-h3" id="syl-h-12">一、考试形式</h3><p>《综合知识》采取闭卷考试的方式，包括客观性试题和主观性试题，作答时限为90分钟，满分为100分。</p><h3 class="sec-h3" id="syl-h-13">二、作答要求</h3><p>应试者务必携带的考试文具包括黑色墨水的钢笔或签字笔、2B铅笔和橡皮。应试者必须用2B铅笔在指定位置上填涂准考证号，用2B铅笔在答题卡指定位置上作答客观题；用钢笔或签字笔在答题卡指定位置上作答主观题。不按要求作答的，一律无效。</p><h3 class="sec-h3" id="syl-h-14">三、《综合知识》简介</h3><h4 class="sec-h4" id="syl-sub-15">（一）测试内容</h4><p>综合知识主要测查应考者从事事业单位工作应具备的基本常识和写作水平。</p><p>基本常识包括政治、经济、社会、文化、法律、科技、历史及管理等方面的内容。</p><p>写作是测查应考者对给定资料的阅读理解能力、文字表达能力、综合分析能力和问题解决能力等。</p><h4 class="sec-h4" id="syl-sub-16">（二）题型介绍</h4><p>基本常识部分为选择题、判断题等客观化试题。</p><p>写作部分要求应考者运用说明、陈述、议论等方式，准确规范、简明畅达地表述思想观点。</p><p>要求应考者全面把握给定资料的内容，准确理解给定资料的含义，对给定资料的全部或部分的内容、观点或问题进行分析和归纳，准确提炼事实所包含的观点，揭示所反映的本质问题。多角度地思考资料内容，做出合理的推断或评价。</p>
+      <div class="callout accent">说明：此为原版官方大纲 <code>.doc</code> 的纯文本易读版；<strong>注意：2026—2027年天津市事业单位集中公开招聘（含河西区公共信用中心·价格认定岗）笔试实际时长为：《职业能力测验》往年为 90 分钟 90 题或 120 分钟 110 题（全客观题），《综合知识（文字综合类）》按最严 90 分钟训练（部分批次为 120 分钟，客观题+主观写作题），具体开考时间与时长以 12-23 准考证为准</strong>。</div><p>附件3</p><p>考试大纲</p><h2 class="sec-h2" id="syl-part-1">第一部分：《职业能力测试》考试大纲</h2><h3 class="sec-h3" id="syl-h-2">一、考试形式</h3><p>《职业能力测试》采取闭卷考试的方式，全部为客观性试题，考试时限为90分钟，满分为100分。</p><h3 class="sec-h3" id="syl-h-3">二、作答要求</h3><p>应试者务必携带的考试文具包括黑色墨水的钢笔或签字笔、2B铅笔和橡皮。应试者必须用2B铅笔在答题卡上作答。在试题题本上或其他位置作答的一律无效。</p><h3 class="sec-h3" id="syl-h-4">三、《职业能力测试》简介</h3><h4 class="sec-h4" id="syl-sub-5">（一）测试内容</h4><p>《职业能力测试》主要测查应考者从事事业单位工作应具备的基本潜能和技能。考试结构包括数量关系、言语理解与表达、判断推理、资料分析四个部分。</p><h4 class="sec-h4" id="syl-sub-6">（二）题型介绍</h4><h4 class="sec-h4" id="syl-sub-7">1．数量关系</h4><p>数量关系主要考查应考者理解、把握事物间量化关系和解决数量关系问题的能力。主要涉及数字和数据关系的分析、推理、判断、运算等。根据考试目标，试题一般有两种题型：数字推理和数学运算。</p><p>（1）数字推理</p><p>试题给出一个数列，但其中缺少一项（或两项），要求通过仔细观察这个数列各数之间的关系，找出其排列规律，然后从四个（组）供选择的答案中选出最适合的一个（组）填补空缺项，使之符合原数列的排列规律。这个（组）选项就是正确答案。</p><div class="example-q"><strong>例题1.  2， 5， 8， 11， （  ），  17</strong></div><div class="example-opt">A．12			B．13				C．14			D．16</div><details class="ans-box"><summary>点击查看官方解答</summary><p>解答：正确答案为C。这是一种很简单的等差数列排列方式，其特征为相邻两个数字之间的差是一个常数。从该题中很容易发现相邻两个数字的差均为3，所以括号中的数字应为14。</p></details><p>（2）数学运算</p><p>试题一般给出的是一道算式，或是表述数量关系的一段文字，要求考生运用心算和简单的计算得出结果。备选答案只有一项是正确的，与考生所得结果一致的选项即为正确答案。</p><div class="example-q"><strong>例题2. 78，59.50，121.61，12.43及66.50的总和是（  ）。</strong></div><div class="example-opt">A．343.73		B．343.85		C．344.76		D．338.04</div><details class="ans-box"><summary>点击查看官方解答</summary><p>解答：正确答案为D。实际上你只要把最后一位小数加一下，就会发现和的最后一位小数是4，只有D符合要求，就是说你可以动脑筋想出解题的捷径。</p></details><div class="example-q"><strong>例题3. 甲、乙、丙、丁四个班级中，甲、乙两班共有83名学生，乙、丙两班共有86名学生，丙、丁两班共有89名学生，问甲、丁两班共有多少名学生？（  ）</strong></div><div class="example-opt">A．83			B．84				C．85				D．86</div><details class="ans-box"><summary>点击查看官方解答</summary><p>解答：正确答案为D。根据题目中给出的条件，可知：甲、乙两班共有83人，丙、丁两班共有89人，则甲乙丙丁四个班共有83+89=172人，而乙丙两班共有86人，据此可知，甲丁两班共有172-86=86人。</p></details><h4 class="sec-h4" id="syl-sub-8">2．言语理解与表达</h4><p>言语理解与表达着重考查应考者对语言文字的理解与表达能力。根据考试目标，共有三种题型：选词填空、语句表达和阅读理解。</p><p>（1）选词填空</p><p>试题给出一个不完整的句子，要求你从所给的四个（组）词中选出一个（组）填入句中括号内，从而使句子的意思表达最准确。</p><div class="example-q"><strong>例题1. 这个地区，在多年的发展过程中，既造就了一批有作为的弄潮儿，也（  ）了一些意志薄弱者。</strong></div><div class="example-opt">A．暴露	      B.出现	   C．清除	     D．淘汰</div><details class="ans-box"><summary>点击查看官方解答</summary><p>解答：由于题目中前面讲到“造就了……”，所以后面用“淘汰了……”最贴切，故正确答案应选D。</p></details><p>（2）语句表达</p><p>试题要求从语法、语气、语义等方面对有关语句做出判断。分为两种类型，即歧义句辨析和病句判断。</p><div class="example-q"><strong>例题2. 下列句子中有歧义的一句是（  ）。</strong></div><div class="example-opt">A．张老师的女儿说她生病了</div><div class="example-opt">B．生物学家的研究表明，人是从猿进化来的</div><div class="example-opt">C．铁路托运需要办理很多繁杂的手续</div><div class="example-opt">D．北京市中级人民法院驳回了被告的上诉请求</div><details class="ans-box"><summary>点击查看官方解答</summary><p>解答：该题的正确答案是A。A选项的表述存在歧义，既可以理解为张老师生病了，亦可理解为张老师的女儿生病了。</p></details><div class="example-q"><strong>例题3. 从给出的几句话中选出没有语病的一句（  ）。</strong></div><div class="example-opt">A．三年前，电脑上网对人们可能是陌生的</div><div class="example-opt">B．通过参观访问，使我们开阔了眼界</div><div class="example-opt">C．环境污染问题已经引起了社会各界的广泛关注</div><div class="example-opt">D．清晨，雄鸡报晓三更时分，我就起床出发了</div><details class="ans-box"><summary>点击查看官方解答</summary><p>解答：该题的正确答案是C。A选项因介词误用，导致主客体颠倒；B选项缺主语；D选项中“清晨，雄鸡报晓”与“三更时分”矛盾。</p></details><p>（3）阅读理解</p><p>包括片段阅读和短文阅读。每道试题都给出一段（篇）文章，在段落（文章）后面有一个（几个）不完整的陈述，要求考生从四个备选答案中选出一个来完成这一陈述。</p><div class="example-q"><strong>例题4. 日前，上海华联家电维修公司等来自北京、上海、河南、黑龙江等地的8家家电服务企业聚集京城，打出“我是中国家电服务商”的旗帜，欲做这一新兴行业的领头羊。目前全国每年销售彩电2000万台，以1500元一台和1%的服务费计算，彩电服务这块就有了3个亿的市场。</strong></div><p>这段报导传达了这样一个信息，即（  ）。</p><div class="example-opt">A．全国8家家电服务企业抢滩京城市场</div><div class="example-opt">B．家电维修服务将成为崛起的新兴产业</div><div class="example-opt">C．彩电售后服务有广阔的市场</div><div class="example-opt">D．应当重视家电的质量</div><details class="ans-box"><summary>点击查看官方解答</summary><p>解答：正确答案为B。题目中给出了这样的信息：上海华联家电维修公司等8家家电服务企业集聚京城争当家电服务业领头羊，紧接着以“家电服务”中的“彩电服务”为例展望家电服务业的市场前景。因此，本题的正确选择是B。其它选项要么是对段落某句话的复述，要么结论简单化，没有抓住段落的主题。</p></details><div class="example-q"><strong>例题5.阅读下面文字，并回答题后的问题。</strong></div><p>人工智能是一门新兴的边缘学科，这项技术是一个有可能导致对社会产生重大影响的新技术。它主要研究怎么能使计算机来做原来只有人工才能做的具有智能性质的工作。智能，就是指人在脑力活动中所表现出来的能力，如感知观察能力、记忆能力、逻辑思维能力和语言表达能力等。</p><p>有关人工智能研究，目前有两种不同的探索途径来实现对人脑智能的模拟：一是通过仿生学手段，从结构上进行模拟，以达到功能模拟。目前科学家正在想方设法“确定人类的思维模式”，即弄清大脑中的1000多亿个神经元是如何工作的。另一个是直接通过启发式程序模拟人脑能力。目前，在制造某些专业化机器时，这一研究已取得了一个又一个成功。如能识别邮政编码的机器，能读取支票信息的机器。不久前，国际商用机器公司的“深蓝”击败了国际象棋大师卡斯帕罗夫，说明在这一领域科学家已取得了实质性的进展。也有科学家在设想把机器人与一部百科全书相连，这样它就“懂得”了许多事情，一个机器人就可完成多项工作。</p><p>人工智能仍有它的局限性。首先是在学习方面。对一个人来说，学习和掌握知识是一件十分自然的事，但要让机器也这样做就相当困难了。当一个孩子发现自己的想法不再能够解释周围世界的时候，他就会去学习、改变它，他也因此而成熟起来。这一神秘的变化对于没有创造力的计算机来说，实在是一个无法解决的问题。另外还有感觉及观察方面。人可以感觉到空气的不新鲜而主动打开窗户换一下新鲜空气。机器人能否用自己掌握的物理知识对周围环境做出判断，这是一个难题。不过，有关的程序仍在不断取得进展。在向机器说明人类是如何理解事物这方面，人们的步子迈得越来越大。一些革命性的软件不断问世。例如，美国人道格拉斯·莱纳特设计的“EURISKO”软件就是其中之一。这种软件能够按照自然淘汰的法则自己修改所贮存的内容和规则。</p><p>1.本文讨论的主要对象是（  ）。</p><div class="example-opt">A.人脑功能		B.人工智能		C.计算机			D.程序设计</div><p>2.对智能的含义解释恰当而全面的是（  ）。</p><div class="example-opt">A.记忆能力							B.观察能力</div><div class="example-opt">C.逻辑思维能力						D.人脑的活动能力</div><p>3.人工智能的局限性突出表现在（  ）。</p><div class="example-opt">A.程序问题							B.存储器问题</div><div class="example-opt">C.不能自我学习、提高				D.不能进行创造性思维</div><p>4.下列判断，与文意最符合的一项是（  ）。</p><div class="example-opt">A.人工智能就是要求机器人掌握比较全面的知识</div><div class="example-opt">B.人工智能就是对人脑结构的模仿</div><div class="example-opt">C.人工智能就是模拟人的感觉和思维，使计算机做具有智能性质的工作</div><div class="example-opt">D.人工智能研究需要解决硬件问题</div><details class="ans-box"><summary>点击查看官方解答</summary><p>解答：	1题的正确答案是B；</p></details><p>2题的正确答案是D；</p><p>3题的正确答案是C；</p><p>4题的正确答案是C。</p><div class="example-q"><strong>例题中，1题的解答相对简单，看完全文，可知本文讨论的对象是人工智能，正确答案应该选择B；2题所给的选项中，前三个选项包容在第四个选项中，选项D的表达更准确。因此，正确答案应该选择D；3题，这篇文章讲到人工智能的局限性时提到两点，一是在学习和掌握知识方面，二是在感觉观察方面，选项A、B、D都不符合，只有选项C与局限性第一点相符，正确答案应该是选项C；4题，这道题要求考生通过阅读全文，对什么是人工智能有全面的认识和概括。计算机趋向智能化的两个最重要的标志就是：一、趋向思维机器（能模仿人的思维）；二、能模仿人的感觉、观察能力，对环境变化做出灵敏的反应。选项A、B论述不全面，选项D明显不符合文意，只有选项C的论述符合文意。因此，正确答案应该是选项C。</strong></div><h4 class="sec-h4" id="syl-sub-9">3．判断推理</h4><p>判断推理主要考查应考者的逻辑推理及判断能力。判断推理能力测试分为语言文字和图形两大类，试题分为事件排序、图形推理、演绎推理等三种类型。</p><p>（1）事件排序</p><p>事件排序试题主要考查应考者在未掌握全部必要事实的条件下解决问题的能力。每个事件均以简短语句表述，接着给出事件假定发生顺序的4个数字序列，请你选择其中最合乎逻辑的一种事件顺序。</p><div class="example-q"><strong>例题1.	（1）支付违约金  		（2）提起诉讼        （3）法庭判决</strong></div><p>（4）单方违约        （5）订合同</p><div class="example-opt">A．5-4-2-3-1    		B．4-5-3-2-1</div><div class="example-opt">C．1-5-2-3-4    		D．4-5-1-2-3</div><details class="ans-box"><summary>点击查看官方解答</summary><p>解析：答案为A。首先第一步应该为“订合同”，否则其他各事件都无从谈起。根据“首项判断法”可以直接选A。</p></details><p>（2）图形推理</p><p>图形推理试题主要考查应考者抽象推理的能力。要求考生从四个备选答案中选择最符合规律的一个，替代题干中的问号，使图形呈现出一定的规律性。试题包括多种类型，仅举其中一种类型为例。</p><div class="example-q"><strong>例题2.</strong></div><details class="ans-box"><summary>点击查看官方解答</summary><p>解答：正确答案为C。因为在第一套图形中的后两个图形叠加在一起正好合成第一个图形；在第二套图形中的问号处如果为C项则与第一套图形的规律一致。</p></details><p>（3）演绎推理</p><p>试题给出一段陈述，这段陈述被假设是正确的，不容置疑的，要求根据这段陈述选择一个答案。注意，正确的答案应与所给的陈述符合，不需要任何附加说明即可以从陈述中直接推出。</p><div class="example-q"><strong>例题3. 对于穿鞋来说，正合脚的鞋子比大一些的鞋子好。不过，在寒冷的天气，尺寸稍大一点的毛衣与一件正合身的毛衣差别并不大。这意味着（  ）。</strong></div><div class="example-opt">A．不合脚的鞋子不能在冬天穿</div><div class="example-opt">B．毛衣的大小只不过是式样问题，与其功能无关</div><div class="example-opt">C．不合身的衣物有时仍然有使用价值</div><div class="example-opt">D．在买礼物时，尺寸不如用途那样重要</div><details class="ans-box"><summary>点击查看官方解答</summary><p>解答：只有C是可以从陈述中直接推出，故正确答案为C。</p></details><h4 class="sec-h4" id="syl-sub-10">4．资料分析</h4><p>资料分析着重考查应考者对数据资料的理解、分析和计算能力。根据考试目标，资料分析试题一般有三种题型：图形、表格及文字试题的分析、计算。</p><p>（1）图形资料</p><p>统计图是运用几何图形或具体事物形象来表示现象之间数量关系的图形。具体种类有：条形图、曲线图、饼图等。考生根据统计图给出的信息加以分析、计算并回答有关问题。</p><div class="example-q"><strong>例题1：</strong></div><p>根据上图回答1-3题：</p><p>1．从1993年到1997年中，该国共从亚洲国家进口多少小麦（）？</p><div class="example-opt">A．450			B．400			C．350			D．300</div><p>2．该国小麦年进口量大于200的年份有几个？（  ）</p><div class="example-opt">A．2	        B．5	   		C．6	         D．8</div><p>3．该国在哪一年，自亚洲以外其他国家进口的小麦数量最多？（  ）</p><div class="example-opt">A．2003       B．2001	   	C．1998       	D．1996</div><details class="ans-box"><summary>点击查看官方解答</summary><p>解析：从1993年到1997年共计5个年份，根据图示，该国共从亚洲国家进口小麦约为450；该国小麦进口量曲线在200以上的年份共有六个，故题2答案为C;题3问该国在哪一年，自亚洲以外其他国家进口的小麦数量最多，根据题意：小麦进口总量减去自亚洲国家进口小麦总量即为自亚洲以外其他国家进口的小麦数量，由图可见1996年该值为最大，故答案为D。</p></details><p>（2）表格资料</p><p>统计表是统计资料的一种表现形式，即把统计对象及其指标按一定顺序填列在表内，具有简明扼要、条理清晰、提纲挈领等特点。任何一种统计表都是表格和统计数字的结合体。</p><div class="example-q"><strong>例2：下面是某日几个城市的天气预报</strong></div><p>城市</p><p>天气</p><p>风力</p><p>最高气温</p><p>最低气温</p><p>空气污染指数</p><p>北京</p><p>晴</p><p>1～2级</p><p>35℃</p><p>26℃</p><p>轻度污染</p><p>汕头</p><p>雷阵雨</p><p>≤3级</p><p>33℃</p><p>20℃</p><p>优</p><p>成都</p><p>多云转阴</p><p>4～6级</p><p>27℃</p><p>19℃</p><p>良</p><p>天津</p><p>晴</p><p>2～3级</p><p>29℃</p><p>22℃</p><p>良</p><p>哈尔滨</p><p>多云</p><p>4～6级</p><p>20℃</p><p>14℃</p><p>良</p><p>大同</p><p>小雨</p><p>2～3级</p><p>24℃</p><p>15℃</p><p>中度污染</p><p>在这一天，温差最小的是哪个城市?（   ）</p><div class="example-opt">A．成都			B．天津			C．大同		    D．哈尔滨</div><p>汕头的最高温度比哈尔滨的最低温度高多少? （   ）</p><div class="example-opt">A．19℃			B．18℃			C．14℃			D．9℃</div><p>六个城市的最高温度的平均值为（   ）。</p><div class="example-opt">A．25℃			B．26℃			C．28℃			D．30℃</div><details class="ans-box"><summary>点击查看官方解答</summary><p>解析：日最高气温与最低气温值最小的即为温差最小，故题1的正确答案为D；题2中汕头最高气温为33℃，哈尔滨最低气温为14℃，差值为19，故题2应选A；六个城市最高温度的平均值为28℃，故题3答案为C。</p></details><p>（3）文字资料</p><p>文字资料试题是资料分析试题中较难、较复杂的部分，因为它不像统计图表那样直观、一目了然，而是在一段文字中通过文字描述来表达事物的数量关系。应考者必须在较短的时间内迅速、准确的把握字里行间包含的各种数量关系及其逻辑关系，并进行分析、计算、判断，才能得出正确答案。</p><div class="example-q"><strong>例题3.根据下面文字所提供的信息回答1-3题。</strong></div><p>对某企业工时利用率进行调查统计，结果如下：</p><p>实行44小时（每周）工时制和进行人员精简等改革前，该企业的制度工时利用率为85%，也就是说有15%的制度工时没有被利用。其中缺勤占去50%，停工占去40%，非生产性工时占去10%。</p><p>实行40小时工时制并进行人员精简等改革后，该企业的制度工时利用率提高了5个百分点，缺勤时间和非生产性工时都有所下降，其中人均每周缺勤时间和非生产性工时分别为1.6小时和0.4小时。</p><p>1．实行40小时工时制后，该企业的制度工时利用率为（   ）。</p><div class="example-opt">A．80% 	        	B．90%	      C．20%	 		D．10%</div><p>2．实行44小时工时制时，该企业人均每周缺勤时间为（   ）。</p><div class="example-opt">A．3.3小时   		B．4小时      C．4.4小时	  	D．6.6小时</div><p>3．实行40小时工时制后，在没有被利用的工时中，停工占去百分之几？（   ）</p><div class="example-opt">A．10	          	B．45	      	C．50	  			D．56</div><details class="ans-box"><summary>点击查看官方解答</summary><p>解析：题1的问题是“实行40小时工时制后，该企业的制度工时利用率”，根据题意，实行44小时工时制时，该企业的制度工时利用率为85%，实行40小时工时制后，该企业的制度工时利用率提高了5个百分点，故题1的答案为B;实行44小时工时制时，15%的制度工时未被利用，且其中缺勤占去50%，故题2的答案为：44×15%×50%=3.3小时。实行40小时工时制后，没有被利用的工时为40×10%=4小时，人均每周缺勤时间和非生产性工时分别为1.6小时和0.4小时，则停工所占比例为(4-1.6-0.4)/4×100%=50%，故答案为C。</p></details><h2 class="sec-h2" id="syl-part-11">第二部分：《综合知识》考试大纲</h2><h3 class="sec-h3" id="syl-h-12">一、考试形式</h3><p>《综合知识》采取闭卷考试的方式，包括客观性试题和主观性试题，作答时限为90分钟，满分为100分。</p><h3 class="sec-h3" id="syl-h-13">二、作答要求</h3><p>应试者务必携带的考试文具包括黑色墨水的钢笔或签字笔、2B铅笔和橡皮。应试者必须用2B铅笔在指定位置上填涂准考证号，用2B铅笔在答题卡指定位置上作答客观题；用钢笔或签字笔在答题卡指定位置上作答主观题。不按要求作答的，一律无效。</p><h3 class="sec-h3" id="syl-h-14">三、《综合知识》简介</h3><h4 class="sec-h4" id="syl-sub-15">（一）测试内容</h4><p>综合知识主要测查应考者从事事业单位工作应具备的基本常识和写作水平。</p><p>基本常识包括政治、经济、社会、文化、法律、科技、历史及管理等方面的内容。</p><p>写作是测查应考者对给定资料的阅读理解能力、文字表达能力、综合分析能力和问题解决能力等。</p><h4 class="sec-h4" id="syl-sub-16">（二）题型介绍</h4><p>基本常识部分为选择题、判断题等客观化试题。</p><p>写作部分要求应考者运用说明、陈述、议论等方式，准确规范、简明畅达地表述思想观点。</p><p>要求应考者全面把握给定资料的内容，准确理解给定资料的含义，对给定资料的全部或部分的内容、观点或问题进行分析和归纳，准确提炼事实所包含的观点，揭示所反映的本质问题。多角度地思考资料内容，做出合理的推断或评价。</p>
     </article>
   </div>
   </section>
@@ -1095,7 +1518,7 @@ details.ans-box p { margin: 8px 0 2px; color: #163d31; }
 
 <script>
 // ========== 1. Unified SPA Tab Switching ==========
-const VALID_TABS = ['home', 'plan', 'quiz', 'syllabus', 'readme'];
+const VALID_TABS = ['home', 'plan', 'quiz', 'tjsz', 'syllabus', 'readme'];
 function switchTab(tabId, skipHash) {
   if (!VALID_TABS.includes(tabId)) tabId = 'home';
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
@@ -1104,6 +1527,7 @@ function switchTab(tabId, skipHash) {
   const btn = document.querySelector(`.nav-pill[data-tab="${tabId}"]`);
   if (panel) panel.classList.add('active');
   if (btn) btn.classList.add('active');
+  if (tabId === 'plan' && typeof syncTaskNotesUI === 'function') syncTaskNotesUI();
   if (!skipHash && location.hash !== '#' + tabId) {
     history.replaceState(null, '', '#' + tabId);
   }
@@ -1135,7 +1559,7 @@ window.addEventListener('hashchange', syncTabFromHash);
 document.addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
   const idx = parseInt(e.key, 10);
-  if (idx >= 1 && idx <= 5 && !e.metaKey && !e.ctrlKey && !e.altKey) {
+  if (idx >= 1 && idx <= 6 && !e.metaKey && !e.ctrlKey && !e.altKey) {
     switchTab(VALID_TABS[idx - 1]);
   }
 });
@@ -1183,6 +1607,111 @@ if (searchBox) searchBox.addEventListener('input', applyFilter);
 
 // ========== 3. 22-Day Plan Checklist & Memory Mask ==========
 const chks = Array.from(document.querySelectorAll('.plan-chk'));
+function autoResizeNote(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.max(34, el.scrollHeight) + 'px';
+}
+function initTaskNotes() {
+  chks.forEach(c => {
+    const li = c.closest('.task-item');
+    if (!li || li.querySelector('.task-note-row')) return;
+    const id = c.dataset.id;
+    const noteKey = id + '_note';
+    const row = document.createElement('div');
+    row.className = 'task-note-row';
+    const ta = document.createElement('textarea');
+    ta.className = 'task-note-input';
+    ta.rows = 1;
+    ta.dataset.noteFor = id;
+    ta.placeholder = '记录完成情况、用时与正确率（如：用时26m，12/15=80%，找数错2题）…';
+    const savedNote = localStorage.getItem(noteKey) || '';
+    ta.value = savedNote;
+    ta.classList.toggle('has-note', !!savedNote.trim());
+    ta.addEventListener('input', () => {
+      const val = ta.value;
+      if (val.trim()) localStorage.setItem(noteKey, val);
+      else localStorage.removeItem(noteKey);
+      ta.classList.toggle('has-note', !!val.trim());
+      autoResizeNote(ta);
+    });
+    row.appendChild(ta);
+    li.appendChild(row);
+    autoResizeNote(ta);
+  });
+}
+function syncTaskNotesUI() {
+  document.querySelectorAll('.task-note-input').forEach(ta => {
+    const val = localStorage.getItem(ta.dataset.noteFor + '_note') || '';
+    if (ta.value !== val) ta.value = val;
+    ta.classList.toggle('has-note', !!val.trim());
+    autoResizeNote(ta);
+  });
+}
+function copyWeekReview() {
+  const wrap = document.getElementById('week1Tasks');
+  if (!wrap) return;
+  const lines = ['【第 1 周（12-05 至 12-11）大时间块与各小项进度复盘】'];
+  let doneCnt = 0;
+  wrap.querySelectorAll('.day-group').forEach(g => {
+    const titleEl = g.querySelector('.day-group-title > span');
+    const dayTitle = titleEl ? titleEl.textContent.trim() : (g.dataset.date || '');
+    lines.push('\n' + dayTitle);
+    const tblocks = g.querySelectorAll('.time-block');
+    if (tblocks.length) {
+      tblocks.forEach(tb => {
+        const tbTitle = (tb.querySelector('.tb-title')?.textContent || '').trim();
+        const tbGoal = (tb.querySelector('.tb-goal')?.textContent || '').replace(/^🎯\s*/, '').trim();
+        lines.push(`▸ ${tbTitle}${tbGoal ? '（' + tbGoal + '）' : ''}`);
+        tb.querySelectorAll('.task-item').forEach(li => {
+          const c = li.querySelector('.plan-chk');
+          const strong = li.querySelector('label strong');
+          const taskName = strong ? strong.textContent.trim() : li.querySelector('label span').textContent.slice(0, 32);
+          const checked = !!(c && c.checked);
+          if (checked) doneCnt++;
+          const note = c ? (localStorage.getItem(c.dataset.id + '_note') || '').trim() : '';
+          lines.push(`  - [${checked ? '已完成' : '未完成'}] ${taskName}${note ? ' ｜ 记录：' + note : ''}`);
+        });
+      });
+    } else {
+      g.querySelectorAll('.task-item').forEach(li => {
+        const c = li.querySelector('.plan-chk');
+        const strong = li.querySelector('label strong');
+        const taskName = strong ? strong.textContent.trim() : li.querySelector('label span').textContent.slice(0, 32);
+        const checked = !!(c && c.checked);
+        if (checked) doneCnt++;
+        const note = c ? (localStorage.getItem(c.dataset.id + '_note') || '').trim() : '';
+        lines.push(`- [${checked ? '已完成' : '未完成'}] ${taskName}${note ? ' ｜ 记录：' + note : ''}`);
+      });
+    }
+  });
+  // Append Hexi 55 & Tianjin 100 quiz summary automatically if available
+  if (typeof QUESTIONS !== 'undefined' && typeof qState !== 'undefined') {
+    let hd = 0, hr = 0;
+    QUESTIONS.forEach(q => { if (qState[q.num]) { hd++; if (qState[q.num] === q.ans) hr++; } });
+    if (hd > 0) lines.push(`\n【河西 55 题公基进度】已答 ${hd}/55，正确 ${hr}（${Math.round(hr*100/hd)}%）`);
+  }
+  if (typeof TJ_SZ_100 !== 'undefined' && typeof tjState !== 'undefined') {
+    let tok = 0, tmiss = 0;
+    TJ_SZ_100.forEach(q => { if (tjState[q.num] === 'ok') tok++; else if (tjState[q.num] === 'miss') tmiss++; });
+    if (tok + tmiss > 0) lines.push(`【天津时政 100 题进度】已掌握 ${tok}/100，待强化 ${tmiss}`);
+  }
+  lines.splice(1, 0, `完成度：${doneCnt} / ${chks.length}`);
+  const text = lines.join('\n');
+  const btn = document.getElementById('copyReviewBtn');
+  const doneTip = () => {
+    if (!btn) return;
+    const old = btn.textContent;
+    btn.textContent = '已复制复盘 ✓';
+    setTimeout(() => { btn.textContent = old; }, 1800);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(doneTip).catch(() => {
+      prompt('请全选复制下方复盘汇总：', text);
+    });
+  } else {
+    prompt('请全选复制下方复盘汇总：', text);
+  }
+}
 function syncPlanUI() {
   let done = 0;
   chks.forEach(c => {
@@ -1195,16 +1724,77 @@ function syncPlanUI() {
   const pct = total ? Math.round(done * 100 / total) : 0;
   const stat = document.getElementById('planStat');
   const fill = document.getElementById('planFill');
-  if (stat) stat.textContent = `已完成 ${done} / ${total} 项（${pct}%）`;
+  const wrap = document.getElementById('week1Tasks');
+  const tbtn = document.getElementById('toggleDoneBtn');
+  const now = new Date();
+  const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  let overdueCount = 0;
+  if (wrap) {
+    wrap.querySelectorAll('.time-block').forEach(tb => {
+      const bItems = Array.from(tb.querySelectorAll('.plan-chk'));
+      const bDone = bItems.filter(i => i.checked).length;
+      const bAll = bItems.length > 0 && bDone === bItems.length;
+      tb.classList.toggle('tb-done', bAll);
+      const bm = tb.querySelector('.tb-meta');
+      if (bm) bm.textContent = bAll ? `本块已完成 ✓ (${bDone}/${bItems.length})` : `已完成 ${bDone} / ${bItems.length} 小项`;
+    });
+    wrap.querySelectorAll('.day-group').forEach(g => {
+      const items = Array.from(g.querySelectorAll('.plan-chk'));
+      const rem = items.filter(i => !i.checked).length;
+      const allDone = items.length > 0 && rem === 0;
+      const d = g.dataset.date || '';
+      const isOverdue = !allDone && d && d < todayStr;
+      const isToday = !allDone && d === todayStr;
+      g.classList.toggle('all-done', allDone);
+      g.classList.toggle('is-overdue', isOverdue);
+      g.classList.toggle('is-today', isToday);
+      if (isOverdue) overdueCount += rem;
+      const badge = g.querySelector('.day-status');
+      if (badge) {
+        badge.classList.remove('overdue', 'today', 'upcoming');
+        if (allDone) {
+          badge.textContent = '已完成 ✓';
+          badge.classList.add('today');
+        } else if (isOverdue) {
+          badge.textContent = `昨日/之前未完成 · 顺延待补 ${rem} 项`;
+          badge.classList.add('overdue');
+        } else if (isToday) {
+          badge.textContent = `今日待办 · 剩 ${rem} 项`;
+          badge.classList.add('today');
+        } else {
+          badge.textContent = `后续计划 · ${rem} 项`;
+          badge.classList.add('upcoming');
+        }
+      }
+    });
+    wrap.classList.toggle('week-all-done', total > 0 && done === total);
+  }
+  if (tbtn && wrap) {
+    tbtn.textContent = wrap.classList.contains('hide-done') ? `显示已完成 (${done})` : `隐藏已完成 (${done})`;
+  }
+  if (stat) {
+    const carryText = overdueCount > 0 ? ` ｜ 之前累计未完成 ${overdueCount} 项（已自动顺延置顶）` : '';
+    stat.textContent = `已完成 ${done} / ${total} 小项（${pct}%）${carryText}`;
+  }
   if (fill) fill.style.width = pct + '%';
+  syncTaskNotesUI();
+}
+function toggleHideDone() {
+  const wrap = document.getElementById('week1Tasks');
+  if (!wrap) return;
+  wrap.classList.toggle('hide-done');
+  syncPlanUI();
 }
 chks.forEach(c => c.addEventListener('change', () => {
   localStorage.setItem(c.dataset.id, c.checked ? '1' : '0');
   syncPlanUI();
 }));
 function resetPlanChecks() {
-  if (!confirm('确认清空全部 22 天打卡进度吗？')) return;
-  chks.forEach(c => localStorage.removeItem(c.dataset.id));
+  if (!confirm('确认清空第 1 周全部打卡进度与完成记录吗？')) return;
+  chks.forEach(c => {
+    localStorage.removeItem(c.dataset.id);
+    localStorage.removeItem(c.dataset.id + '_note');
+  });
   syncPlanUI();
 }
 function toggleMaskMode() {
@@ -1218,14 +1808,17 @@ document.addEventListener('click', e => {
     e.target.classList.toggle('revealed');
   }
 });
+initTaskNotes();
 syncPlanUI();
 
-// ========== 4. Hexi 55-Question Interactive Quiz ==========
-const QUESTIONS = [{"num": 1, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "2020年是水污染防治行动计划的收官之年，天津实施（ ），针对全市12条入海河流各自特点，精准发力，工程化、项目化持续推进，以确保完成入海河流的“消劣”目标。", "options": [{"key": "A", "text": "云治理"}, {"key": "B", "text": "巡河护河制"}, {"key": "C", "text": "河长制"}, {"key": "D", "text": "一河一策"}], "ans": "D"}, {"num": 2, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "经党中央批准、国务院批复，自2021年起，将每年（ ）设立为“中国人民警察节”。", "options": [{"key": "A", "text": "1月10日"}, {"key": "B", "text": "4月30日"}, {"key": "C", "text": "5月15日"}, {"key": "D", "text": "11月10日"}], "ans": "A"}, {"num": 3, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "2020年6月30日，全国人大常委会表决通过《中华人民共和国香港特别行政区（ ）》，并将其列入香港基本法。这对保持香港长期繁荣稳定，确保“一国两制”行稳致远，具有重大现实意义和深远历史意义。", "options": [{"key": "A", "text": "反恐怖主义法"}, {"key": "B", "text": "反国家分裂法"}, {"key": "C", "text": "维护国家安全法"}, {"key": "D", "text": "维护国家统一法"}], "ans": "C"}, {"num": 4, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "2020年7月31日，习近平总书记在北京人民大会堂郑重宣布，（ ）正式开通。由我国建成的独立自主、开放兼容的卫星导航系统，从此走向了服务全球、造福人类的时代舞台。", "options": [{"key": "A", "text": "北斗全球卫星定位系统"}, {"key": "B", "text": "中国卫星导航定位系统"}, {"key": "C", "text": "北斗组网"}, {"key": "D", "text": "北斗三号全球卫星导航系统"}], "ans": "D"}, {"num": 5, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "2019年12月20日是澳门回归祖国20周年纪念日。下面关于澳门的叙述中不正确的一项是（ ）。", "options": [{"key": "A", "text": "1842年签订的《南京条约》中规定将澳门割让给葡萄牙"}, {"key": "B", "text": "澳门地区的官方语言为中文（含粵语、普通话）及葡萄牙语"}, {"key": "C", "text": "澳门是中国唯一一座赌博合法的城市，旅游业和博彩业是澳门的两大支柱产业"}, {"key": "D", "text": "澳门特别行政区现任行政长官是贺一诚"}], "ans": "A"}, {"num": 6, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "自2018年8月1日起，我国再次提高部分退役军人和其他优抚对象等人员抚恤和生活补助标准。该举措（ ）。", "options": [{"key": "A", "text": "旨在引导企业承担社会责任"}, {"key": "B", "text": "表明公平是提高效率的保证"}, {"key": "C", "text": "提高了劳动报酬初次分配比重"}, {"key": "D", "text": "发挥了政府再分配调节的职能"}], "ans": "D"}, {"num": 7, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "近年来，“互联网+”在信访领域得到广泛运用，让人民群众看得见、听得到、用得好实现了党群干群关系的良性互动，“互联网+信访”模式（ ）。", "options": [{"key": "A", "text": "创新了我国政体形式"}, {"key": "B", "text": "完善了我国法律体系"}, {"key": "C", "text": "扩大了公民政治权利"}, {"key": "D", "text": "拓宽了公民诉求渠道"}], "ans": "D"}, {"num": 8, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "2019年，我国农村集体产权制度改革试点范围将增至全国的县区市。改革将进一步推进赋予农民对集体资产的股份占有、收益、有偿退出及抵押、担保、继承权利。这一改革旨在（ ）。", "options": [{"key": "A", "text": "促进民营经济的发展"}, {"key": "B", "text": "实现农业农村现代化"}, {"key": "C", "text": "增加农民财产性收入"}, {"key": "D", "text": "推动城乡一体化建设"}], "ans": "C"}, {"num": 9, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "中国的武术，日本的相扑，韩国的路拳道，印度的瑜伽......以不同国家各具特色的体育项目可以看出（ ）。", "options": [{"key": "A", "text": "民族文化是民族身份的重要标识"}, {"key": "B", "text": "民族文化在异彩纷呈中渐趋融合"}, {"key": "C", "text": "文化的继承与发展是同一个过程"}, {"key": "D", "text": "体育文化是民族凝聚力的重要因素"}], "ans": "A"}, {"num": 10, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "某社区将小区划分为7个网格，每个网格设置一名网格员，社区工作人员在网格化管理的基础上设置微信群，由社区工作人员和网格员共同管理。通过线上沟通、线下互动的方式，让社区服务与居民更加贴近。这一做法（ ）。", "options": [{"key": "A", "text": "增强了居民依法治社的意识"}, {"key": "B", "text": "丰富了民主管理的实践形式"}, {"key": "C", "text": "提升了基层组织的执政水平"}, {"key": "D", "text": "扩大了社区居民的自治权利"}], "ans": "B"}, {"num": 11, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "把财富比喻成一锅粥，社会群体中的每个人每天轮流值日分粥，但是分粥者最后一个领粥，结果每次每个人碗里的粥都是一样多，就像用科学仪器量过的一样。这一“分粥模式”给我们的启示是（ ）。", "options": [{"key": "A", "text": "效率是实现公平的物质前提"}, {"key": "B", "text": "公平是提高经济效益的保证"}, {"key": "C", "text": "社会公平依赖合理的制度设计"}, {"key": "D", "text": "大力发展生产力，增加社会财富"}], "ans": "C"}, {"num": 12, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "全国百强县排行榜发布，在前10名中，江苏占6席，且包揽前4名。从地区排行看，南方强过北方，东部远超西部。这表明，建设现代化经济体系要实施（ ）。", "options": [{"key": "A", "text": "城乡协调发展战略"}, {"key": "B", "text": "乡村振兴战略"}, {"key": "C", "text": "创新驱动发展战略"}, {"key": "D", "text": "区域协调发展战略"}], "ans": "D"}, {"num": 13, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "随着“喜马拉雅FM”、“分答”、“得到”等内容付费平台不断涌现，内容付费领域向更丰富的细分领域扩展，内容付费理念获得越来越多的用户认可和接受。目前我国数字阅读用户规模突破3亿，阅读产业市场规模已达120亿元。这表明（ ）。", "options": [{"key": "A", "text": "移动支付和互联网技术的发展，丰富了人们的精神文化生活"}, {"key": "B", "text": "数字阅读有助于保障公民的基本阅读权益，提高人们的科学文化修养"}, {"key": "C", "text": "人们对高质量精神文化产品的旺盛需求，拉动阅读产业不断增长"}, {"key": "D", "text": "数字阅读对传承中华优秀传统文化，推动社会文明进步具有重要作用"}], "ans": "C"}, {"num": 14, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "自香港“修例”风波以来，背后有美国实力支持的香港反对派多次制造恶性暴力事件，严重破坏了香港法制和社会秩序。对此，人民日报发声“向暴力说不，用行动支持香港警察严正执法”。这说明（ ）。", "options": [{"key": "A", "text": "我国实行单一制的国家管理形式"}, {"key": "B", "text": "维护民族团结，要不断增强全体公民的凝聚力和向心力"}, {"key": "C", "text": "香港问题是中国的内部事务，不受任何外部势力的干涉"}, {"key": "D", "text": "香港政府所享有的权利是他自身作为政治实体所固有的"}], "ans": "C"}, {"num": 15, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "央视在新闻联播等节目中推出了一系列庆祝改革开放40周年的专栏报道，深刻反映了40年来我国发生的沧桑巨变和人民对美好生活的无限憧憬，激发了广大人民坚定的道路自信、理论自信、制度自信和文化自信，激发了广大人民群众投身改革和建设的热情和信心。这对推动社会主义文化繁荣兴盛的启示是（ ）。", "options": [{"key": "A", "text": "坚持马克思主义在意识形态领域的指导地位"}, {"key": "B", "text": "推动精神文明和物质文明协调发展"}, {"key": "C", "text": "立足当代中国现实和伟大实践，坚持为人民服务、为社会主义服务"}, {"key": "D", "text": "推动中华优秀传统文化创造性转化、创新性发展"}], "ans": "C"}, {"num": 16, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "选举权与被选举权是我国公民最基本的政治权利。根据规定，第13届澳区全国人大代表名额维持12名，由选举会议成员投票选举，选举结果上报全国人大常委会，并由它公布代表名单。下列关于选举权与被选举权说法正确的是（ ）。", "options": [{"key": "A", "text": "公民行使选举权时所需经费均由候选人承担"}, {"key": "B", "text": "它是公民参与管理国家和管理社会的基础和标志"}, {"key": "C", "text": "年满十八周岁的中华人民共和国公民都享有该权利"}, {"key": "D", "text": "包括批评权、建议权、申诉权、控告权和检举权等"}], "ans": "B"}, {"num": 17, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "“90后、英语专业八级、基层一线执法执勤单位的军事骨干……”简单的勾勒，让这样一只队伍显得“高冷”而神秘，这正是中国组建的联合国首支常备维和警队。为支持改进和加强维和行动，中国加入新的联合国维和能力待命机制，并率先组建常备成建制维和警队。这一举措说明（ ）。", "options": [{"key": "A", "text": "联合国集体安全机制发生了根本变革"}, {"key": "B", "text": "中国组建维和警队是国家行使自卫权的需要"}, {"key": "C", "text": "中国组建维和警队体现了国家利益和国际责任的统一"}, {"key": "D", "text": "中国通过联合国坚持以双边主义的方式实现共同安全"}], "ans": "C"}, {"num": 18, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "英、德、法、意等美国盟友，不顾美国反对，加入了由中国倡议筹建的具有广阔发展前景的亚洲基础设施投资银行。由此可见（ ）。", "options": [{"key": "A", "text": "独立自主是国际关系的基本准则"}, {"key": "B", "text": "国际政治经济新秩序已经形成"}, {"key": "C", "text": "经济利益是国际关系的决定因素"}, {"key": "D", "text": "竞争、合作与冲突是国际关系的基本形式"}], "ans": "D"}, {"num": 19, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "为加快从制造大国转向制造强国进程，我国将实施“中国制造2025”规划，通过采取财政补贴、税收优惠、加速折旧等措施，推动传统制造业技术改造和升级。这表明（ ）。", "options": [{"key": "A", "text": "国家财政是促进社会公平、改善人民生活的物质保障"}, {"key": "B", "text": "财政补贴支持技术创新会加大财政赤字引发通货膨胀"}, {"key": "C", "text": "国家财政可以促进社会资源合理配置，支持创新发展"}, {"key": "D", "text": "我国通过紧缩的财政政策支持制造业技术改造和升级"}], "ans": "C"}, {"num": 20, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "ETC（Electronic Toll Collection）是目前世界上最先进的路桥收费方式，装了ETC车载器的车辆与ETC专用车道的微波设备进行通汛，实现车辆不停车收取路桥通行费。推广ETC（ ）。", "options": [{"key": "A", "text": "弱化了货币在经济中的作用"}, {"key": "B", "text": "体现了货币的流通手段职能"}, {"key": "C", "text": "改变了货币支付的具体方式"}, {"key": "D", "text": "减少了市场流通中的货币量"}], "ans": "C"}, {"num": 21, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "沙发客是指旅途中寄居别人家的沙发而省下“住店”开销的新兴旅行群体。当前，沙发客旅行正逐渐成为旅游新主流，其潜在商机有待进步挖掘。这表明（ ）。", "options": [{"key": "A", "text": "生产为消费创造动力"}, {"key": "B", "text": "消费对生产的调整和升级起导向作用"}, {"key": "C", "text": "居民消费结构优化"}, {"key": "D", "text": "求实消费成为消费主流"}], "ans": "B"}, {"num": 22, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "如今，商品独立包装早已是常态，独立包装有一定的便携性，但也增加了对资源的消耗。再加上过度包装、豪华包装的存在，由此带来的不必要浪费也越来越多。近年来，“零包装”这一传统的智慧重新成了新潮的理念。“零包装”（ ）。", "options": [{"key": "A", "text": "降低了商品的附加值"}, {"key": "B", "text": "扭转了公众消费习惯"}, {"key": "C", "text": "提升了产品使用价值"}, {"key": "D", "text": "契合了绿色发展理念"}], "ans": "D"}, {"num": 23, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "在2019年6月28日召开的G20大阪峰会上，国家主席习近平发表题为《携手共进，合力打造高质量世界经济》的重要讲话，引起国内外各界强烈反响。多名中外学者、媒体界人士普遍认为“中国方案”为世界经济拨云去雾。下列说法正确的是（ ）。", "options": [{"key": "A", "text": "中国跻身发达国家行列引领世界经济发展"}, {"key": "B", "text": "中国方案为世界经济和全球治理把准航向"}, {"key": "C", "text": "促进共同发展是我国外交政策的基本目标"}, {"key": "D", "text": "二十国集团是世界上最大的多边贸易组织"}], "ans": "B"}, {"num": 24, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "“霸座”频发，症结何在？有网友认为，这反映了一部分人道德修养的缺失，是用不合理的手段占用了属于另一部分人的资源；有网友认为，“霸座”问题实际上是法律问题，违反了合同法，折射的是霸座者法律意识的薄弱；有网友认为，列车管理力度是问题频发的主要原因，列车工作人员要积极承担责任。对“霸座”认识不同说明（ ）。", "options": [{"key": "A", "text": "真理是具体的、有条件的"}, {"key": "B", "text": "人类实践活动具有社会历史性"}, {"key": "C", "text": "人的认识受主客体因素制约"}, {"key": "D", "text": "认识具有反复性和上升性"}], "ans": "C"}, {"num": 25, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "“许多伟大的真理开始的时候都被认为是亵渎行为。”萧伯纳的观点是想说明（ ）。", "options": [{"key": "A", "text": "真理都是具体的"}, {"key": "B", "text": "真理是有条件的"}, {"key": "C", "text": "价值判断具有社会历史性"}, {"key": "D", "text": "价值判断必须遵循客观规律"}], "ans": "C"}, {"num": 26, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "随着经济发展，生活水平的提高，生活垃圾生产垃圾也越来越多，垃圾处理甚至成为一个亟待解决的社会问题。有不少专家认为：“垃圾是放错了地方的资源。”从哲学角度出发，这种说法（ ）。", "options": [{"key": "A", "text": "坚持了联系的观点，世界上一切事物都是相互联系的"}, {"key": "B", "text": "混淆了矛盾主次方面，看不到矛盾主要方面决定事物性质"}, {"key": "C", "text": "坚持了矛盾的分析方法，看到矛盾双方在一定条件下相互转化"}, {"key": "D", "text": "违背了矛盾普遍性和特殊性辩证关系，看不到矛盾的普遍性"}], "ans": "C"}, {"num": 27, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "中华民族的优秀文化传统，已经浸透了所有中国人包括海外同胞的心田。不尊重自己文化传统的民族，是没有希望的民族。这主要是因为（ ）。", "options": [{"key": "A", "text": "传统文化具有相对稳定性"}, {"key": "B", "text": "传统文化具有多样性"}, {"key": "C", "text": "传统文化具有继承性"}, {"key": "D", "text": "传统文化是维系民族生存和发展的精神纽带"}], "ans": "D"}, {"num": 28, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "甲影视公司将其摄制的电影《春暖花开》的信息网络传播权转让给乙网站，乙网站采取技术措施防范未经许可免费播放或下载该影片。丙网站开发出专门规避乙网站技术防范软件，供网民在丙网站免费下载使用，学生丁使用该软件免费下载了《春暖花开》供个人观看。由此可知（ ）。", "options": [{"key": "A", "text": "甲公司已经丧失著作人主体资格"}, {"key": "B", "text": "乙网站不能以自己的名义起诉侵权行为人"}, {"key": "C", "text": "丙网站的行为侵犯了著作权"}, {"key": "D", "text": "丁的行为侵犯了著作权"}], "ans": "C"}, {"num": 29, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "人们在决定是否去做一件事情的时候，不仅看这件事对自己有没有好处，而且也看过去是不是已经在这件事情上有过投入。这些已经发生的不可收回的支出，如时间、金钱、精力等称为“沉没成本”。以下不属于沉没成本的是（ ）。", "options": [{"key": "A", "text": "甲买了电影票，发现电影不太好看就提前离场了一一购买电影票的支出"}, {"key": "B", "text": "乙在学校附近开了家文具商店，后来移作它用一一该店原有的所有资产"}, {"key": "C", "text": "丙买了一辆自行车，骑了几天便低价卖出一一原价和卖出价之间的差额"}, {"key": "D", "text": "丁为特定客户生产私人定制饮品，与客户关系结束一一过剩的生产能力"}], "ans": "B"}, {"num": 30, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "李大爷有甲乙丙三子，李大爷去世后，没有留下遗嘱。在遗产处理前，甲明确表示放弃继承，乙明确表示要继承，丙没有作出任何表示，那么丙的行为视为（ ）。", "options": [{"key": "A", "text": "放弃继承"}, {"key": "B", "text": "接受继承"}, {"key": "C", "text": "丧失继承权"}, {"key": "D", "text": "转让继承"}], "ans": "B"}, {"num": 31, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "胡某为了躲避持刀抢劫犯的追赶，将一个小朋友撞倒，致使其受轻伤，胡某的行为属于（ ）。", "options": [{"key": "A", "text": "正当防卫"}, {"key": "B", "text": "防卫过当"}, {"key": "C", "text": "意外事件"}, {"key": "D", "text": "紧急避险"}], "ans": "D"}, {"num": 32, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "只要各国人民齐心协力、同舟共济，我们一定能够战胜前进道路上的各种困难和风险，在推动建设持久和平、共同繁荣的和谐世界的征程上不断迈出新的步伐。这体现的是唯物辩证法中（ ）。", "options": [{"key": "A", "text": "联系的观点"}, {"key": "B", "text": "发展的观点"}, {"key": "C", "text": "运动的观点"}, {"key": "D", "text": "矛盾的观点"}], "ans": "B"}, {"num": 33, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "美国史学家霍夫斯塔德认为，在西方古代，有为知识而知识者，有为真理而献身者，有为理想、信念而奋斗不息者，中国没有。在中国，知识分子之出路与归宿似乎只有一条，就是投身政治，就是逐于仕途。产生以上差异的主要原因是（ ）。", "options": [{"key": "A", "text": "海洋文明与大河文明的不同"}, {"key": "B", "text": "商品经济与自然经济的区别"}, {"key": "C", "text": "民主政治与君主专制的差异"}, {"key": "D", "text": "人文主义与儒家思想的对立"}], "ans": "C"}, {"num": 34, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "清末爱国人士黄遵宪在给好友的信中写道，“新约规定，天旋地转”，“东南诸省所恃以为藩篱者，拱手而让他人之”，“敞骨吸髓，输此巨款，设机造货，夺我生产”信中的“新约”（ ）。", "options": [{"key": "A", "text": "结束了清廷的闭关锁国政策"}, {"key": "B", "text": "开始了中国半殖民地化进程"}, {"key": "C", "text": "拓展了列强经济侵略的方式"}, {"key": "D", "text": "使清政府成为“洋人的朝廷”"}], "ans": "C"}, {"num": 35, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "伏尔泰将《论语》中的“己所不欲，勿施于人”视为每个人应遵守的座右铭。法国大革命时期的罗伯斯庇尔，在起草《人权宣言》时，还将它作为自由道德的标志写入中。伏尔泰、罗伯斯庇尔这样做的意图是（ ）。", "options": [{"key": "A", "text": "尊崇中国的传统文明"}, {"key": "B", "text": "加大东西方文化交流"}, {"key": "C", "text": "反对贵族特权，维护人权"}, {"key": "D", "text": "重建法国的道德伦理"}], "ans": "C"}, {"num": 36, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "1987年，台湾民众发起返乡运动，印发《我们已沉默了四十年》的传单30万份。传单写道：“难道我们没有父母？而我们的父母是生是死不得而知。我们只要求：‘生’则让我们回去奉上一杯茶；‘死’则让我们回去献上一炷香。”这一潮流说明（ ）。", "options": [{"key": "A", "text": "港澳回归激发台湾民众回归大陆的热情"}, {"key": "B", "text": "海峡两岸“三通”的开展"}, {"key": "C", "text": "海峡两岸也已达成“一个中国”的共识"}, {"key": "D", "text": "台胞期盼当局加快放开赴大陆探亲的限制"}], "ans": "D"}, {"num": 37, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "甲单位雇员梁某利用职务之便挪用单位公款1万元去炒股，股市大跌后亏本，归还单位6000元，另外4000元未归还，对梁某的行为（ ）。", "options": [{"key": "A", "text": "应定挪用公款罪从重处罚"}, {"key": "B", "text": "应定贪污罪从重处罚"}, {"key": "C", "text": "应分别定挪用公款罪和贪污罪，实行数罪并罚"}, {"key": "D", "text": "涉案金额未达到犯罪程度，应给予行政处理"}], "ans": "D"}, {"num": 38, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "1922年，中共“二大”在宣言中指出“中国三万万的农民，乃是革命中的最大要素。农民因为土地缺乏、人口稠密、天灾流行、战争和土匪的扰乱、军阀的额外征税和剥削、外国商品的压迫、生活程度的增高等原因，以至日趋穷困和痛苦”。这表明中国共产党（ ）。", "options": [{"key": "A", "text": "以发动农民运动作为党的中心工作"}, {"key": "B", "text": "提出了由国民革命转向土地革命的方针"}, {"key": "C", "text": "认识到农民阶级在民主革命中的重要地位"}, {"key": "D", "text": "坚定建立农村革命根据地实行工农武装割据"}], "ans": "C"}, {"num": 39, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "在美国费城骨疗医学院留学的A博士学成回国。他想加入某民主党派，以更好地为国效力。从我国民主党派组织成员的成分来看，A博士较为适合加入（ ）。", "options": [{"key": "A", "text": "民革"}, {"key": "B", "text": "民建"}, {"key": "C", "text": "农工党"}, {"key": "D", "text": "致公党"}], "ans": "C"}, {"num": 40, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "汉字中主要有象形、指事、会意和形声四种造字之法。下列汉字属于指事字的是（ ）。", "options": [{"key": "A", "text": "刃"}, {"key": "B", "text": "山"}, {"key": "C", "text": "龟"}, {"key": "D", "text": "湖"}], "ans": "A"}, {"num": 41, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "与理性认识相比较，感性认识有两个特点，一是形象性，另一个是（ ）。", "options": [{"key": "A", "text": "能动性"}, {"key": "B", "text": "直接性"}, {"key": "C", "text": "客观性"}, {"key": "D", "text": "间接性"}], "ans": "B"}, {"num": 42, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "方田均税法通过核实土地，按土地的多少、好坏收取赋税，使官僚和大地主无法逃避赋税，增加国家赋税收入。它是（ ）的重要内容之一。", "options": [{"key": "A", "text": "王安石变法"}, {"key": "B", "text": "商鞅变法"}, {"key": "C", "text": "孝文帝改革"}, {"key": "D", "text": "管仲变法"}], "ans": "A"}, {"num": 43, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "“各尽所能，按需分配”是（ ）。", "options": [{"key": "A", "text": "原始社会的分配原则"}, {"key": "B", "text": "资本主义社会的分配原则"}, {"key": "C", "text": "社会主义社会的分配原则"}, {"key": "D", "text": "共产主义社会的分配原则"}], "ans": "D"}, {"num": 44, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "下列历史名人与其各项主张或言论对应不正确的是（ ）。", "options": [{"key": "A", "text": "卢梭——天赋人权"}, {"key": "B", "text": "梁启超——君主立宪"}, {"key": "C", "text": "达尔文——物竞天择"}, {"key": "D", "text": "袁世凯——中学为体，西学为用"}], "ans": "D"}, {"num": 45, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "下列选项中的两个省份不接壤的一项是（ ）。", "options": [{"key": "A", "text": "四川省、西藏自治区"}, {"key": "B", "text": "内蒙古自治区、新疆维吾尔自治区"}, {"key": "C", "text": "湖北省、陕西省"}, {"key": "D", "text": "江苏省、山东省"}], "ans": "B"}, {"num": 46, "sec": "二、判断题。判断下列说法的正误。", "stem": "最能体现我们党执政理念、实现党的领导的最好政权组织形式是人民代表大会制度。（ ）", "options": [{"key": "A", "text": "正确"}, {"key": "B", "text": "错误"}], "ans": "A"}, {"num": 47, "sec": "二、判断题。判断下列说法的正误。", "stem": "新中国成立初期，社会主义国营经济建立的主要途径是赎买民族资本。（ ）", "options": [{"key": "A", "text": "正确"}, {"key": "B", "text": "错误"}], "ans": "B"}, {"num": 48, "sec": "二、判断题。判断下列说法的正误。", "stem": "每个人所具有的文化素养，不是天生的，而是后天自发形成的。（ ）", "options": [{"key": "A", "text": "正确"}, {"key": "B", "text": "错误"}], "ans": "B"}, {"num": 49, "sec": "二、判断题。判断下列说法的正误。", "stem": "在权力运行体系中，决策是核心，执行是关键，监督是保障。（ ）", "options": [{"key": "A", "text": "正确"}, {"key": "B", "text": "错误"}], "ans": "A"}, {"num": 50, "sec": "二、判断题。判断下列说法的正误。", "stem": "《百年孤独》是阿根廷作家加西亚•马尔克斯创作的长篇小说，也是拉丁美洲浪漫主义文学的代表作。（ ）", "options": [{"key": "A", "text": "正确"}, {"key": "B", "text": "错误"}], "ans": "B"}, {"num": 51, "sec": "二、判断题。判断下列说法的正误。", "stem": "白居易是中唐新乐府运动的主要倡导者，主张“文章合为时而著，歌诗合为事而作”，并将这一主张付诸自己的诗歌创作实践。（ ）", "options": [{"key": "A", "text": "正确"}, {"key": "B", "text": "错误"}], "ans": "A"}, {"num": 52, "sec": "二、判断题。判断下列说法的正误。", "stem": "北宋的都城是东京汴梁，即今日的河南洛阳。（ ）", "options": [{"key": "A", "text": "正确"}, {"key": "B", "text": "错误"}], "ans": "B"}, {"num": 53, "sec": "二、判断题。判断下列说法的正误。", "stem": "18世纪的英国在世界各地都拥有自己的殖民地，被誉为“日不落帝国”，同时，其海外贸易也非常繁荣，素有“海上马车夫”之称。（ ）", "options": [{"key": "A", "text": "正确"}, {"key": "B", "text": "错误"}], "ans": "B"}, {"num": 54, "sec": "二、判断题。判断下列说法的正误。", "stem": "建立在广泛的社会分工基础上的真正独立的业缘关系是随着阶级社会的产生而形成和发展起来的。（ ）", "options": [{"key": "A", "text": "正确"}, {"key": "B", "text": "错误"}], "ans": "A"}, {"num": 55, "sec": "二、判断题。判断下列说法的正误。", "stem": "在我们居住的北半球上，冬天冷夏天热这一自然现象的主要原因是地球自转。（ ）", "options": [{"key": "A", "text": "正确"}, {"key": "B", "text": "错误"}], "ans": "B"}];
+// ========== 4. Hexi 55-Question Interactive Quiz (With Explanations & Topic Extensions) ==========
+const QUESTIONS = [{"num": 1, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "2020年是水污染防治行动计划的收官之年，天津实施（ ），针对全市12条入海河流各自特点，精准发力，工程化、项目化持续推进，以确保完成入海河流的“消劣”目标。", "options": [{"key": "A", "text": "云治理"}, {"key": "B", "text": "巡河护河制"}, {"key": "C", "text": "河长制"}, {"key": "D", "text": "一河一策"}], "ans": "D", "topic": "时政与天津市情", "roi": "high", "label": "天津入海河流一河一策", "exp": "题干强调“针对全市12条入海河流各自特点，精准发力”，体现因河施策的精准治理思路，对应“一河一策”（D）。河长制（C）侧重领导责任分工，不直接体现“各自特点精准施策”。", "ext": "天津生态治理必背延伸：海河流域治理、“871”重大生态工程（七里海/北大港/大黄堡/团泊四大湿地）、引滦入津三期横向生态补偿、京津冀美丽中国先行区。", "tjLinks": [24, 25, 64, 74]}, {"num": 2, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "经党中央批准、国务院批复，自2021年起，将每年（ ）设立为“中国人民警察节”。", "options": [{"key": "A", "text": "1月10日"}, {"key": "B", "text": "4月30日"}, {"key": "C", "text": "5月15日"}, {"key": "D", "text": "11月10日"}], "ans": "A", "topic": "时政与天津市情", "roi": "high", "label": "中国人民警察节1月10日", "exp": "自2021年起每年1月10日为“中国人民警察节”（对应110报警电话，极易记忆），选A。", "ext": "近年高频国家纪念日速记：1.10警察节、4.15全民国家安全教育日、5.12防灾减灾日、8.15全国生态日（第64题）、9.30烈士纪念日、12.4国家宪法日。", "tjLinks": [64, 84]}, {"num": 3, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "2020年6月30日，全国人大常委会表决通过《中华人民共和国香港特别行政区（ ）》，并将其列入香港基本法。这对保持香港长期繁荣稳定，确保“一国两制”行稳致远，具有重大现实意义和深远历史意义。", "options": [{"key": "A", "text": "反恐怖主义法"}, {"key": "B", "text": "反国家分裂法"}, {"key": "C", "text": "维护国家安全法"}, {"key": "D", "text": "维护国家统一法"}], "ans": "C", "topic": "时政与天津市情", "roi": "high", "label": "香港国安法", "exp": "2020年6月30日全国人大常委会通过《中华人民共和国香港特别行政区维护国家安全法》并列入香港基本法附件三，选C。", "ext": "宪法与一国两制高频考点：全国人大常委会行使香港基本法解释权；“爱国者治港”是保持香港长期繁荣稳定的根本原则。", "tjLinks": []}, {"num": 4, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "2020年7月31日，习近平总书记在北京人民大会堂郑重宣布，（ ）正式开通。由我国建成的独立自主、开放兼容的卫星导航系统，从此走向了服务全球、造福人类的时代舞台。", "options": [{"key": "A", "text": "北斗全球卫星定位系统"}, {"key": "B", "text": "中国卫星导航定位系统"}, {"key": "C", "text": "北斗组网"}, {"key": "D", "text": "北斗三号全球卫星导航系统"}], "ans": "D", "topic": "时政与天津市情", "roi": "high", "label": "北斗三号全球开通", "exp": "2020年7月31日正式开通的是“北斗三号全球卫星导航系统”（D），注意官方全称含“三号”和“导航”二字，不是“定位系统”。", "ext": "2025—2026最新科技成就必背：天问二号开启小行星探测、雅下水电工程开工、福建舰入列、国家超算天津中心“天河”与超算互联网平台。", "tjLinks": [44]}, {"num": 5, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "2019年12月20日是澳门回归祖国20周年纪念日。下面关于澳门的叙述中不正确的一项是（ ）。", "options": [{"key": "A", "text": "1842年签订的《南京条约》中规定将澳门割让给葡萄牙"}, {"key": "B", "text": "澳门地区的官方语言为中文（含粵语、普通话）及葡萄牙语"}, {"key": "C", "text": "澳门是中国唯一一座赌博合法的城市，旅游业和博彩业是澳门的两大支柱产业"}, {"key": "D", "text": "澳门特别行政区现任行政长官是贺一诚"}], "ans": "A", "topic": "历史与文化", "roi": "low", "label": "澳门历史与特区常识", "exp": "本题选不正确项A：1842年《南京条约》割让给英国的是香港岛；澳门是在1553年被葡萄牙逐步侵占、1887年《中葡和好通商条约》确认永居管理，并于1999年12月20日回归祖国。B/C/D均符合当年史实（注：2024年底澳门新任特首已变为岑浩辉）。", "ext": "港澳回归时间对比：香港1997.7.1（《南京条约》割香港岛、《北京条约》割九龙司），澳门1999.12.20。此类冷门细节只需看一遍，20天内不单花时间啃。", "tjLinks": []}, {"num": 6, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "自2018年8月1日起，我国再次提高部分退役军人和其他优抚对象等人员抚恤和生活补助标准。该举措（ ）。", "options": [{"key": "A", "text": "旨在引导企业承担社会责任"}, {"key": "B", "text": "表明公平是提高效率的保证"}, {"key": "C", "text": "提高了劳动报酬初次分配比重"}, {"key": "D", "text": "发挥了政府再分配调节的职能"}], "ans": "D", "topic": "经济与分配", "roi": "high", "label": "政府再分配调节职能", "exp": "退役军人抚恤与生活补助由国家财政支付，属于以税收、社会保障、转移支付为主要手段的“再分配”调节（D）。A企业责任、C初次分配（工资/利润等市场分配）均错；B表述颠倒，效率是公平的物质前提、公平是提高效率的保证。", "ext": "三次分配必考区分：初次分配靠市场（工资、租金、利润）；再分配靠政府（税收、社保、转移支付/低保抚恤）；第三次分配靠社会道德自愿（慈善公益捐赠）。", "tjLinks": [12]}, {"num": 7, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "近年来，“互联网+”在信访领域得到广泛运用，让人民群众看得见、听得到、用得好实现了党群干群关系的良性互动，“互联网+信访”模式（ ）。", "options": [{"key": "A", "text": "创新了我国政体形式"}, {"key": "B", "text": "完善了我国法律体系"}, {"key": "C", "text": "扩大了公民政治权利"}, {"key": "D", "text": "拓宽了公民诉求渠道"}], "ans": "D", "topic": "政治与基层治理", "roi": "high", "label": "互联网+信访拓宽渠道", "exp": "“互联网+信访”只是借助新技术拓宽了公民表达诉求、参与民主监督的渠道（D）。我国政体（人民代表大会制度）、法律体系及宪法赋予公民的政治权利均未因此“创新/扩大”，遇到“扩大公民权利”选项几乎必错！", "ext": "政治客观题秒杀避坑：凡看到“扩大/增加公民政治权利”“扩大政府职能”“基层组织执政”等表述，直接判错（只能说“拓宽渠道”“丰富形式”“提高治理效能”）。", "tjLinks": [11]}, {"num": 8, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "2019年，我国农村集体产权制度改革试点范围将增至全国的县区市。改革将进一步推进赋予农民对集体资产的股份占有、收益、有偿退出及抵押、担保、继承权利。这一改革旨在（ ）。", "options": [{"key": "A", "text": "促进民营经济的发展"}, {"key": "B", "text": "实现农业农村现代化"}, {"key": "C", "text": "增加农民财产性收入"}, {"key": "D", "text": "推动城乡一体化建设"}], "ans": "C", "topic": "经济与分配", "roi": "high", "label": "农村集体产权与财产性收入", "exp": "赋予农民对集体资产的股份占有、收益、抵押担保权，让农民凭“集体股权/资产”分红获利，直接目的是增加农民“财产性收入”（C）。集体经济属公有制，与A民营经济无关。", "ext": "居民四大收入区分：工资性收入（打工薪水）、经营净收入（做买卖/种地卖粮）、财产净收入（利息/股息/房租/土地流转租金/集体股权分红）、转移净收入（养老金/低保/补贴）。", "tjLinks": [78, 85]}, {"num": 9, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "中国的武术，日本的相扑，韩国的路拳道，印度的瑜伽......以不同国家各具特色的体育项目可以看出（ ）。", "options": [{"key": "A", "text": "民族文化是民族身份的重要标识"}, {"key": "B", "text": "民族文化在异彩纷呈中渐趋融合"}, {"key": "C", "text": "文化的继承与发展是同一个过程"}, {"key": "D", "text": "体育文化是民族凝聚力的重要因素"}], "ans": "A", "topic": "历史与文化", "roi": "low", "label": "民族文化身份标识", "exp": "各国独具特色的武术、相扑、跆拳道、瑜伽直接体现“民族文化是民族身份的重要标识”（A）。题干只展示差异，未体现B“渐趋融合”或D“民族凝聚力”。", "ext": "文化常识高频句：文化多样性是人类社会基本特征；对待外来文化坚持“以我为主、为我所用”；中华优秀传统文化要“创造性转化、创新性发展”。", "tjLinks": [91, 96]}, {"num": 10, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "某社区将小区划分为7个网格，每个网格设置一名网格员，社区工作人员在网格化管理的基础上设置微信群，由社区工作人员和网格员共同管理。通过线上沟通、线下互动的方式，让社区服务与居民更加贴近。这一做法（ ）。", "options": [{"key": "A", "text": "增强了居民依法治社的意识"}, {"key": "B", "text": "丰富了民主管理的实践形式"}, {"key": "C", "text": "提升了基层组织的执政水平"}, {"key": "D", "text": "扩大了社区居民的自治权利"}], "ans": "B", "topic": "政治与基层治理", "roi": "high", "label": "社区网格化与民主管理", "exp": "社区居委会属于基层群众性自治组织（非国家机关/非执政党），用网格员+微信群服务居民，丰富了基层“民主管理”的实践形式（B）。C“基层组织执政”错（执政主体只能是中国共产党），D“扩大自治权利”错（权利法定不可随意扩大）。", "ext": "基层治理铁律：村委会/居委会不是基层政权，政府对其是“指导”而非“领导”关系；天津“十项行动”第10项即“党建引领基层治理行动”。", "tjLinks": [11]}, {"num": 11, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "把财富比喻成一锅粥，社会群体中的每个人每天轮流值日分粥，但是分粥者最后一个领粥，结果每次每个人碗里的粥都是一样多，就像用科学仪器量过的一样。这一“分粥模式”给我们的启示是（ ）。", "options": [{"key": "A", "text": "效率是实现公平的物质前提"}, {"key": "B", "text": "公平是提高经济效益的保证"}, {"key": "C", "text": "社会公平依赖合理的制度设计"}, {"key": "D", "text": "大力发展生产力，增加社会财富"}], "ans": "C", "topic": "经济与分配", "roi": "high", "label": "分粥模式与公平制度设计", "exp": "“值日分粥且分粥者最后领粥”靠规则约束实现人人碗里一样多，直接说明“社会公平依赖合理的制度设计”（C）。A/B/D均偏离“规则制度决定公平”的核心寓意。", "ext": "制度建设是大作文高频分论点：可提炼为“以制度设计筑牢公平底线”，契合“完善社会信用制度、优化法治化营商环境”。", "tjLinks": [5, 10]}, {"num": 12, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "全国百强县排行榜发布，在前10名中，江苏占6席，且包揽前4名。从地区排行看，南方强过北方，东部远超西部。这表明，建设现代化经济体系要实施（ ）。", "options": [{"key": "A", "text": "城乡协调发展战略"}, {"key": "B", "text": "乡村振兴战略"}, {"key": "C", "text": "创新驱动发展战略"}, {"key": "D", "text": "区域协调发展战略"}], "ans": "D", "topic": "经济与分配", "roi": "high", "label": "区域协调发展战略", "exp": "题干数据对比“江苏占前十6席、南强北弱、东超西”，直指地区发展不平衡，对应实施“区域协调发展战略”（D）。A/B解决的是城乡差距，C解决的是动力问题。", "ext": "国家重大区域战略必背：京津冀协同发展、长江经济带、粤港澳大湾区、长三角一体化、黄河流域生态保护和高质量发展。", "tjLinks": [2, 16, 17]}, {"num": 13, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "随着“喜马拉雅FM”、“分答”、“得到”等内容付费平台不断涌现，内容付费领域向更丰富的细分领域扩展，内容付费理念获得越来越多的用户认可和接受。目前我国数字阅读用户规模突破3亿，阅读产业市场规模已达120亿元。这表明（ ）。", "options": [{"key": "A", "text": "移动支付和互联网技术的发展，丰富了人们的精神文化生活"}, {"key": "B", "text": "数字阅读有助于保障公民的基本阅读权益，提高人们的科学文化修养"}, {"key": "C", "text": "人们对高质量精神文化产品的旺盛需求，拉动阅读产业不断增长"}, {"key": "D", "text": "数字阅读对传承中华优秀传统文化，推动社会文明进步具有重要作用"}], "ans": "C", "topic": "经济与分配", "roi": "high", "label": "消费需求拉动文化产业", "exp": "内容付费获认可、数字阅读用户超3亿、市场规模120亿元，体现“人们对高质量精神文化产品的旺盛需求拉动阅读产业增长”（C）。A偏离核心“内容付费需求拉动市场”，D未提传统文化。", "ext": "经济常识高频：生产决定消费（对象/方式/质量），消费反作用于生产（新消费热点带动新产业出现和成长），联动本题与第21题！", "tjLinks": [54]}, {"num": 14, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "自香港“修例”风波以来，背后有美国实力支持的香港反对派多次制造恶性暴力事件，严重破坏了香港法制和社会秩序。对此，人民日报发声“向暴力说不，用行动支持香港警察严正执法”。这说明（ ）。", "options": [{"key": "A", "text": "我国实行单一制的国家管理形式"}, {"key": "B", "text": "维护民族团结，要不断增强全体公民的凝聚力和向心力"}, {"key": "C", "text": "香港问题是中国的内部事务，不受任何外部势力的干涉"}, {"key": "D", "text": "香港政府所享有的权利是他自身作为政治实体所固有的"}], "ans": "C", "topic": "政治与基层治理", "roi": "high", "label": "主权国家内政不容干涉", "exp": "美国势力支持香港反对派制造暴力，我方严正表态，说明“香港问题是中国的内部事务，不受任何外部势力干涉”（C）。A错在单一制是“国家结构形式”而非政体（国家管理形式）；D错在香港高度自治权来自中央授予，非其固有。", "ext": "高频易混区分：国体=人民民主专政；政体（政权组织/管理形式）=人民代表大会制度；国家结构形式=单一制。", "tjLinks": []}, {"num": 15, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "央视在新闻联播等节目中推出了一系列庆祝改革开放40周年的专栏报道，深刻反映了40年来我国发生的沧桑巨变和人民对美好生活的无限憧憬，激发了广大人民坚定的道路自信、理论自信、制度自信和文化自信，激发了广大人民群众投身改革和建设的热情和信心。这对推动社会主义文化繁荣兴盛的启示是（ ）。", "options": [{"key": "A", "text": "坚持马克思主义在意识形态领域的指导地位"}, {"key": "B", "text": "推动精神文明和物质文明协调发展"}, {"key": "C", "text": "立足当代中国现实和伟大实践，坚持为人民服务、为社会主义服务"}, {"key": "D", "text": "推动中华优秀传统文化创造性转化、创新性发展"}], "ans": "C", "topic": "政治与基层治理", "roi": "high", "label": "文化繁荣立足当代实践", "exp": "央视报道改革开放40周年沧桑巨变、激发群众热情，启示推动社会主义文化繁荣兴盛要“立足当代中国现实和伟大实践，坚持为人民服务、为社会主义服务”（C，即“二为”方向）。", "ext": "文化工作“二为”方向与“双百”方针：为人民服务、为社会主义服务；百花齐放、百家争鸣。", "tjLinks": [91]}, {"num": 16, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "选举权与被选举权是我国公民最基本的政治权利。根据规定，第13届澳区全国人大代表名额维持12名，由选举会议成员投票选举，选举结果上报全国人大常委会，并由它公布代表名单。下列关于选举权与被选举权说法正确的是（ ）。", "options": [{"key": "A", "text": "公民行使选举权时所需经费均由候选人承担"}, {"key": "B", "text": "它是公民参与管理国家和管理社会的基础和标志"}, {"key": "C", "text": "年满十八周岁的中华人民共和国公民都享有该权利"}, {"key": "D", "text": "包括批评权、建议权、申诉权、控告权和检举权等"}], "ans": "B", "topic": "政治与基层治理", "roi": "high", "label": "选举权与被选举权", "exp": "选举权与被选举权是公民基本的民主权利，是公民参与管理国家和管理社会的基础和标志（B）。A错（选举经费由国库开支）；C错（须未被依法剥夺政治权利）；D说的是监督权，非选举权。", "ext": "宪法必考“选举权三条件”：中国国籍 + 年满18周岁 + 未被依法剥夺政治权利（三者缺一不可，精神病人享有选举权但可暂不行使）。", "tjLinks": []}, {"num": 17, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "“90后、英语专业八级、基层一线执法执勤单位的军事骨干……”简单的勾勒，让这样一只队伍显得“高冷”而神秘，这正是中国组建的联合国首支常备维和警队。为支持改进和加强维和行动，中国加入新的联合国维和能力待命机制，并率先组建常备成建制维和警队。这一举措说明（ ）。", "options": [{"key": "A", "text": "联合国集体安全机制发生了根本变革"}, {"key": "B", "text": "中国组建维和警队是国家行使自卫权的需要"}, {"key": "C", "text": "中国组建维和警队体现了国家利益和国际责任的统一"}, {"key": "D", "text": "中国通过联合国坚持以双边主义的方式实现共同安全"}], "ans": "C", "topic": "政治与基层治理", "roi": "high", "label": "维和警队与大国责任", "exp": "中国组建联合国首支常备维和警队，既维护世界和平又彰显负责任大国形象，体现“国家利益和国际责任的统一”（C）。A“根本变革”夸大，B“自卫权”无关，D错在中国坚持“多边主义”而非双边主义。", "ext": "中国外交政策必背四要素：宗旨（维护世界和平、促进共同发展）、基本目标（维护我国主权安全发展利益，促进世界和平与发展）、基本立场（独立自主）、基本准则（和平共处五项原则）。", "tjLinks": [89]}, {"num": 18, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "英、德、法、意等美国盟友，不顾美国反对，加入了由中国倡议筹建的具有广阔发展前景的亚洲基础设施投资银行。由此可见（ ）。", "options": [{"key": "A", "text": "独立自主是国际关系的基本准则"}, {"key": "B", "text": "国际政治经济新秩序已经形成"}, {"key": "C", "text": "经济利益是国际关系的决定因素"}, {"key": "D", "text": "竞争、合作与冲突是国际关系的基本形式"}], "ans": "D", "topic": "政治与基层治理", "roi": "high", "label": "国际关系基本形式", "exp": "美国盟友不顾美国反对加入中国倡议的亚投行，说明国家间既有冲突又有合作，体现“竞争、合作与冲突是国际关系的基本形式”（D）。A错（独立自主是我国外交基本立场，非国际关系准则）；B错（新秩序尚未建成）；C错（国家利益才是决定因素，不止经济利益）。", "ext": "国际关系核心考点：国家利益是国际关系的决定性因素；国家间共同利益是合作的基础，利益对立是冲突的根源。", "tjLinks": [21, 89, 97]}, {"num": 19, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "为加快从制造大国转向制造强国进程，我国将实施“中国制造2025”规划，通过采取财政补贴、税收优惠、加速折旧等措施，推动传统制造业技术改造和升级。这表明（ ）。", "options": [{"key": "A", "text": "国家财政是促进社会公平、改善人民生活的物质保障"}, {"key": "B", "text": "财政补贴支持技术创新会加大财政赤字引发通货膨胀"}, {"key": "C", "text": "国家财政可以促进社会资源合理配置，支持创新发展"}, {"key": "D", "text": "我国通过紧缩的财政政策支持制造业技术改造和升级"}], "ans": "C", "topic": "经济与分配", "roi": "high", "label": "国家财政促进资源配置", "exp": "国家用财政补贴、税收优惠引导资金流向制造业技改升级，体现国家财政“促进社会资源合理配置”的作用（C）。A讲的是教育/社保/医疗等民生公平；D错（补贴减税属于积极/扩张性财政政策，非紧缩）。", "ext": "财政三大作用必考区分：①促进社会公平、改善民生（社保/医保/教育/扶贫）；②促进资源合理配置（基建/能源/产业技改补贴）；③促进国民经济平稳运行（逆周期扩张或紧缩）。2026年实施“更加积极的财政政策+适度宽松的货币政策”。", "tjLinks": [40, 62, 99]}, {"num": 20, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "ETC（Electronic Toll Collection）是目前世界上最先进的路桥收费方式，装了ETC车载器的车辆与ETC专用车道的微波设备进行通汛，实现车辆不停车收取路桥通行费。推广ETC（ ）。", "options": [{"key": "A", "text": "弱化了货币在经济中的作用"}, {"key": "B", "text": "体现了货币的流通手段职能"}, {"key": "C", "text": "改变了货币支付的具体方式"}, {"key": "D", "text": "减少了市场流通中的货币量"}], "ans": "C", "topic": "经济与分配", "roi": "high", "label": "ETC改变货币支付方式", "exp": "ETC不停车电子扣费只是改变了货币支付的具体技术方式（C）。它没有弱化货币作用（A错），也未改变商品价格总额与流通规律（D错）；ETC多为先通行后结算，体现的是支付手段而非一手交钱一手交货的流通手段（B错）。", "ext": "货币五大职能速分：价值尺度（标价，只需观念货币）、流通手段（一手交钱一手交货）、支付手段（赊账/工资/房租/税款/后扣费，钱货分离）、贮藏手段、世界货币。", "tjLinks": [55]}, {"num": 21, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "沙发客是指旅途中寄居别人家的沙发而省下“住店”开销的新兴旅行群体。当前，沙发客旅行正逐渐成为旅游新主流，其潜在商机有待进步挖掘。这表明（ ）。", "options": [{"key": "A", "text": "生产为消费创造动力"}, {"key": "B", "text": "消费对生产的调整和升级起导向作用"}, {"key": "C", "text": "居民消费结构优化"}, {"key": "D", "text": "求实消费成为消费主流"}], "ans": "B", "topic": "经济与分配", "roi": "high", "label": "消费导向生产升级", "exp": "“沙发客旅行成为新主流，其潜在商机有待挖掘”，表明新的消费需求引导商家开发新产品/服务，体现“消费对生产的调整和升级起导向作用”（B）。A因果方向相反。", "ext": "生产与消费辨析口诀：题干先出现新技术/新产品让人想买 -> 生产决定消费；题干先出现消费新趋势带动新商机/新产业 -> 消费反作用于生产。", "tjLinks": [54]}, {"num": 22, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "如今，商品独立包装早已是常态，独立包装有一定的便携性，但也增加了对资源的消耗。再加上过度包装、豪华包装的存在，由此带来的不必要浪费也越来越多。近年来，“零包装”这一传统的智慧重新成了新潮的理念。“零包装”（ ）。", "options": [{"key": "A", "text": "降低了商品的附加值"}, {"key": "B", "text": "扭转了公众消费习惯"}, {"key": "C", "text": "提升了产品使用价值"}, {"key": "D", "text": "契合了绿色发展理念"}], "ans": "D", "topic": "经济与分配", "roi": "high", "label": "零包装与绿色发展理念", "exp": "减少过度包装和资源浪费、提倡“零包装”，直接契合新发展理念中的“绿色发展理念”（D）。“零包装”不会提升产品本身使用价值（C错），B“扭转了习惯”过于绝对。", "ext": "五大新发展理念精准对应：创新（解决发展动力）、协调（解决发展不平衡）、绿色（解决人与自然和谐）、开放（解决内外联动）、共享（解决社会公平正义）。", "tjLinks": [24, 64]}, {"num": 23, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "在2019年6月28日召开的G20大阪峰会上，国家主席习近平发表题为《携手共进，合力打造高质量世界经济》的重要讲话，引起国内外各界强烈反响。多名中外学者、媒体界人士普遍认为“中国方案”为世界经济拨云去雾。下列说法正确的是（ ）。", "options": [{"key": "A", "text": "中国跻身发达国家行列引领世界经济发展"}, {"key": "B", "text": "中国方案为世界经济和全球治理把准航向"}, {"key": "C", "text": "促进共同发展是我国外交政策的基本目标"}, {"key": "D", "text": "二十国集团是世界上最大的多边贸易组织"}], "ans": "B", "topic": "时政与天津市情", "roi": "high", "label": "G20峰会与中国方案", "exp": "G20大阪峰会中外高度评价“中国方案”，对应“中国方案为世界经济和全球治理把准航向”（B）。A错（我国仍是最大发展中国家）；C错（促进共同发展是外交政策“宗旨”）；D错（世界最大多边贸易组织是WTO，不是G20）。", "ext": "国际组织避坑：G20是国际经济合作主要论坛；WTO是最大多边贸易组织；上合组织（2025天津峰会主场）是欧亚安全与经济合作机制。", "tjLinks": [89, 97]}, {"num": 24, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "“霸座”频发，症结何在？有网友认为，这反映了一部分人道德修养的缺失，是用不合理的手段占用了属于另一部分人的资源；有网友认为，“霸座”问题实际上是法律问题，违反了合同法，折射的是霸座者法律意识的薄弱；有网友认为，列车管理力度是问题频发的主要原因，列车工作人员要积极承担责任。对“霸座”认识不同说明（ ）。", "options": [{"key": "A", "text": "真理是具体的、有条件的"}, {"key": "B", "text": "人类实践活动具有社会历史性"}, {"key": "C", "text": "人的认识受主客体因素制约"}, {"key": "D", "text": "认识具有反复性和上升性"}], "ans": "C", "topic": "马哲与价值观", "roi": "high", "label": "认识受主客体因素制约", "exp": "面对同一“霸座”现象，不同网友从道德、法律、管理三个角度得出不同结论，体现由于立场、知识结构等主体差异及客体复杂性，“人的认识受主客体因素制约”（C）。题干未体现时间推移上的反复上升（D）。", "ext": "马哲认识论高频：仁者见仁、智者见智 -> 认识的主体差异性；实践出真知/多次试验成功 -> 认识的反复性、无限性和上升性。", "tjLinks": []}, {"num": 25, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "“许多伟大的真理开始的时候都被认为是亵渎行为。”萧伯纳的观点是想说明（ ）。", "options": [{"key": "A", "text": "真理都是具体的"}, {"key": "B", "text": "真理是有条件的"}, {"key": "C", "text": "价值判断具有社会历史性"}, {"key": "D", "text": "价值判断必须遵循客观规律"}], "ans": "C", "topic": "马哲与价值观", "roi": "high", "label": "价值判断的社会历史性", "exp": "“伟大真理开始时被视为亵渎，后来被认可”，反映同一事物在不同历史时期人们对其价值评价会随时间、条件变化而改变，体现“价值判断具有社会历史性”（C）。", "ext": "价值判断两大特征区分：同一时代不同人看法不同 -> 主体差异性；不同历史时期看法变化 -> 社会历史性。", "tjLinks": []}, {"num": 26, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "随着经济发展，生活水平的提高，生活垃圾生产垃圾也越来越多，垃圾处理甚至成为一个亟待解决的社会问题。有不少专家认为：“垃圾是放错了地方的资源。”从哲学角度出发，这种说法（ ）。", "options": [{"key": "A", "text": "坚持了联系的观点，世界上一切事物都是相互联系的"}, {"key": "B", "text": "混淆了矛盾主次方面，看不到矛盾主要方面决定事物性质"}, {"key": "C", "text": "坚持了矛盾的分析方法，看到矛盾双方在一定条件下相互转化"}, {"key": "D", "text": "违背了矛盾普遍性和特殊性辩证关系，看不到矛盾的普遍性"}], "ans": "C", "topic": "马哲与价值观", "roi": "high", "label": "垃圾变资源与矛盾转化", "exp": "“垃圾是放错了地方的资源”说明垃圾（坏）与资源（好）作为矛盾双方，在“放对地方/分类回收”条件下可以相互转化，选C。A错在联系是有条件的，并非任意事物都有直接联系。", "ext": "马哲矛盾转化经典名句：塞翁失马、居安思危、垃圾变资源、失败乃成功之母、物极必反 -> 全部选“矛盾双方在一定条件下相互转化”！", "tjLinks": [29]}, {"num": 27, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "中华民族的优秀文化传统，已经浸透了所有中国人包括海外同胞的心田。不尊重自己文化传统的民族，是没有希望的民族。这主要是因为（ ）。", "options": [{"key": "A", "text": "传统文化具有相对稳定性"}, {"key": "B", "text": "传统文化具有多样性"}, {"key": "C", "text": "传统文化具有继承性"}, {"key": "D", "text": "传统文化是维系民族生存和发展的精神纽带"}], "ans": "D", "topic": "历史与文化", "roi": "low", "label": "传统文化是精神纽带", "exp": "“浸透所有中国人包括海外同胞心田，不尊重传统的民族没希望”，强调传统文化对海内外中华儿女的向心力，直接对应“传统文化是维系民族生存和发展的精神纽带”（D）。", "ext": "文化高频句：传统文化具有相对稳定性、鲜明民族性，是维系民族生存和发展的精神纽带。", "tjLinks": [96]}, {"num": 28, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "甲影视公司将其摄制的电影《春暖花开》的信息网络传播权转让给乙网站，乙网站采取技术措施防范未经许可免费播放或下载该影片。丙网站开发出专门规避乙网站技术防范软件，供网民在丙网站免费下载使用，学生丁使用该软件免费下载了《春暖花开》供个人观看。由此可知（ ）。", "options": [{"key": "A", "text": "甲公司已经丧失著作人主体资格"}, {"key": "B", "text": "乙网站不能以自己的名义起诉侵权行为人"}, {"key": "C", "text": "丙网站的行为侵犯了著作权"}, {"key": "D", "text": "丁的行为侵犯了著作权"}], "ans": "C", "topic": "法律法规", "roi": "high", "label": "著作权与避开技术措施", "exp": "著作权法规定：未经许可故意避开或者破坏权利人为保护著作权采取的技术措施的，构成侵权，故丙网站侵犯著作权（C）。A错（仅转让信息网络传播权，甲仍保留署名等著作权）；B错（乙受让该权利后有权以自己名义起诉）；D错（丁为个人学习欣赏下载属合理使用范围）。", "ext": "著作权高频考点：合理使用（为个人学习研究欣赏、新闻报道、课堂教学免费使用，不需许可不付报酬但应指明作者）；著作财产权保护期为作者终生+死后50年。", "tjLinks": [34, 35]}, {"num": 29, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "人们在决定是否去做一件事情的时候，不仅看这件事对自己有没有好处，而且也看过去是不是已经在这件事情上有过投入。这些已经发生的不可收回的支出，如时间、金钱、精力等称为“沉没成本”。以下不属于沉没成本的是（ ）。", "options": [{"key": "A", "text": "甲买了电影票，发现电影不太好看就提前离场了一一购买电影票的支出"}, {"key": "B", "text": "乙在学校附近开了家文具商店，后来移作它用一一该店原有的所有资产"}, {"key": "C", "text": "丙买了一辆自行车，骑了几天便低价卖出一一原价和卖出价之间的差额"}, {"key": "D", "text": "丁为特定客户生产私人定制饮品，与客户关系结束一一过剩的生产能力"}], "ans": "B", "topic": "经济与分配", "roi": "high", "label": "沉没成本概念辨析", "exp": "沉没成本是“已发生且不可收回”的支出。B项文具店移作他用，店面设备等原有资产仍可继续使用或变卖回收，因此“所有资产”不属于沉没成本，选B。A电影票、C低价转卖差额、D无法转产的专用过剩产能均已不可收回，属沉没成本。", "ext": "经济学五大高频成本区分：机会成本（放弃的最高价值）、沉没成本（已花掉收不回的）、边际成本（多生产1件增加的成本）、固定成本（厂房租金）、可变成本（原材料）。", "tjLinks": []}, {"num": 30, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "李大爷有甲乙丙三子，李大爷去世后，没有留下遗嘱。在遗产处理前，甲明确表示放弃继承，乙明确表示要继承，丙没有作出任何表示，那么丙的行为视为（ ）。", "options": [{"key": "A", "text": "放弃继承"}, {"key": "B", "text": "接受继承"}, {"key": "C", "text": "丧失继承权"}, {"key": "D", "text": "转让继承"}], "ans": "B", "topic": "法律法规", "roi": "high", "label": "民法典法定继承沉默视为接受", "exp": "《民法典》第1124条：继承开始后，继承人放弃继承的，应当在遗产处理前以书面形式作出表示；没有表示的，视为“接受继承”（B）！丙未作任何表示，依法视为接受继承。", "ext": "民法典超经典对比陷阱（必背！）：①法定/遗嘱**继承人**没有表示 -> 视为**接受继承**；②**受遗赠人**知道受遗赠后60日内没有表示 -> 视为**放弃受遗赠**！一字之差考过无数次！", "tjLinks": []}, {"num": 31, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "胡某为了躲避持刀抢劫犯的追赶，将一个小朋友撞倒，致使其受轻伤，胡某的行为属于（ ）。", "options": [{"key": "A", "text": "正当防卫"}, {"key": "B", "text": "防卫过当"}, {"key": "C", "text": "意外事件"}, {"key": "D", "text": "紧急避险"}], "ans": "D", "topic": "法律法规", "roi": "high", "label": "紧急避险vs正当防卫", "exp": "胡某为躲避持刀抢劫犯（正在发生的危险），不得已撞伤无辜第三人（小朋友），损害了较小的合法权益（轻伤）保全了较大权益（生命安全），属于“紧急避险”（D）。正当防卫（A）只能针对不法侵害人本人实施！", "ext": "刑法必背对比：正当防卫针对“不法侵害人本人”（无不得已限制）；紧急避险针对“无辜第三方合法权益”（必须出于不得已且损害不得超过所保护权益）；避险不适用于职务上负有特定责任的人（如消防员/警察）。", "tjLinks": []}, {"num": 32, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "只要各国人民齐心协力、同舟共济，我们一定能够战胜前进道路上的各种困难和风险，在推动建设持久和平、共同繁荣的和谐世界的征程上不断迈出新的步伐。这体现的是唯物辩证法中（ ）。", "options": [{"key": "A", "text": "联系的观点"}, {"key": "B", "text": "发展的观点"}, {"key": "C", "text": "运动的观点"}, {"key": "D", "text": "矛盾的观点"}], "ans": "B", "topic": "马哲与价值观", "roi": "high", "label": "唯物辩证法发展的观点", "exp": "“战胜前进道路上的困难和风险，不断迈出新的步伐”强调事物前进上升的趋势（前途是光明的、道路是曲折的），体现唯物辩证法“发展的观点”（B）。", "ext": "唯物辩证法两大总特征：联系的观点、发展的观点；实质与核心：对立统一规律（矛盾规律）。", "tjLinks": []}, {"num": 33, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "美国史学家霍夫斯塔德认为，在西方古代，有为知识而知识者，有为真理而献身者，有为理想、信念而奋斗不息者，中国没有。在中国，知识分子之出路与归宿似乎只有一条，就是投身政治，就是逐于仕途。产生以上差异的主要原因是（ ）。", "options": [{"key": "A", "text": "海洋文明与大河文明的不同"}, {"key": "B", "text": "商品经济与自然经济的区别"}, {"key": "C", "text": "民主政治与君主专制的差异"}, {"key": "D", "text": "人文主义与儒家思想的对立"}], "ans": "C", "topic": "历史与文化", "roi": "low", "label": "中西古代知识分子差异", "exp": "古代西方（雅典等）存在城邦民主政治与独立学术传统，而古代中国长期实行大一统君主专制与科举取士，官本位导致知识分子归宿高度集中于仕途，主要制度原因是“民主政治与君主专制的差异”（C）。", "ext": "冷门历史分析题，20天内不单花时间系统复习，记住“古代中国科举+君主专制”这一核心逻辑即可。", "tjLinks": []}, {"num": 34, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "清末爱国人士黄遵宪在给好友的信中写道，“新约规定，天旋地转”，“东南诸省所恃以为藩篱者，拱手而让他人之”，“敞骨吸髓，输此巨款，设机造货，夺我生产”信中的“新约”（ ）。", "options": [{"key": "A", "text": "结束了清廷的闭关锁国政策"}, {"key": "B", "text": "开始了中国半殖民地化进程"}, {"key": "C", "text": "拓展了列强经济侵略的方式"}, {"key": "D", "text": "使清政府成为“洋人的朝廷”"}], "ans": "C", "topic": "历史与文化", "roi": "low", "label": "马关条约设厂资本输出", "exp": "题干关键句“东南诸省所恃以为藩篱者拱手让人（割台湾）”“巨款（2亿两）”“设机造货，夺我生产（允许日本在通商口岸开设工厂）”，直指1895年《马关条约》，标志列强经济侵略由商品输出为主转向资本输出为主，拓展了经济侵略方式（C）。A/B是《南京条约》，D是《辛丑条约》。", "ext": "近代四大不平等条约速记：南京条约（开始半殖民地）、马关条约（割台湾+设厂资本输出+大大加深）、辛丑条约（赔4.5亿+完全沦为半殖民地/洋人朝廷）。", "tjLinks": []}, {"num": 35, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "伏尔泰将《论语》中的“己所不欲，勿施于人”视为每个人应遵守的座右铭。法国大革命时期的罗伯斯庇尔，在起草《人权宣言》时，还将它作为自由道德的标志写入中。伏尔泰、罗伯斯庇尔这样做的意图是（ ）。", "options": [{"key": "A", "text": "尊崇中国的传统文明"}, {"key": "B", "text": "加大东西方文化交流"}, {"key": "C", "text": "反对贵族特权，维护人权"}, {"key": "D", "text": "重建法国的道德伦理"}], "ans": "C", "topic": "历史与文化", "roi": "low", "label": "启蒙思想家借儒学反特权", "exp": "伏尔泰、罗伯斯庇尔属法国启蒙思想家与资产阶级革命家，借“己所不欲，勿施于人”的平等互敬理念写入《人权宣言》，核心政治意图是“反对封建贵族特权，维护资产阶级人权与平等”（C）。", "ext": "启蒙运动高频对应：伏尔泰（天赋人权/开明专制）、孟德斯鸠（三权分立）、卢梭（社会契约论/人民主权，联动第44题）。", "tjLinks": []}, {"num": 36, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "1987年，台湾民众发起返乡运动，印发《我们已沉默了四十年》的传单30万份。传单写道：“难道我们没有父母？而我们的父母是生是死不得而知。我们只要求：‘生’则让我们回去奉上一杯茶；‘死’则让我们回去献上一炷香。”这一潮流说明（ ）。", "options": [{"key": "A", "text": "港澳回归激发台湾民众回归大陆的热情"}, {"key": "B", "text": "海峡两岸“三通”的开展"}, {"key": "C", "text": "海峡两岸也已达成“一个中国”的共识"}, {"key": "D", "text": "台胞期盼当局加快放开赴大陆探亲的限制"}], "ans": "D", "topic": "党史与国情", "roi": "low", "label": "1987年台湾开放赴大陆探亲", "exp": "1987年台湾民众发起返乡运动，直接迫使台湾当局于1987年11月打破38年隔绝、开放台湾同胞赴大陆探亲（D）。A错（港澳1997/1999回归），B错（真正全面直接三通在2008年），C错（九二共识在1992年）。", "ext": "两岸关系时间线：1979《告台湾同胞书》-> 1987开放探亲 -> 1992九二共识 -> 2008全面三通。了解即可，不必深背。", "tjLinks": []}, {"num": 37, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "甲单位雇员梁某利用职务之便挪用单位公款1万元去炒股，股市大跌后亏本，归还单位6000元，另外4000元未归还，对梁某的行为（ ）。", "options": [{"key": "A", "text": "应定挪用公款罪从重处罚"}, {"key": "B", "text": "应定贪污罪从重处罚"}, {"key": "C", "text": "应分别定挪用公款罪和贪污罪，实行数罪并罚"}, {"key": "D", "text": "涉案金额未达到犯罪程度，应给予行政处理"}], "ans": "D", "topic": "法律法规", "roi": "high", "label": "挪用公款罪立案数额标准", "exp": "根据两高司法解释，国家工作人员挪用公款进行营利活动（如炒股）或超3个月未还，构成挪用公款罪的“数额较大”起点为**5万元**（非法活动为3万元）。梁某仅挪用1万元且未达贪污罪3万元起刑点，故不构成犯罪，应给予行政/政务处分（D）。", "ext": "刑法贪贿立案门槛速记：贪污/受贿罪一般3万元起（有较重情节1万元）；挪用公款罪：非法活动3万元、营利活动或超3个月未还5万元。", "tjLinks": []}, {"num": 38, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "1922年，中共“二大”在宣言中指出“中国三万万的农民，乃是革命中的最大要素。农民因为土地缺乏、人口稠密、天灾流行、战争和土匪的扰乱、军阀的额外征税和剥削、外国商品的压迫、生活程度的增高等原因，以至日趋穷困和痛苦”。这表明中国共产党（ ）。", "options": [{"key": "A", "text": "以发动农民运动作为党的中心工作"}, {"key": "B", "text": "提出了由国民革命转向土地革命的方针"}, {"key": "C", "text": "认识到农民阶级在民主革命中的重要地位"}, {"key": "D", "text": "坚定建立农村革命根据地实行工农武装割据"}], "ans": "C", "topic": "党史与国情", "roi": "high", "label": "中共二大与农民革命地位", "exp": "1922年中共二大指出“中国三万万农民乃是革命中的最大要素”，说明党已经认识到农民阶级在民主革命中的重要地位（C）。A错（当时中心工作仍是城市工人运动）；B/D是在1927年大革命失败、八七会议与井冈山时期才提出的。", "ext": "党史早期大会必背关键词：一大（建党）、二大（首次提出反帝反封建民主革命纲领）、三大（决定国共合作）、八七会议（枪杆子出政权+土地革命）。", "tjLinks": []}, {"num": 39, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "在美国费城骨疗医学院留学的A博士学成回国。他想加入某民主党派，以更好地为国效力。从我国民主党派组织成员的成分来看，A博士较为适合加入（ ）。", "options": [{"key": "A", "text": "民革"}, {"key": "B", "text": "民建"}, {"key": "C", "text": "农工党"}, {"key": "D", "text": "致公党"}], "ans": "C", "topic": "政治与基层治理", "roi": "high", "label": "我国八大民主党派界别", "exp": "中国农工民主党（农工党）主要由**医药卫生、人口资源和生态环境领域**高中级知识分子组成；A博士是“医学院”归国博士，最适合加入农工党（C）。民革侧重原国民党及涉台人士，民建侧重经济界，致公党侧重归侨侨眷。", "ext": "八大民主党派界别秒记：民革（原国民党/涉台）、民盟（文化教育科技）、民建（经济界）、民进（教育文化出版）、农工党（医药卫生生态）、致公党（归侨侨眷）、九三学社（科技界高知识分子）、台盟（台湾省籍人士）。", "tjLinks": []}, {"num": 40, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "汉字中主要有象形、指事、会意和形声四种造字之法。下列汉字属于指事字的是（ ）。", "options": [{"key": "A", "text": "刃"}, {"key": "B", "text": "山"}, {"key": "C", "text": "龟"}, {"key": "D", "text": "湖"}], "ans": "A", "topic": "历史与文化", "roi": "low", "label": "汉字六书与指事字", "exp": "“刃”是在象形字“刀”的锋口处加一点指示刀刃所在，是典型的指事字（A）。“山”“龟”是象形字，“湖”是形声字（氵表义、胡表声）。", "ext": "经典指事字例词记住4个就够：上、下、本（木下加横）、末（木上加横）、刃（刀口加点）。低频考点，看一眼即过。", "tjLinks": []}, {"num": 41, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "与理性认识相比较，感性认识有两个特点，一是形象性，另一个是（ ）。", "options": [{"key": "A", "text": "能动性"}, {"key": "B", "text": "直接性"}, {"key": "C", "text": "客观性"}, {"key": "D", "text": "间接性"}], "ans": "B", "topic": "马哲与价值观", "roi": "high", "label": "感性认识的两大特点", "exp": "感性认识是认识的低级阶段（感觉、知觉、表象），两大特点是**直接性**和**形象性**（B）。理性认识（概念、判断、推理）的特点是间接性和抽象性。", "ext": "马哲认识论常考配对：感性认识（直接性、形象性，形式：感觉/知觉/表象）vs 理性认识（间接性、抽象性，形式：概念/判断/推理）。", "tjLinks": []}, {"num": 42, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "方田均税法通过核实土地，按土地的多少、好坏收取赋税，使官僚和大地主无法逃避赋税，增加国家赋税收入。它是（ ）的重要内容之一。", "options": [{"key": "A", "text": "王安石变法"}, {"key": "B", "text": "商鞅变法"}, {"key": "C", "text": "孝文帝改革"}, {"key": "D", "text": "管仲变法"}], "ans": "A", "topic": "历史与文化", "roi": "low", "label": "北宋王安石变法方田均税法", "exp": "方田均税法是北宋神宗时期王安石变法（熙宁变法）的核心理财措施之一（A），同系列还有青苗法、募役法、市易法、保甲法。", "ext": "古代变法关键词速对：商鞅变法（废井田/军功爵/县制）、孝文帝改革（均田制/汉化）、王安石变法（青苗/方田均税）、张居正（一条鞭法）。低频了解即可。", "tjLinks": []}, {"num": 43, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "“各尽所能，按需分配”是（ ）。", "options": [{"key": "A", "text": "原始社会的分配原则"}, {"key": "B", "text": "资本主义社会的分配原则"}, {"key": "C", "text": "社会主义社会的分配原则"}, {"key": "D", "text": "共产主义社会的分配原则"}], "ans": "D", "topic": "马哲与价值观", "roi": "high", "label": "按劳分配vs按需分配", "exp": "“各尽所能，按需分配”是**共产主义社会**高级阶段的分配原则（D）。“各尽所能，按劳分配”才是社会主义社会的分配原则（C），切记一字之差！", "ext": "公基超高频辨析：社会主义=按劳分配；共产主义=按需分配。极易出单选和判断题！", "tjLinks": []}, {"num": 44, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "下列历史名人与其各项主张或言论对应不正确的是（ ）。", "options": [{"key": "A", "text": "卢梭——天赋人权"}, {"key": "B", "text": "梁启超——君主立宪"}, {"key": "C", "text": "达尔文——物竞天择"}, {"key": "D", "text": "袁世凯——中学为体，西学为用"}], "ans": "D", "topic": "历史与文化", "roi": "low", "label": "中体西用对应张之洞", "exp": "本题选不正确项D：“中学为体，西学为用”是晚清洋务派代表**张之洞**（《劝学篇》）系统提出的思想，不是袁世凯！A卢梭（天赋人权/社会契约）、B梁启超（维新派君主立宪）、C达尔文（进化论物竞天择）均正确。", "ext": "近代派别口号速记：洋务派（师夷长技以自强/中体西用，曾国藩李鸿章张之洞）、维新派（君主立宪，康有为梁启超）、革命派（三民主义民主共和，孙中山）。", "tjLinks": []}, {"num": 45, "sec": "一、单项选择题。每小题后的四个备选答案中只有一个最符合题意的答案。", "stem": "下列选项中的两个省份不接壤的一项是（ ）。", "options": [{"key": "A", "text": "四川省、西藏自治区"}, {"key": "B", "text": "内蒙古自治区、新疆维吾尔自治区"}, {"key": "C", "text": "湖北省、陕西省"}, {"key": "D", "text": "江苏省、山东省"}], "ans": "B", "topic": "地理与自然", "roi": "low", "label": "中国省级行政区接壤", "exp": "内蒙古最西端接壤的是甘肃省，新疆最东端接壤的是甘肃、青海、西藏，**内蒙古与新疆之间隔着甘肃省，并不接壤**，选B！A川藏、C鄂陕、D苏鲁均直接接壤。", "ext": "地理顺口溜记忆：邻省最多的是内蒙古和陕西（各8个）；内蒙古与新疆隔着甘肃河西走廊不接壤。地理属低频散题，不花大块时间专背。", "tjLinks": []}, {"num": 46, "sec": "二、判断题。判断下列说法的正误。", "stem": "最能体现我们党执政理念、实现党的领导的最好政权组织形式是人民代表大会制度。（ ）", "options": [{"key": "A", "text": "正确"}, {"key": "B", "text": "错误"}], "ans": "A", "topic": "政治与基层治理", "roi": "high", "label": "人民代表大会制度是最好政权组织形式", "exp": "判断正确（A）。人民代表大会制度是我国根本政治制度，是最能体现我们党执政理念、实现党的领导的最好政权组织形式，也是实现全过程人民民主的重要制度载体。", "ext": "我国政治制度区分：根本政治制度=人民代表大会制度；基本政治制度=政党制度、民族区域自治制度、基层群众自治制度。", "tjLinks": []}, {"num": 47, "sec": "二、判断题。判断下列说法的正误。", "stem": "新中国成立初期，社会主义国营经济建立的主要途径是赎买民族资本。（ ）", "options": [{"key": "A", "text": "正确"}, {"key": "B", "text": "错误"}], "ans": "B", "topic": "党史与国情", "roi": "high", "label": "国营经济建立主要途径是没收官僚资本", "exp": "判断错误（B）。新中国成立初期，建立社会主义国营经济的主要途径是**没收官僚资本**，而不是赎买民族资本！“和平赎买”是三大改造时期（1953—1956）对民族资本主义工商业的政策。", "ext": "党史高频坑：没收官僚资本 -> 建立国营经济（1949建国初）；和平赎买 -> 改造民族资本（1953—1956三大改造）。", "tjLinks": []}, {"num": 48, "sec": "二、判断题。判断下列说法的正误。", "stem": "每个人所具有的文化素养，不是天生的，而是后天自发形成的。（ ）", "options": [{"key": "A", "text": "正确"}, {"key": "B", "text": "错误"}], "ans": "B", "topic": "历史与文化", "roi": "low", "label": "文化素养不是后天自发形成的", "exp": "判断错误（B）。人的文化素养不是天生的，也**不是后天自发形成的**，而是通过对社会生活的体验，特别是通过参与文化活动、接受文化知识教育逐步**培养出来**的。", "ext": "判断题秒杀词：看到“自发形成”“天然具有”“自动实现”等表述，在政治/文化题里九成是错误项！", "tjLinks": []}, {"num": 49, "sec": "二、判断题。判断下列说法的正误。", "stem": "在权力运行体系中，决策是核心，执行是关键，监督是保障。（ ）", "options": [{"key": "A", "text": "正确"}, {"key": "B", "text": "错误"}], "ans": "A", "topic": "政治与基层治理", "roi": "high", "label": "权力运行决策执行监督", "exp": "判断正确（A）。建立健全决策权、执行权、监督权既相互制约又相互协调的权力结构和运行机制中，决策是核心，执行是关键，监督是保障。", "ext": "行政管理高频三环节：决策（核心）— 执行（关键）— 监督（保障），常考单选题和判断题。", "tjLinks": []}, {"num": 50, "sec": "二、判断题。判断下列说法的正误。", "stem": "《百年孤独》是阿根廷作家加西亚•马尔克斯创作的长篇小说，也是拉丁美洲浪漫主义文学的代表作。（ ）", "options": [{"key": "A", "text": "正确"}, {"key": "B", "text": "错误"}], "ans": "B", "topic": "历史与文化", "roi": "low", "label": "百年孤独哥伦比亚魔幻现实主义", "exp": "判断错误（B），本题有两处硬伤：①加西亚·马尔克斯是**哥伦比亚**作家（不是阿根廷）；②《百年孤独》是拉丁美洲**魔幻现实主义**文学代表作（不是浪漫主义）。", "ext": "外国文学冷门常识：看一眼纠错即可，20天冲刺期不要去背整本世界文学史。", "tjLinks": []}, {"num": 51, "sec": "二、判断题。判断下列说法的正误。", "stem": "白居易是中唐新乐府运动的主要倡导者，主张“文章合为时而著，歌诗合为事而作”，并将这一主张付诸自己的诗歌创作实践。（ ）", "options": [{"key": "A", "text": "正确"}, {"key": "B", "text": "错误"}], "ans": "A", "topic": "历史与文化", "roi": "low", "label": "白居易新乐府运动", "exp": "判断正确（A）。白居易与元稹共同倡导中唐新乐府运动，主张“文章合为时而著，歌诗合为事而作”，代表作《卖炭翁》《琵琶行》《长恨歌》。", "ext": "唐诗流派记住高频3组即可：边塞（高适岑参）、山水田园（王维孟浩然）、新乐府（白居易元稹）。", "tjLinks": []}, {"num": 52, "sec": "二、判断题。判断下列说法的正误。", "stem": "北宋的都城是东京汴梁，即今日的河南洛阳。（ ）", "options": [{"key": "A", "text": "正确"}, {"key": "B", "text": "错误"}], "ans": "B", "topic": "历史与文化", "roi": "low", "label": "北宋东京汴梁今河南开封", "exp": "判断错误（B）。北宋都城东京汴梁是今天的**河南开封**（不是洛阳；洛阳是东周、东汉、曹魏、西晋、北魏、隋唐东都等古都）。", "ext": "古都地名常考对应：长安=西安、汴梁/东京=开封、临安=杭州、建康/金陵=南京、大都=北京。", "tjLinks": []}, {"num": 53, "sec": "二、判断题。判断下列说法的正误。", "stem": "18世纪的英国在世界各地都拥有自己的殖民地，被誉为“日不落帝国”，同时，其海外贸易也非常繁荣，素有“海上马车夫”之称。（ ）", "options": [{"key": "A", "text": "正确"}, {"key": "B", "text": "错误"}], "ans": "B", "topic": "历史与文化", "roi": "low", "label": "海上马车夫是17世纪荷兰", "exp": "判断错误（B）。18—19世纪英国被称为“日不落帝国”和“世界工厂”；而“海上马车夫”指的是**17世纪的荷兰**，张冠李戴！", "ext": "近代大国别称速分：16世纪西班牙（无敌舰队）、17世纪荷兰（海上马车夫）、18–19世纪英国（日不落帝国/世界工厂）。", "tjLinks": []}, {"num": 54, "sec": "二、判断题。判断下列说法的正误。", "stem": "建立在广泛的社会分工基础上的真正独立的业缘关系是随着阶级社会的产生而形成和发展起来的。（ ）", "options": [{"key": "A", "text": "正确"}, {"key": "B", "text": "错误"}], "ans": "A", "topic": "马哲与价值观", "roi": "high", "label": "业缘关系随社会分工与阶级社会产生", "exp": "判断正确（A）。人类社会关系由原始社会的血缘关系主导，发展到阶级社会后，随着广泛的社会分工（手工业、商业、农业分离），真正独立的业缘关系（以职业为纽带）形成并发展起来。", "ext": "三大社会关系类型：血缘关系（家族亲属）、地缘关系（邻里同乡）、业缘关系（同事同行）。", "tjLinks": []}, {"num": 55, "sec": "二、判断题。判断下列说法的正误。", "stem": "在我们居住的北半球上，冬天冷夏天热这一自然现象的主要原因是地球自转。（ ）", "options": [{"key": "A", "text": "正确"}, {"key": "B", "text": "错误"}], "ans": "B", "topic": "地理与自然", "roi": "low", "label": "四季冷暖源于地球公转与黄赤交角", "exp": "判断错误（B）。北半球冬冷夏热（四季更替）的主要原因是**地球公转**（配合地轴倾斜/黄赤交角引起太阳直射点南北移动），而不是地球自转！地球自转产生的是**昼夜交替**和时差。", "ext": "自然地理2句够用：地球自转 -> 昼夜交替、地方时差、地转偏向力；地球公转 -> 四季更替、昼夜长短变化、五带划分。", "tjLinks": []}];
 const STORE_KEY = 'kg_hexi_2020_zh_v1';
 let qState = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
 let revealAll = false;
 let wrongOnly = false;
+let highRoiOnly = false;
+let hexiTopic = 'all';
 
 function saveQState() { localStorage.setItem(STORE_KEY, JSON.stringify(qState)); }
 function escHtml(s) {
@@ -1258,6 +1851,8 @@ function renderQuiz() {
     const isRight = isAnswered && picked === q.ans;
     const isWrong = isAnswered && picked !== q.ans;
     if (wrongOnly && !isWrong) return;
+    if (highRoiOnly && q.roi !== 'high') return;
+    if (hexiTopic !== 'all' && q.topic !== hexiTopic) return;
     visibleCount++;
 
     if (q.sec !== lastSec) {
@@ -1266,7 +1861,12 @@ function renderQuiz() {
     }
     const showAns = revealAll || isAnswered;
     const cardCls = isWrong ? 'q-card is-wrong' : (isRight ? 'q-card is-right' : 'q-card');
+    const roiBadge = q.roi === 'high'
+      ? '<span class="badge roi-hi">🔥 20天高产必救</span>'
+      : '<span class="badge roi-lo">⚡ 低频冷门·可战略放弃</span>';
+
     out += `<div class="${cardCls}" id="q-${q.num}">`;
+    out += `<div class="q-meta-row"><span class="badge topic">${escHtml(q.topic)}</span>${roiBadge}</div>`;
     out += `<div class="q-head"><span class="q-num">${q.num}</span><div class="q-stem">${escHtml(q.stem)}</div></div>`;
     out += `<div class="opt-grid">`;
     q.options.forEach(o => {
@@ -1285,19 +1885,44 @@ function renderQuiz() {
         ? (isRight ? '<span class="badge jade">回答正确</span>' : `<span class="badge red">你的选择：${picked}</span>`)
         : '<span class="badge gold">背题模式</span>';
       out += `<div class="q-foot"><div>${badge}</div><div>参考答案：<strong style="color:var(--jade);font-family:var(--mono)">${q.ans || '暂无'}</strong></div></div>`;
+
+      // Explanation + Extension + Same-topic links
+      const sameTopicQs = QUESTIONS.filter(x => x.topic === q.topic && x.num !== q.num);
+      let relHtml = '';
+      if (sameTopicQs.length || (q.tjLinks && q.tjLinks.length)) {
+        relHtml += `<div class="q-rel-wrap"><span style="font-weight:700;color:var(--ink-muted)">同主题延伸题：</span>`;
+        sameTopicQs.forEach(sq => {
+          const mark = qState[sq.num] ? (qState[sq.num] === sq.ans ? '✓' : '✗') : '';
+          relHtml += `<button type="button" class="rel-chip" onclick="jumpToHexiQ(${sq.num})">#${sq.num} ${escHtml(sq.label)}${mark ? ' ' + mark : ''}</button>`;
+        });
+        if (q.tjLinks && q.tjLinks.length) {
+          q.tjLinks.forEach(tn => {
+            relHtml += `<button type="button" class="rel-chip cross" onclick="jumpToTjQ(${tn})">🔗 天津时政 #${tn}</button>`;
+          });
+        }
+        relHtml += `</div>`;
+      }
+
+      out += `<div class="q-explain">`
+           + `<div class="q-explain-row"><span class="q-explain-label">【逐题解析】</span>${escHtml(q.exp)}</div>`
+           + `<div class="q-explain-row q-explain-ext"><span class="q-explain-label">【考点延伸】</span>${escHtml(q.ext)}</div>`
+           + relHtml
+           + `</div>`;
     }
     out += `</div>`;
   });
 
   if (!visibleCount) {
-    out = '<div class="paper" style="text-align:center;color:var(--ink-muted)">当前筛选下没有题目（暂无错题）。</div>';
+    out = '<div class="paper" style="text-align:center;color:var(--ink-muted)">当前筛选条件下没有题目，可切换筛选按钮查看全部题目。</div>';
   }
   root.innerHTML = out;
 }
 function pickQ(num, key) { qState[num] = key; saveQState(); renderQuiz(); }
 function toggleRevealAll() {
   revealAll = !revealAll;
-  document.getElementById('btnRevealAll').textContent = revealAll ? '切回刷题模式' : '背题模式（显示全部答案）';
+  const b = document.getElementById('btnRevealAll');
+  b.classList.toggle('primary', revealAll);
+  b.textContent = revealAll ? '切回刷题模式' : '背题模式（显示全部答案解析）';
   renderQuiz();
 }
 function toggleWrongOnly() {
@@ -1307,8 +1932,35 @@ function toggleWrongOnly() {
   b.textContent = wrongOnly ? '显示全部题目' : '只看错题';
   renderQuiz();
 }
+function toggleHighRoiOnly() {
+  highRoiOnly = !highRoiOnly;
+  const b = document.getElementById('btnHighRoiOnly');
+  b.classList.toggle('primary', highRoiOnly);
+  b.textContent = highRoiOnly ? '显示全部（含低频）' : '🔥 只看高产必救';
+  renderQuiz();
+}
+function setHexiTopic(t) { hexiTopic = t; renderQuiz(); }
+function jumpToHexiQ(num) {
+  switchTab('quiz');
+  const q = QUESTIONS.find(x => x.num === num);
+  if (!q) return;
+  let needRender = false;
+  if (wrongOnly && (!qState[num] || qState[num] === q.ans)) { wrongOnly = false; document.getElementById('btnWrongOnly').classList.remove('primary'); document.getElementById('btnWrongOnly').textContent = '只看错题'; needRender = true; }
+  if (highRoiOnly && q.roi !== 'high') { highRoiOnly = false; document.getElementById('btnHighRoiOnly').classList.remove('primary'); document.getElementById('btnHighRoiOnly').textContent = '🔥 只看高产必救'; needRender = true; }
+  if (hexiTopic !== 'all' && hexiTopic !== q.topic) { hexiTopic = 'all'; document.getElementById('hexiTopicSel').value = 'all'; needRender = true; }
+  if (needRender) renderQuiz();
+  setTimeout(() => {
+    const el = document.getElementById('q-' + num);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.classList.remove('flash-focus');
+      void el.offsetWidth;
+      el.classList.add('flash-focus');
+    }
+  }, 40);
+}
 function resetQuiz() {
-  if (!confirm('确认清空本题作答记录并重新刷题吗？')) return;
+  if (!confirm('确认清空河西 55 题作答记录并重新刷题吗？')) return;
   qState = {};
   wrongOnly = false;
   saveQState();
@@ -1317,13 +1969,218 @@ function resetQuiz() {
 
 renderQuiz();
 
+// ========== 4B. Tianjin 100 Current-Affairs Fill-in-the-Blank Interactive Quiz ==========
+const TJ_SZ_100 = [{"num": 1, "theme": "政策战略与政务", "batch": "d2", "core": true, "stem": "2025 年1 月天津市《政府工作报告》指出，2024 年全市地区生产总值预计增长______左右。", "ans": ["5.1%"], "exp": "2024年天津GDP增速锚点约5.1%（2025年为4.8%，2026年预期目标为4.5%），对比记清三年阶梯防混淆。", "rel": [14, 77, 78, 85]}, {"num": 2, "theme": "政策战略与政务", "batch": "d2", "core": true, "stem": "天津推进高质量发展的核心战略牵引是______。", "ans": ["京津冀协同发展"], "exp": "天津“一个战略牵引”固定表述就是京津冀协同发展，公基单选/多选与大作文开头必背高频词。", "rel": [3, 4, 5, 8]}, {"num": 3, "theme": "政策战略与政务", "batch": "d2", "core": true, "stem": "天津培育新质生产力的\"三新\"工作指的是科技创新、产业焕新、______。", "ans": ["城市更新"], "exp": "“三新”=科技创新、产业焕新、城市更新；与第4题“三量”成对出现，几乎每次天津公基/写作必考。", "rel": [2, 4, 5, 8]}, {"num": 4, "theme": "政策战略与政务", "batch": "d2", "core": true, "stem": "天津内涵式发展的\"三量\"工作指的是盘活存量、做优增量、______。", "ans": ["提升质量"], "exp": "“三量”=盘活存量、做优增量、提升质量；大作文写高质量发展、盘活老旧厂房/闲置载体时直接套用。", "rel": [2, 3, 5, 8]}, {"num": 5, "theme": "政策战略与政务", "batch": "d2", "core": true, "stem": "2026 年9 月天津印发《2026 年天津市推进______提质升级行动计划》，部署五大行动23 项年度任务。", "ans": ["营商环境"], "exp": "营商环境提质升级是天津近年高频政务主题，与河西区“信用+营商环境”岗位高度契合。", "rel": [2, 3, 4, 8]}, {"num": 6, "theme": "政策战略与政务", "batch": "d2", "core": true, "stem": "2026 年天津启动编制法治宣传教育第______个五年规划（简称\"______\"规划）。", "ans": ["九", "九五"], "exp": "2026年启动“九五”普法（第九个五年法治宣传教育规划，2026—2030，与“十五五”同步）。", "rel": [7, 9, 10, 11]}, {"num": 7, "theme": "政策战略与政务", "batch": "d2", "core": true, "stem": "2026 年9 月天津市政府常务会议审议通过《美丽天津建设\"______\"规划》《天津市老龄事业发展和养老服务体系建设\"______\"规划》。", "ans": ["十五五", "十五五"], "exp": "2026—2030年对应国家与地方“十五五”规划周期，各类2026年新审议的五年专项规划统一填“十五五”。", "rel": [6, 9, 10, 11]}, {"num": 8, "theme": "政策战略与政务", "batch": "d2", "core": true, "stem": "2026 年是\"______\"规划开局之年，同时恰逢京津冀生态协同专题工作组天津轮值。", "ans": ["十五五"], "exp": "2025年是“十四五”收官之年，2026年是“十五五”规划开局之年，全卷最基础时间定位锚点。", "rel": [2, 3, 4, 5]}, {"num": 9, "theme": "政策战略与政务", "batch": "d2", "core": true, "stem": "现任天津市委书记是______，市委副书记、市长是______。", "ans": ["陈敏尔", "张工"], "exp": "天津党政主要领导：市委书记陈敏尔，市委副书记、市长张工，公基市情高频送分题。", "rel": [6, 7, 10, 11]}, {"num": 10, "theme": "政策战略与政务", "batch": "d2", "core": true, "stem": "2026 年天津优化营商环境法治护企举措中，更新行政执法免罚清单，依法实施\"______不罚、轻微免罚\"制度。", "ans": ["首违"], "exp": "“首违不罚、轻微免罚”是法治化营商环境与柔性执法的固定法条口径，对应行政处罚法精神。", "rel": [6, 7, 9, 11]}, {"num": 11, "theme": "政策战略与政务", "batch": "d2", "core": true, "stem": "天津市政务服务移动端官方平台名称为\"______\"，推动高频事项实现网上办、掌上办、码上办、一次办。", "ans": ["津心办"], "exp": "“津心办”是天津政务服务移动端总入口（类似北京京通、上海随申办），天津市情超高频考点。", "rel": [6, 7, 9, 10]}, {"num": 12, "theme": "政策战略与政务", "batch": "d2", "core": true, "stem": "2026 年9 月天津出台政策，实现______\"免申即享\"，符合条件老人无需主动申请，待遇每年重阳节前发放到位。", "ans": ["高龄津贴"], "exp": "高龄津贴“免申即享”+重阳节发放，既可考公基民生题，也是大作文“数智赋能民生服务”的鲜活本土案例。", "rel": [6, 7, 9, 10]}, {"num": 13, "theme": "政策战略与政务", "batch": "d2", "core": true, "stem": "2026 年天津强化人才要素供给，升级实施\"______\"行动计划，重点引进高层次数字人才。", "ans": ["海河英才"], "exp": "“海河英才”行动计划覆盖学历型、资格型、技能型、创业型、急需型五类人才，多选题极高频。", "rel": [6, 7, 9, 10]}, {"num": 14, "theme": "政策战略与政务", "batch": "d2", "core": false, "stem": "2025 年天津民营经济增加值占全市地区生产总值比重达到______%。", "ans": ["37.7"], "exp": "民营经济占比37.7%属精确小数，了解量级约四成即可，重点记住天津持续壮大民营经济方向。", "rel": [1, 77, 78, 85]}, {"num": 15, "theme": "政策战略与政务", "batch": "d2", "core": true, "stem": "2026 年天津提升市场登记便利度，开展\"人工智能+______\"试点。", "ans": ["登记"], "exp": "“人工智能+登记”对应市场监管数字化审批，体现2026年天津全面推进“人工智能+”行动。", "rel": [1, 2, 3, 4]}, {"num": 16, "theme": "京津冀协同与上合", "batch": "d2", "core": true, "stem": "京津冀协同发展中，天津重点打造\"______研发、天津转化\"的核心承载功能。", "ans": ["北京"], "exp": "京津冀协同产业链固定分工：“北京研发、天津转化”，大作文写京津冀科创协同必用金句。", "rel": [17, 18, 19, 20]}, {"num": 17, "theme": "京津冀协同与上合", "batch": "d2", "core": true, "stem": "截至2025 年底，京津冀共落地______个国家级先进制造业集群，天津超千家企业融入区域重点产业链。", "ans": ["7"], "exp": "京津冀共落地7个国家级先进制造业集群，记住“7个”这个整数锚点即可。", "rel": [16, 18, 19, 20]}, {"num": 18, "theme": "京津冀协同与上合", "batch": "d2", "core": true, "stem": "2025 年京津冀交通网络基本建成京津雄______小时通勤圈、主要城市1—1.5小时交通圈。", "ans": ["半"], "exp": "京津雄半小时通勤圈、主要城市1—1.5小时交通圈，京津冀交通一体化固定数字口径。", "rel": [16, 17, 19, 20]}, {"num": 19, "theme": "京津冀协同与上合", "batch": "d2", "core": true, "stem": "天津港设立\"______CBD—天津港京津协同港口服务中心\"，为京企提供\"一站式\"港口通关服务。", "ans": ["北京"], "exp": "“北京CBD—天津港”京津协同港口服务中心，体现天津“北方国际航运核心区”服务北京出海。", "rel": [16, 17, 18, 20]}, {"num": 20, "theme": "京津冀协同与上合", "batch": "d2", "core": true, "stem": "截至2025 年底，京津冀资质资格互认、\"同事同标\"事项均超过______项。", "ans": ["200"], "exp": "京津冀资质资格互认、“同事同标”均超200项，记住整数“200”即可。", "rel": [16, 17, 18, 19]}, {"num": 21, "theme": "京津冀协同与上合", "batch": "d2", "core": true, "stem": "2026 年9 月，中国—上海合作组织______合作中心正式落户天津。", "ans": ["口岸经济"], "exp": "2026年9月中国—上合组织口岸经济合作中心落户天津，结合第22、89题串联记忆上合在津布局。", "rel": [22, 89, 97, 16]}, {"num": 22, "theme": "京津冀协同与上合", "batch": "d2", "core": true, "stem": "上合组织在天津实体运行的四大合作平台分别是绿色产业合作平台、数字经济合作平台、职业技术教育合作中心、______合作中心。", "ans": ["口岸经济"], "exp": "上合组织在津四大实体平台：绿色产业、数字经济、职业技术教育、口岸经济，极易出多选题。", "rel": [21, 89, 97, 16]}, {"num": 23, "theme": "京津冀协同与上合", "batch": "d2", "core": true, "stem": "2026 年9 月14 日，______基础教育协同发展联盟高质量发展研讨会在天津举行。", "ans": ["京津冀"], "exp": "京津冀基础教育协同发展联盟，体现公共服务（教育、医疗、社保）向三地均等化延伸。", "rel": [16, 17, 18, 19]}, {"num": 24, "theme": "京津冀协同与上合", "batch": "d2", "core": true, "stem": "2026 年天津轮值京津冀生态协同专题工作组期间，锚定______先行区建设总体目标推进5 个领域示范。", "ans": ["京津冀美丽中国"], "exp": "京津冀美丽中国先行区，对应生态协同主题，可联动河西55题第1题水污染防治。", "rel": [25, 64, 65, 66]}, {"num": 25, "theme": "京津冀协同与上合", "batch": "d2", "core": true, "stem": "截至2026 年，引滦入津上下游横向生态保护补偿协议已签订实施______期，协同保障流域水环境安全。", "ans": ["三"], "exp": "引滦入津上下游横向生态保护补偿协议已实施三期（津冀跨省流域生态补偿样板）。", "rel": [24, 64, 65, 66]}, {"num": 26, "theme": "京津冀协同与上合", "batch": "d2", "core": true, "stem": "京津冀便民服务持续互联互通，实现社保\"______\"三地通用、应用场景不断拓展。", "ans": ["一卡通"], "exp": "京津冀社保“一卡通”三地通用，涵盖就医购药、交通出行、文旅观光等高频场景。", "rel": [16, 17, 18, 19]}, {"num": 27, "theme": "京津冀协同与上合", "batch": "d2", "core": true, "stem": "2025 年京滨城际南段、______高铁等跨区域轨道交通项目加快建设，完善京津冀轨道网络。", "ans": ["津潍"], "exp": "津潍高铁（天津—潍坊）+京滨城际南段是“轨道上的京津冀”核心在建干线。", "rel": [16, 17, 18, 19]}, {"num": 28, "theme": "京津冀协同与上合", "batch": "d2", "core": false, "stem": "截至2025 年底，京津城际全天运能累计提升超______%，大幅便利两地通勤往来。", "ans": ["50"], "exp": "京津城际运能提升超50%属了解项，记“运能大幅提升超一半”即可。", "rel": [16, 17, 18, 19]}, {"num": 29, "theme": "京津冀协同与上合", "batch": "d2", "core": true, "stem": "2026 年9 月，中资环华北地区首个______维修项目落地天津，助力京津冀开放型经济发展。", "ans": ["保税"], "exp": "中国资源循环集团总部落地天津，保税维修项目是天津发展循环经济与开放型经济的新亮点。", "rel": [16, 17, 18, 19]}, {"num": 30, "theme": "科技创新与天开园", "batch": "d2", "core": true, "stem": "天津天开高教科创园的空间布局为\"一核______多点\"。", "ans": ["两翼"], "exp": "天开高教科创园布局：“一核两翼多点”（核心区在南开，东翼津南、西翼西青），天津市情必考铁题。", "rel": [31, 32, 33, 34]}, {"num": 31, "theme": "科技创新与天开园", "batch": "d2", "core": true, "stem": "截至2025 年底，天开高教科创园累计注册科技型企业超过______家。", "ans": ["4500"], "exp": "天开园累计注册科技型企业超4500家，记住“4500家”整数锚点，写作和资料量级排错都能用。", "rel": [30, 32, 33, 34]}, {"num": 32, "theme": "科技创新与天开园", "batch": "d2", "core": true, "stem": "天开高教科创园在天津OTC 设立______专板，2025 年超200 家企业入板培育。", "ans": ["科创"], "exp": "天开园在天津OTC设立“科创”专板，服务科技型中小企业直接融资。", "rel": [30, 31, 33, 34]}, {"num": 33, "theme": "科技创新与天开园", "batch": "d2", "core": false, "stem": "天开园概念验证支持政策最高按企业项目总投入的20%给予补贴，补贴上限为______万元。", "ans": ["100"], "exp": "概念验证补贴上限100万元属细化政策数，了解量级即可。", "rel": [30, 31, 32, 34]}, {"num": 34, "theme": "科技创新与天开园", "batch": "d2", "core": true, "stem": "天开园联合知识产权保护中心开通绿色通道，将企业发明专利审批周期从通常2 年缩短至______个月。", "ans": ["3"], "exp": "专利审批绿色通道将周期从2年缩至3个月，是大作文写“优化创新生态”的好素材。", "rel": [30, 31, 32, 33]}, {"num": 35, "theme": "科技创新与天开园", "batch": "d2", "core": true, "stem": "天津科创政策明确，职务科技成果转化收益向科研人员分成比例不低于______%。", "ans": ["75"], "exp": "职务科技成果转化收益向科研人员分成不低于75%（高于国家法定50%底线），天津科创亮点。", "rel": [30, 31, 32, 33]}, {"num": 36, "theme": "科技创新与天开园", "batch": "d3", "core": true, "stem": "截至2025 年底，天津全国重点实验室总数达到______家，战略科技力量较此前增长近2 倍。", "ans": ["29"], "exp": "天津全国重点实验室总数达29家，记住“近30家（29家）”即可。", "rel": [38, 39, 40, 41]}, {"num": 37, "theme": "科技创新与天开园", "batch": "d3", "core": false, "stem": "2025 年天津每万人高价值发明专利拥有量达到______件，知识产权创造能力位居全国前列。", "ans": ["25"], "exp": "每万人高价值发明专利25件属了解数，记“25件”量级即可。", "rel": [30, 31, 32, 33]}, {"num": 38, "theme": "科技创新与天开园", "batch": "d3", "core": true, "stem": "天津是全国少有的\"两双\"科创城市：拥有国家人工智能和数字经济\"双试验区\"，以及人工智能创新应用和国家级______\"双先导区\"。", "ans": ["车联网"], "exp": "天津“两双”科创名片：人工智能+数字经济双试验区，人工智能创新应用+国家级车联网双先导区。", "rel": [36, 39, 40, 41]}, {"num": 39, "theme": "科技创新与天开园", "batch": "d3", "core": true, "stem": "2025 年天津______产业规上工业产值突破1000 亿元，成为重点战略性新兴支柱产业。", "ans": ["生物医药"], "exp": "生物医药是天津12条重点产业链中突破千亿的支柱之一（另重点关注信创、绿色石化、航空航天）。", "rel": [36, 38, 40, 41]}, {"num": 40, "theme": "科技创新与天开园", "batch": "d3", "core": true, "stem": "天津市政府引导基金______产业基金截至 2026 年 9 月累计获市财政出资152.1 亿元，撬动超2000 亿元社会资本投入科创领域。", "ans": ["海河"], "exp": "海河产业基金是天津市级核心政府引导基金品牌，与河西金融活力区/产融结合关联紧密。", "rel": [36, 38, 39, 41]}, {"num": 41, "theme": "科技创新与天开园", "batch": "d3", "core": true, "stem": "2026 年9 月天津完成2026 年度______企业评价，73 家科创企业全新入库，全市总量达319 家。", "ans": ["猎豹"], "exp": "“猎豹”企业（高成长科创企业梯度培育：雏鹰—瞪羚—猎豹—领军/独角兽），天津特色科创名词。", "rel": [36, 38, 39, 40]}, {"num": 42, "theme": "科技创新与天开园", "batch": "d3", "core": false, "stem": "2025 年天津规模以上______制造业增加值增长5.3%，快于全市规上工业平均增速，占规上工业比重达16.6%。", "ans": ["高技术"], "exp": "高技术制造业增速5.3%快于规上工业均值，只需记“高技术”这一方向词。", "rel": [30, 31, 32, 33]}, {"num": 43, "theme": "科技创新与天开园", "batch": "d3", "core": false, "stem": "2025 年天津工业新产品产量快速增长，其中光纤、工业机器人、______机器人产量分别增长24.8%、17.9%、6.4%。", "ans": ["服务"], "exp": "光纤、工业机器人、服务机器人是新质生产力代表新产品，记“服务机器人”即可。", "rel": [30, 31, 32, 33]}, {"num": 44, "theme": "科技创新与天开园", "batch": "d3", "core": true, "stem": "国家超级计算______中心落地天津，其国家超算互联网平台2024 年正式上线运行。", "ans": ["天津"], "exp": "国家超级计算天津中心（“天河”系列发源地，位于滨海新区），天津硬核科创地标。", "rel": [36, 38, 39, 40]}, {"num": 45, "theme": "科技创新与天开园", "batch": "d3", "core": true, "stem": "2026 年9 月天津______小镇建设取得阶段性进展，助力高端装备制造产业集群发展。", "ans": ["机器人"], "exp": "机器人小镇对应天津高端装备与人工智能产业链落地载体。", "rel": [30, 31, 32, 33]}, {"num": 46, "theme": "科技创新与天开园", "batch": "d3", "core": true, "stem": "2026 年9 月全国首版S-122______保护区产品在天津正式完成生产，助力海洋产业发展。", "ans": ["海上"], "exp": "S-122海上保护区电子海图标准产品，呼应天津海洋经济与航运核心区定位。", "rel": [30, 31, 32, 33]}, {"num": 47, "theme": "科技创新与天开园", "batch": "d3", "core": true, "stem": "2026 年9 月______智能光电科创园项目在天津开工，助力信创与光电产业集聚。", "ans": ["航天科工"], "exp": "航天科工智能光电科创园，呼应天津信创与航空航天重点产业链。", "rel": [30, 31, 32, 33]}, {"num": 48, "theme": "科技创新与天开园", "batch": "d3", "core": true, "stem": "天津2025 年印发《推动科技创新和产业创新深度融合工作方案》，实施周期为2025—______年。", "ans": ["2027"], "exp": "《推动科技创新和产业创新深度融合工作方案》周期2025—2027年，记住收官年份2027。", "rel": [36, 38, 39, 40]}, {"num": 49, "theme": "科技创新与天开园", "batch": "d3", "core": true, "stem": "天开园构建全周期科创培育体系，形成\"众创空间—______—产业园\"三级梯度培育平台。", "ans": ["孵化器"], "exp": "“众创空间—孵化器—产业园”是科技企业全生命周期培育的标准三级阶梯。", "rel": [30, 31, 32, 33]}, {"num": 50, "theme": "产业经济与港口自贸", "batch": "d3", "core": true, "stem": "2025 年天津港集装箱吞吐量突破______万标准箱，位居全球港口第8 位。", "ans": ["2400"], "exp": "天津港2025年集装箱吞吐量破2400万标准箱、全球第8，天津必考核心整数锚点！", "rel": [51, 55, 56, 57]}, {"num": 51, "theme": "产业经济与港口自贸", "batch": "d3", "core": true, "stem": "天津______工业区2024 年产值突破千亿元，成为全国绿色石化产业核心承载区。", "ans": ["南港"], "exp": "南港工业区（滨海新区）是天津千亿级绿色石化产业核心承载区，必背地名。", "rel": [50, 55, 56, 57]}, {"num": 52, "theme": "产业经济与港口自贸", "batch": "d3", "core": false, "stem": "2025 年天津跨境电商交易额增长______%，外贸新业态增速领跑进出口领域。", "ans": ["28.1"], "exp": "跨境电商增速28.1%属精确小数，了解“增速领跑、近三成”即可，无需死背小数。", "rel": [50, 51, 53, 54]}, {"num": 53, "theme": "产业经济与港口自贸", "batch": "d3", "core": false, "stem": "2025 年天津对共建\"一带一路\"国家出口额占全市出口总额比重达______%。", "ans": ["55.2"], "exp": "对“一带一路”国家出口占比55.2%属精确小数，了解“超一半”即可。", "rel": [50, 51, 52, 54]}, {"num": 54, "theme": "产业经济与港口自贸", "batch": "d3", "core": false, "stem": "2025 年天津限额以上单位公共网络商品零售额增长______%，线上消费占比提升至38.4%。", "ans": ["17.9"], "exp": "网上零售额增速17.9%属精确小数，了解“近两成”即可。", "rel": [50, 51, 52, 53]}, {"num": 55, "theme": "产业经济与港口自贸", "batch": "d3", "core": false, "stem": "截至2025 年底，天津FT（自由贸易）账户业务规模突破______亿元，金融创新运营示范区建设成效显著。", "ans": ["4000"], "exp": "FT自由贸易账户规模破4000亿元属了解量级，呼应“金融创新运营示范区”定位。", "rel": [50, 51, 56, 57]}, {"num": 56, "theme": "产业经济与港口自贸", "batch": "d3", "core": false, "stem": "天津自贸试验区获批以来，累计有______项制度创新试点经验和案例在全国复制推广。", "ans": ["52"], "exp": "天津自贸区（北方首个自贸区）累计52项经验全国复制推广，记住“北方首个+52项”。", "rel": [50, 51, 55, 57]}, {"num": 57, "theme": "产业经济与港口自贸", "batch": "d3", "core": true, "stem": "全国首家外商独资三级综合医院——______医院落地天津自贸试验区并正式开诊。", "ans": ["鹏瑞利"], "exp": "鹏瑞利医院（全国首家外商独资三级综合医院，落户西青/自贸联动），2025—2026超高频热点！", "rel": [50, 51, 55, 56]}, {"num": 58, "theme": "产业经济与港口自贸", "batch": "d3", "core": false, "stem": "2025 年天津通过城市更新盘活存量资源资产，全年实现盘活收入超______亿元。", "ans": ["660"], "exp": "城市更新盘活收入超660亿元属了解量级，呼应“三新三量”中的盘活存量。", "rel": [50, 51, 52, 53]}, {"num": 59, "theme": "产业经济与港口自贸", "batch": "d3", "core": true, "stem": "2026 年9 月佰焰科技二期______液体储存装备研发制造项目在天津开工，助力新能源装备产业发展。", "ans": ["低温"], "exp": "低温液体储存装备对应氢能/LNG等新能源装备制造方向。", "rel": [50, 51, 52, 53]}, {"num": 60, "theme": "产业经济与港口自贸", "batch": "d3", "core": true, "stem": "天津2026 年营商环境升级行动重点强化要素供给的三大主导产业是新一代信息技术、______、高端装备制造。", "ans": ["绿色石化"], "exp": "2026营商环境三大主导产业：新一代信息技术、绿色石化、高端装备制造（与天津“制造业立市”一致）。", "rel": [50, 51, 55, 56]}, {"num": 61, "theme": "产业经济与港口自贸", "batch": "d3", "core": false, "stem": "天津东疆自贸助企出海综合服务港共打造______个特色服务中心，为企业提供全链条出海服务。", "ans": ["8"], "exp": "东疆自贸助企出海8个特色服务中心属细数，记住“东疆=融资租赁+出海服务”定位即可。", "rel": [50, 51, 52, 53]}, {"num": 62, "theme": "产业经济与港口自贸", "batch": "d3", "core": true, "stem": "2025 年天津成功获批全国______新型技术改造城市试点，推动制造业高端化智能化绿色化转型。", "ans": ["制造业"], "exp": "全国制造业新型技术改造城市试点，紧扣天津“制造业立市”核心定位。", "rel": [50, 51, 55, 56]}, {"num": 63, "theme": "产业经济与港口自贸", "batch": "d3", "core": true, "stem": "2025 年中国海油______油田冲刺4000 万吨油气年产量，保障国家能源安全。", "ans": ["渤海"], "exp": "中国海油渤海油田（我国第一大原油生产基地，位于天津滨海附近海域），必背常识！", "rel": [50, 51, 55, 56]}, {"num": 64, "theme": "生态民生与重大活动", "batch": "d3", "core": true, "stem": "第四个全国生态日主题为\"厚植中国式现代化的______底色\"，2026 年天津主场活动在宁河区举办。", "ans": ["绿色"], "exp": "生态日主题关键词“绿色”底色；2026天津主场在宁河区（七里海湿地所在区，串联第74题）。", "rel": [24, 25, 65, 66]}, {"num": 65, "theme": "生态民生与重大活动", "batch": "d3", "core": false, "stem": "2025 年天津空气质量持续改善，PM2.5 年均浓度同比下降5.0%，优良天数比例达到______%。", "ans": ["77.0"], "exp": "优良天数比例77.0%属精确小数，了解“近八成、空气持续改善”即可。", "rel": [24, 25, 64, 66]}, {"num": 66, "theme": "生态民生与重大活动", "batch": "d3", "core": true, "stem": "天津2026 年深入推进大气污染治理______年攻坚行动，推动环境质量持续向好。", "ans": ["两"], "exp": "大气污染治理“两”年攻坚行动，注意与第71题安全生产“三”年治本攻坚区分！", "rel": [24, 25, 64, 65]}, {"num": 67, "theme": "生态民生与重大活动", "batch": "d3", "core": true, "stem": "2026 年9 月天津印发《伤害预防控制行动实施方案（2026—2030 年）》，部署实施______大重点行动构建全周期伤害防控体系。", "ans": ["六"], "exp": "《伤害预防控制行动实施方案（2026—2030）》六大重点行动，记住整数“六”。", "rel": [64, 65, 66, 68]}, {"num": 68, "theme": "生态民生与重大活动", "batch": "d3", "core": false, "stem": "2025 年天津启动城市更新项目，共改造19 个城中村、______个城镇老旧小区，惠及数十万居民。", "ans": ["180"], "exp": "改造19个城中村、180个老旧小区属了解数，可作城市更新民生素材。", "rel": [64, 65, 66, 67]}, {"num": 69, "theme": "生态民生与重大活动", "batch": "d3", "core": false, "stem": "2026 年天津轨道交通线网增设______组宽通道闸机投用，便利特殊乘客与携带大件行李乘客出行。", "ans": ["100"], "exp": "轨道交通100组宽通道闸机属细化民生数字，了解即可。", "rel": [64, 65, 66, 67]}, {"num": 70, "theme": "生态民生与重大活动", "batch": "d3", "core": false, "stem": "2025 年天津建成开放五大道公园、设计公园和______个口袋公园，拓展城市绿色休闲空间。", "ans": ["85"], "exp": "85个口袋公园属细化民生数字，大作文写“城市更新与高品质生活”可随手引用“五大道公园、口袋公园”。", "rel": [64, 65, 66, 67]}, {"num": 71, "theme": "生态民生与重大活动", "batch": "d4", "core": true, "stem": "2026 年天津深化安全生产______年治本攻坚行动，紧盯消防、危化品、建筑施工等重点领域推进风险动态清零。", "ans": ["三"], "exp": "安全生产“三”年治本攻坚行动（全国与地方统一为三年），与第66题大气“两年”对照防混。", "rel": [24, 25, 64, 65]}, {"num": 72, "theme": "生态民生与重大活动", "batch": "d4", "core": true, "stem": "2026 年天津______站地下网约车候车区正式投用，提升综合交通枢纽服务水平。", "ans": ["滨海"], "exp": "滨海站地下网约车候车区投用，记住枢纽站名“滨海站”。", "rel": [64, 65, 66, 67]}, {"num": 73, "theme": "生态民生与重大活动", "batch": "d4", "core": false, "stem": "2025 年天津新增公共停车泊位______个，优化城市静态交通秩序。", "ans": ["5120"], "exp": "新增5120个公共停车泊位属细数，了解即可。", "rel": [64, 65, 66, 67]}, {"num": 74, "theme": "生态民生与重大活动", "batch": "d4", "core": true, "stem": "天津市首个生态产品价值实现交易平台2026 年在______区正式推介，探索生态资源价值转化路径。", "ans": ["宁河"], "exp": "宁河区（拥有七里海湿地）推介天津首个生态产品价值实现交易平台，串联第64题一起记！", "rel": [24, 25, 64, 65]}, {"num": 75, "theme": "生态民生与重大活动", "batch": "d4", "core": true, "stem": "2026 年天津推进智慧口岸建设，打造\"______\"项目实现\"通关+物流\"全链条贯通。", "ans": ["数智港"], "exp": "智慧口岸“数智港”项目，呼应天津港绿色智慧枢纽港口建设。", "rel": [50, 51, 55, 56]}, {"num": 76, "theme": "生态民生与重大活动", "batch": "d4", "core": true, "stem": "2026 年9 月12 日，天津市第______届运动会在天津奥林匹克中心体育馆开幕。", "ans": ["十六"], "exp": "2026年9月12日天津市第十六届运动会开幕（奥体中心），记清届次“十六”。", "rel": [64, 65, 66, 67]}, {"num": 77, "theme": "生态民生与重大活动", "batch": "d4", "core": false, "stem": "2025 年天津城镇新增就业______万人，就业形势保持总体稳定。", "ans": ["32.73"], "exp": "2025城镇新增就业32.73万人属精确小数，对比记2026预期目标为28万人。", "rel": [1, 14, 78, 85]}, {"num": 78, "theme": "生态民生与重大活动", "batch": "d4", "core": false, "stem": "2025 年天津全市居民人均可支配收入达______元，同比增长4.4%，与经济增长基本同步。", "ans": ["55918"], "exp": "人均可支配收入55918元属精确五位数，记住“5.5万+、增长4.4%与GDP同步”即可。", "rel": [1, 14, 77, 85]}, {"num": 79, "theme": "生态民生与重大活动", "batch": "d4", "core": false, "stem": "2025 年天津新建改扩建中小学校25 所，新增义务教育学位______万个。", "ans": ["2.03"], "exp": "新增义务教育学位2.03万个属精确小数，记“超2万个”即可。", "rel": [64, 65, 66, 67]}, {"num": 80, "theme": "生态民生与重大活动", "batch": "d4", "core": true, "stem": "2026 年9 月天津启动2026 年至______年流感疫苗接种工作，重点保障老年、儿童等易感人群。", "ans": ["2027"], "exp": "跨年度流感疫苗接种周期为2026—2027年，按常识顺推即可得分。", "rel": [64, 65, 66, 67]}, {"num": 81, "theme": "生态民生与重大活动", "batch": "d4", "core": true, "stem": "2026 年9 月13 日，2026 年\"______中国\"科普大会在天津召开。", "ans": ["健康"], "exp": "“健康中国”科普大会，国家大战略固定词组。", "rel": [64, 65, 66, 67]}, {"num": 82, "theme": "生态民生与重大活动", "batch": "d4", "core": false, "stem": "自2021 年以来，天津连续______年将中小学学位建设纳入20 项民心工程，保障群众\"就近优学\"需求。", "ans": ["6"], "exp": "2021—2026连续6年纳入20项民心工程（2026-2021+1=6），会算不用死背。", "rel": [64, 65, 66, 67]}, {"num": 83, "theme": "生态民生与重大活动", "batch": "d4", "core": true, "stem": "2026 年9 月天津启动______服务宣传月活动，完善普惠托育服务体系。", "ans": ["托育"], "exp": "普惠“托育”服务宣传月，呼应国家人口高质量发展与育儿补贴政策。", "rel": [64, 65, 66, 67]}, {"num": 84, "theme": "生态民生与重大活动", "batch": "d4", "core": true, "stem": "2026 年9 月10 日是我国第______个教师节，天津市委、市政府主要领导调研教育工作并慰问一线教师。", "ans": ["42（四十二）"], "exp": "1985年为第1个教师节，2026年为第42个（2026-1985+1=42），用公式推最稳！", "rel": [64, 65, 66, 67]}, {"num": 85, "theme": "生态民生与重大活动", "batch": "d4", "core": false, "stem": "2025 年天津城乡居民人均可支配收入之比为______，较上年缩小0.02，城乡收入差距持续收窄。", "ans": ["1.74"], "exp": "城乡收入比1.74属精确小数，只需记“城乡差距持续缩小、低于2”。", "rel": [1, 14, 77, 78]}, {"num": 86, "theme": "生态民生与重大活动", "batch": "d4", "core": false, "stem": "2026 年8 月天津CPI 环比上涨______%，物价水平保持总体平稳。", "ans": ["0.3"], "exp": "2026年8月CPI环比0.3%属月度微数，无需死背。", "rel": [64, 65, 66, 67]}, {"num": 87, "theme": "生态民生与重大活动", "batch": "d4", "core": true, "stem": "2026 年全国石油石化行业液化天然气______工职业技能竞赛在天津启幕。", "ans": ["储运"], "exp": "液化天然气（LNG）储运工技能竞赛，呼应天津南港LNG接收站与能源基地优势。", "rel": [64, 65, 66, 67]}, {"num": 88, "theme": "生态民生与重大活动", "batch": "d4", "core": true, "stem": "2026 年天津发布年度\"最美______\"名单，弘扬劳模精神、劳动精神、工匠精神。", "ans": ["职工"], "exp": "“最美职工”对应题干“劳模精神、劳动精神、工匠精神”，看题干关键词即可锁定。", "rel": [64, 65, 66, 67]}, {"num": 89, "theme": "生态民生与重大活动", "batch": "d4", "core": true, "stem": "2025 年______组织天津峰会成功举办，是天津当年承办的最高规格主场外交活动，带动城市开放能级大幅提升。", "ans": ["上海合作（上合）"], "exp": "2025年上海合作组织（上合）天津峰会——2025—2026天津最高规格主场外交，必考铁题！", "rel": [21, 22, 97, 64]}, {"num": 90, "theme": "生态民生与重大活动", "batch": "d4", "core": true, "stem": "2026 世界智能产业博览会于5 月28 日至31 日在______（天津）举办，多项全球首发技术亮相展会。", "ans": ["国家会展中心"], "exp": "世界智能产业博览会在国家会展中心（天津，津南区）举办，天津重磅科技展会名片。", "rel": [91, 92, 93, 94]}, {"num": 91, "theme": "生态民生与重大活动", "batch": "d4", "core": true, "stem": "2026 年9 月在天津举办的2026 中国______产业博览会累计签约金额达115亿元，达成合作意向超300 项。", "ans": ["文化旅游"], "exp": "中国文化旅游产业博览会，对应“四个善作善成”之“在推动文化传承发展上善作善成”。", "rel": [90, 92, 93, 94]}, {"num": 92, "theme": "生态民生与重大活动", "batch": "d4", "core": true, "stem": "2026 年9 月在天津闭幕的2026 中国国际______大会上，全球绿色智能矿业技术集中亮相，何立峰副总理出席开幕式并致辞。", "ans": ["矿业"], "exp": "中国国际矿业大会（长期落户天津的国际品牌展会），看题干“矿业技术”即可锁定。", "rel": [90, 91, 93, 94]}, {"num": 93, "theme": "生态民生与重大活动", "batch": "d4", "core": true, "stem": "第四届______空间安全（天津）论坛2026 年9 月开幕，聚焦网络安全领域前沿技术与国际合作。", "ans": ["网络"], "exp": "第四届网络空间安全（天津）论坛，呼应天津信创与网络安全产业集群。", "rel": [90, 91, 92, 94]}, {"num": 94, "theme": "生态民生与重大活动", "batch": "d4", "core": true, "stem": "第七届天津国际反______大会2026 年9 月召开，深化网络安全领域技术交流与产业协作。", "ans": ["病毒"], "exp": "第七届天津国际反病毒大会，与第93题成对记忆天津网安品牌会议。", "rel": [90, 91, 92, 93]}, {"num": 95, "theme": "生态民生与重大活动", "batch": "d4", "core": true, "stem": "2026 年9 月中俄______教育对话合作研讨会在天津举行，推动两国教育领域务实合作。", "ans": ["职业"], "exp": "中俄职业教育对话合作研讨会，天津是全国现代职业教育改革创新示范区（鲁班工坊发源地！）。", "rel": [90, 91, 92, 93]}, {"num": 96, "theme": "生态民生与重大活动", "batch": "d4", "core": true, "stem": "第十九届\"______\"世界中学生中文比赛2026 年在天津启动，促进中外语言文化交流。", "ans": ["汉语桥"], "exp": "“汉语桥”世界中学生中文比赛，中外人文交流知名品牌。", "rel": [90, 91, 92, 93]}, {"num": 97, "theme": "生态民生与重大活动", "batch": "d4", "core": true, "stem": "2025 年夏季______论坛在天津举办，参会人数创历史新高，天津城市国际影响力持续提升。", "ans": ["达沃斯"], "exp": "2025年夏季达沃斯论坛（新领军者年会）在天津举办（大连与天津轮流主办），必考国际盛会！", "rel": [21, 22, 89, 64]}, {"num": 98, "theme": "生态民生与重大活动", "batch": "d4", "core": false, "stem": "2026 年全国科普月天津市主场活动于9 月______日举办，同步启动全市系列科普活动。", "ans": ["14"], "exp": "全国科普月主场活动9月14日属具体日期，了解9月为科普月即可。", "rel": [64, 65, 66, 67]}, {"num": 99, "theme": "生态民生与重大活动", "batch": "d4", "core": true, "stem": "2026 年天津实施小微企业首笔信用普惠贷款______补偿政策，适度提高科技创新类小微企业补偿比例。", "ans": ["风险"], "exp": "小微企业首笔信用普惠贷款“风险”补偿政策，与你报考的“河西区公共信用中心”岗位直接相关！", "rel": [36, 38, 39, 40]}, {"num": 100, "theme": "生态民生与重大活动", "batch": "d4", "core": true, "stem": "天津2026 年升级\"企业创新______制\"，为科创企业提供全链条金融服务。", "ans": ["积分"], "exp": "“企业创新积分制”是科技金融精准画像工具，既考公基也可写进大作文“金融赋能科创”。", "rel": [36, 38, 39, 40]}];
+const TJ_STORE_KEY = 'kg_tj_sz_100_v1';
+let tjState = JSON.parse(localStorage.getItem(TJ_STORE_KEY) || '{}'); // num -> 'ok' | 'miss'
+let tjRevealed = {};
+let tjRevealAll = false;
+let tjFilter = { batch: 'all', theme: 'all', coreOnly: false, todoOnly: false };
+
+function saveTjState() { localStorage.setItem(TJ_STORE_KEY, JSON.stringify(tjState)); }
+function normAns(s) {
+  return String(s || '').trim().toLowerCase().replace(/[\s%％（）()、，,。·\-—]/g, '');
+}
+function matchSingleBlank(userVal, officialVal) {
+  const u = normAns(userVal);
+  if (!u) return false;
+  // Support aliases inside parentheses e.g. "上海合作（上合）" or "42（四十二）"
+  const aliases = [officialVal];
+  const pm = officialVal.match(/^([^（(]+)[（(]([^）)]+)[）)]$/);
+  if (pm) { aliases.push(pm[1], pm[2]); }
+  return aliases.some(a => normAns(a) === u);
+}
+
+function renderTjQuiz() {
+  const root = document.getElementById('tjQuizRoot');
+  if (!root) return;
+  let okCnt = 0, missCnt = 0, coreCnt = 0;
+  TJ_SZ_100.forEach(q => {
+    if (q.core) coreCnt++;
+    if (tjState[q.num] === 'ok') okCnt++;
+    else if (tjState[q.num] === 'miss') missCnt++;
+  });
+  document.getElementById('tjOk').textContent = `已掌握 ${okCnt} / ${TJ_SZ_100.length}`;
+  document.getElementById('tjMiss').textContent = `待强化 ${missCnt}`;
+  document.getElementById('tjCoreStat').textContent = `必背核心 ${coreCnt} 题`;
+
+  const kw = (document.getElementById('tjSearch')?.value || '').trim().toLowerCase();
+  let out = '';
+  let lastTheme = '';
+  let visible = 0;
+
+  TJ_SZ_100.forEach(q => {
+    if (tjFilter.batch !== 'all' && q.batch !== tjFilter.batch) return;
+    if (tjFilter.theme !== 'all' && q.theme !== tjFilter.theme) return;
+    if (tjFilter.coreOnly && !q.core) return;
+    if (tjFilter.todoOnly && tjState[q.num] === 'ok') return;
+    if (kw) {
+      const hay = (q.num + ' ' + q.stem + ' ' + q.ans.join(' ') + ' ' + q.exp + ' ' + q.theme).toLowerCase();
+      if (!hay.includes(kw)) return;
+    }
+    visible++;
+    if (q.theme !== lastTheme) {
+      out += `<div class="sec-banner">${escHtml(q.theme)}</div>`;
+      lastTheme = q.theme;
+    }
+    const st = tjState[q.num];
+    const showAns = tjRevealAll || !!tjRevealed[q.num] || !!st;
+    const cardCls = st === 'ok' ? 'q-card is-right' : (st === 'miss' ? 'q-card is-wrong' : 'q-card');
+    const prioBadge = q.core
+      ? '<span class="badge roi-hi">🔥 必背核心</span>'
+      : '<span class="badge roi-lo">💡 量级了解/冷门小数</span>';
+    const batchText = q.batch === 'd2' ? 'Day2 (1–35)' : (q.batch === 'd3' ? 'Day3 (36–70)' : 'Day4 (71–100)');
+
+    // Replace ______ with interactive blank inputs
+    let bIdx = 0;
+    const stemHtml = escHtml(q.stem).replace(/_(2,)/g, () => {
+      const i = bIdx++;
+      const expected = q.ans[i] || q.ans[0] || '';
+      const valAttr = showAns && tjRevealAll ? ` value="${escHtml(expected)}"` : '';
+      const cls = st === 'ok' ? 'tj-blank-input is-ok' : (st === 'miss' ? 'tj-blank-input is-miss' : 'tj-blank-input');
+      return `<span class="tj-blank-wrap"><input type="text" class="${cls}" id="tj-in-${q.num}-${i}" placeholder="填空${q.ans.length>1?(i+1):''}"${valAttr} onkeydown="if(event.key==='Enter')checkTjQ(${q.num})" /></span>`;
+    });
+
+    out += `<div class="${cardCls}" id="tj-${q.num}">`;
+    out += `<div class="q-meta-row"><span class="badge topic">${escHtml(q.theme)}</span><span class="badge slate">${batchText}</span>${prioBadge}</div>`;
+    out += `<div class="q-head"><span class="q-num">${q.num}</span><div class="q-stem" style="line-height:1.9">${stemHtml}</div></div>`;
+    out += `<div class="tj-actions no-print">`
+         + `<button type="button" class="btn primary" onclick="checkTjQ(${q.num})">核对答案</button>`
+         + `<button type="button" class="btn" onclick="toggleTjOne(${q.num})">${showAns ? '收起解析' : '直接看答案'}</button>`
+         + `<button type="button" class="btn" style="${st==='ok'?'border-color:var(--jade);background:var(--jade-soft);color:#124033':''}" onclick="markTjQ(${q.num}, 'ok')">✓ 已掌握</button>`
+         + `<button type="button" class="btn" style="${st==='miss'?'border-color:var(--accent);background:var(--accent-soft);color:#7e2614':''}" onclick="markTjQ(${q.num}, 'miss')">✗ 待强化</button>`
+         + `</div>`;
+
+    if (showAns) {
+      const ansPills = q.ans.map((a, idx) => `<span class="tj-ans-pill">${q.ans.length>1 ? '空'+(idx+1)+'：' : ''}${escHtml(a)}</span>`).join('');
+      let relHtml = '';
+      if (q.rel && q.rel.length) {
+        relHtml = `<div class="q-rel-wrap"><span style="font-weight:700;color:var(--ink-muted)">同主题关联题：</span>`;
+        q.rel.forEach(rn => {
+          const rq = TJ_SZ_100.find(x => x.num === rn);
+          if (!rq) return;
+          const mark = tjState[rn] === 'ok' ? ' ✓' : (tjState[rn] === 'miss' ? ' ✗' : '');
+          relHtml += `<button type="button" class="rel-chip" onclick="jumpToTjQ(${rn})">#${rn} ${escHtml(rq.ans.join('/'))}${mark}</button>`;
+        });
+        relHtml += `</div>`;
+      }
+      out += `<div class="q-explain">`
+           + `<div class="q-explain-row"><span class="q-explain-label">【参考答案】</span>${ansPills}</div>`
+           + `<div class="q-explain-row"><span class="q-explain-label">【考点解析】</span>${escHtml(q.exp)}</div>`
+           + relHtml
+           + `</div>`;
+    }
+    out += `</div>`;
+  });
+
+  if (!visible) {
+    out = '<div class="paper" style="text-align:center;color:var(--ink-muted)">当前筛选条件下没有题目，点击「全部 100 题」可恢复显示。</div>';
+  }
+  root.innerHTML = out;
+}
+
+function checkTjQ(num) {
+  const q = TJ_SZ_100.find(x => x.num === num);
+  if (!q) return;
+  let allMatch = true;
+  let anyTyped = false;
+  q.ans.forEach((ansStr, i) => {
+    const el = document.getElementById(`tj-in-${num}-${i}`);
+    const v = el ? el.value.trim() : '';
+    if (v) anyTyped = true;
+    if (!matchSingleBlank(v, ansStr)) allMatch = false;
+  });
+  tjRevealed[num] = true;
+  if (anyTyped) {
+    tjState[num] = allMatch ? 'ok' : 'miss';
+    saveTjState();
+  }
+  renderTjQuiz();
+}
+function toggleTjOne(num) {
+  tjRevealed[num] = !tjRevealed[num];
+  renderTjQuiz();
+}
+function markTjQ(num, status) {
+  tjState[num] = (tjState[num] === status) ? undefined : status;
+  if (!tjState[num]) delete tjState[num];
+  else tjRevealed[num] = true;
+  saveTjState();
+  renderTjQuiz();
+}
+function toggleTjRevealAll() {
+  tjRevealAll = !tjRevealAll;
+  const b = document.getElementById('btnTjReveal');
+  b.classList.toggle('primary', tjRevealAll);
+  b.textContent = tjRevealAll ? '切回填空自测模式' : '背题模式（亮全部答案解析）';
+  renderTjQuiz();
+}
+function setTjFilter(key, val) {
+  tjFilter[key] = val;
+  if (key === 'batch') {
+    ['all','d2','d3','d4'].forEach(k => {
+      const btn = document.getElementById('tjF_' + k);
+      if (btn) btn.classList.toggle('primary', val === k);
+    });
+  }
+  renderTjQuiz();
+}
+function toggleTjFlag(flag) {
+  tjFilter[flag] = !tjFilter[flag];
+  const map = { coreOnly: 'tjF_core', todoOnly: 'tjF_miss' };
+  const btn = document.getElementById(map[flag]);
+  if (btn) btn.classList.toggle('primary', tjFilter[flag]);
+  renderTjQuiz();
+}
+function jumpToTjQ(num) {
+  switchTab('tjsz');
+  const q = TJ_SZ_100.find(x => x.num === num);
+  if (!q) return;
+  // Reset blocking filters so target question is guaranteed visible
+  tjFilter.batch = 'all';
+  tjFilter.theme = 'all';
+  tjFilter.coreOnly = false;
+  tjFilter.todoOnly = false;
+  ['all','d2','d3','d4'].forEach(k => {
+    const btn = document.getElementById('tjF_' + k);
+    if (btn) btn.classList.toggle('primary', k === 'all');
+  });
+  const bc = document.getElementById('tjF_core'); if (bc) bc.classList.remove('primary');
+  const bm = document.getElementById('tjF_miss'); if (bm) bm.classList.remove('primary');
+  const sel = document.getElementById('tjThemeSel'); if (sel) sel.value = 'all';
+  const s = document.getElementById('tjSearch'); if (s) s.value = '';
+  tjRevealed[num] = true;
+  renderTjQuiz();
+  setTimeout(() => {
+    const el = document.getElementById('tj-' + num);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.classList.remove('flash-focus');
+      void el.offsetWidth;
+      el.classList.add('flash-focus');
+    }
+  }, 50);
+}
+function resetTjState() {
+  if (!confirm('确认清空天津时政 100 题掌握进度吗？')) return;
+  tjState = {};
+  tjRevealed = {};
+  saveTjState();
+  renderTjQuiz();
+}
+
+renderTjQuiz();
+
 // ========== 5. Cross-Device Progress Sync (Phone <-> iPad <-> Mac) ==========
 function exportProgressPayload() {
   const plan = {};
+  const notes = {};
   chks.forEach(c => {
     if (localStorage.getItem(c.dataset.id) === '1') plan[c.dataset.id] = 1;
+    const nv = (localStorage.getItem(c.dataset.id + '_note') || '').trim();
+    if (nv) notes[c.dataset.id] = nv;
   });
-  const payload = { p: plan, q: qState };
+  const payload = { p: plan, n: notes, q: qState, t: tjState };
   const raw = JSON.stringify(payload);
   return btoa(unescape(encodeURIComponent(raw)));
 }
@@ -1333,12 +2190,23 @@ function applyProgressPayload(code) {
   if (data.p && typeof data.p === 'object') {
     chks.forEach(c => localStorage.removeItem(c.dataset.id));
     Object.keys(data.p).forEach(k => { if (data.p[k]) localStorage.setItem(k, '1'); });
+  }
+  if (data.n && typeof data.n === 'object') {
+    chks.forEach(c => localStorage.removeItem(c.dataset.id + '_note'));
+    Object.keys(data.n).forEach(k => { if (data.n[k]) localStorage.setItem(k + '_note', data.n[k]); });
+  }
+  if ((data.p && typeof data.p === 'object') || (data.n && typeof data.n === 'object')) {
     syncPlanUI();
   }
   if (data.q && typeof data.q === 'object') {
     qState = data.q;
     saveQState();
     renderQuiz();
+  }
+  if (data.t && typeof data.t === 'object') {
+    tjState = data.t;
+    saveTjState();
+    renderTjQuiz();
   }
 }
 function openSyncModal() {
@@ -1378,7 +2246,7 @@ function importSyncCode() {
   if (m) val = decodeURIComponent(m[1]);
   try {
     applyProgressPayload(val);
-    document.getElementById('syncMsg').textContent = '同步成功！22 天打卡与河西 55 题作答记录已更新。';
+    document.getElementById('syncMsg').textContent = '同步成功！21 天打卡与河西 55 题作答记录已更新。';
   } catch (e) {
     document.getElementById('syncMsg').textContent = '同步码格式有误，请重新复制完整的同步码或带进度链接。';
   }
