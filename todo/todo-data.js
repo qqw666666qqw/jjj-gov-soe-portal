@@ -1,9 +1,9 @@
 window.TODO_DATA = {
   meta: {
-    version: "2026-12-07-r10",
-    updatedAt: "2026-12-07 16:36",
+    version: "2026-12-07-r11",
+    updatedAt: "2026-12-07 16:41",
     updatedBy: "assistant",
-    note: "已勾选中国能建·中能建数科（北京朝阳 2 岗已投），更新中国中化（99%待签字提交）、招商局集团（草稿已暂存待扫码签名）与中国资源循环（暂无27届硕士校招）。"
+    note: "已同步勾选中国中化（中化数智·图灵计划管培生 北京）与招商局集团（招商金科·AI产品经理 北京），总进度 17/60。"
   },
   topMatchIds: [
     "caict",
@@ -477,11 +477,11 @@ window.TODO_DATA = {
       extraLinks: [
         { label: "中化校招主页", url: "https://sinochem.hotjob.cn/" }
       ],
-      note: "2026-12-07 简历已补至 99% 并上传最新 PDF，仅剩「承诺声明」手写签字与日期，完成后点「确认信息，去投递」即可（项目下最多投 6 岗）。",
-      assistantDone: false,
-      assistantRev: 1,
-      assistantDate: "",
-      assistantTag: "完整度99%·待签字"
+      note: "中化数智「图灵计划」管培生（数字科技方向，北京）已于 2026-12-07 提交完成（项目下最多可投 6 岗，简历完整度 100% 可直接复用补投）。",
+      assistantDone: true,
+      assistantRev: 2,
+      assistantDate: "2026-12-07",
+      assistantTag: "已投递"
     },
     {
       id: "cmhk",
@@ -497,11 +497,11 @@ window.TODO_DATA = {
       extraLinks: [
         { label: "招商局校招主页", url: "https://cmhk.zhiye.com/custom/xy" }
       ],
-      note: "招商海通 J33553 已停招；招商金科 AI产品经理(J33791) 全表已补齐并暂存（仅需补选民族「汉族」+ 底部手机扫码签名即可提交）。",
-      assistantDone: false,
-      assistantRev: 1,
-      assistantDate: "",
-      assistantTag: "草稿已暂存·待签名"
+      note: "招商金科 AI产品经理(J33791，北京) 已于 2026-12-07 提交完成（招商海通 J33553 已停招；全集团最多可投 15 岗，可按需复用补投）。",
+      assistantDone: true,
+      assistantRev: 2,
+      assistantDate: "2026-12-07",
+      assistantTag: "已投递"
     },
     {
       id: "crrcg",
