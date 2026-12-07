@@ -1,9 +1,9 @@
 window.TODO_DATA = {
   meta: {
-    version: "2026-12-07-r6",
-    updatedAt: "2026-12-07 14:05",
+    version: "2026-12-07-r7",
+    updatedAt: "2026-12-07 15:43",
     updatedBy: "assistant",
-    note: "已补录跨行业 20 家实测在招企业（垂直 B2B SaaS 5 家 + 出海硬件/新能源/车企 15 家），同步新奥草稿待提交与 8 家实测失效/清零状态。"
+    note: "已同步勾选中国联通（联通在线·产品类岗位 北京，12/12 智联简历已补齐），并将联通入口更新为有效官网 zglt.zhaopin.com。"
   },
   topMatchIds: [
     "caict",
@@ -255,16 +255,19 @@ window.TODO_DATA = {
       deadline: "部分 2026-12-31",
       deadlineSort: "2026-12-31",
       fit: "S",
-      channel: "大易 / 国聘",
-      url: "https://chinaunicom.hotjob.cn/",
+      channel: "智联 / 国聘",
+      url: "https://zglt.zhaopin.com/scjobs/index.html",
       extraLinks: [
-        { label: "国聘入口", url: "https://chinaunicom.iguopin.com/" }
+        { label: "国聘联通专区", url: "https://zglt.iguopin.com/job" },
+        { label: "联通数科AI产品经理", url: "https://xiaoyuan.zhaopin.com/job/CC145093010J40890615305?srccode=448002" },
+        { label: "联通数科AI安全PM", url: "https://xiaoyuan.zhaopin.com/job/CC145093010J40890616205?srccode=448002" },
+        { label: "联通视频科技(天津)", url: "https://xiaoyuan.zhaopin.com/job/CC145093010J40890688905?srccode=448002" }
       ],
-      note: "12-06 实测大易域名无法解析、国聘专场已结束；建议关注 2027 年 2-3 月三大运营商春招或联通官方微信公众号。",
-      assistantDone: false,
-      assistantRev: 1,
-      assistantDate: "",
-      assistantTag: "入口暂失效"
+      note: "2026-12-07 已提交「联通在线·产品类岗位（北京）」且智联 12/12 通用简历已完善。普通校招限 2 家×2 岗（还可补联通在线 1 岗 + 另 1 家单位 2 岗，推荐联通数科北京）；另「闪耀新苗」独立额度可再投 2 家×1 岗。",
+      assistantDone: true,
+      assistantRev: 2,
+      assistantDate: "2026-12-07",
+      assistantTag: "已投1岗(可复用补投)"
     },
     {
       id: "smallrig",
