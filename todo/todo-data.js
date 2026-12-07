@@ -1,9 +1,9 @@
 window.TODO_DATA = {
   meta: {
-    version: "2026-12-07-r11",
-    updatedAt: "2026-12-07 16:41",
+    version: "2026-12-07-r12",
+    updatedAt: "2026-12-07 17:21",
     updatedBy: "assistant",
-    note: "已同步勾选中国中化（中化数智·图灵计划管培生 北京）与招商局集团（招商金科·AI产品经理 北京），总进度 17/60。"
+    note: "已同步勾选中国建材集团（中建材信息技术股份有限公司·数据分析师与智能产品经理 北京硕士2岗已投），总进度 18/60。"
   },
   topMatchIds: [
     "caict",
@@ -421,11 +421,11 @@ window.TODO_DATA = {
       fit: "A-",
       channel: "国聘",
       url: "https://cnbmjob.iguopin.com/job-campus",
-      note: "12-06 实测在招（33页），已发现北京海淀「中材锂膜·信息化工程师(JD00185，硕士)」等科技岗，跳过水泥一线岗。",
-      assistantDone: false,
-      assistantRev: 1,
-      assistantDate: "",
-      assistantTag: "实测在招"
+      note: "中建材信息技术股份有限公司「数据分析师（Agent40%+产品文档50%+数据治理10%）」与「智能产品经理」（均为北京·硕士）已于 2026-12-07 通过国聘提交完成（排除了偏桌面运维的中材锂膜信息化岗）。",
+      assistantDone: true,
+      assistantRev: 2,
+      assistantDate: "2026-12-07",
+      assistantTag: "已投递"
     },
     {
       id: "boqu",
