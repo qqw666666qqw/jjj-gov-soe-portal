@@ -534,6 +534,44 @@ mark.hl-aux {
   background: #eaeff5; color: #2a4365; font-weight: 600; padding: 1px 5px; border-radius: 4px;
 }
 
+
+/* Subjective & Essay Dedicated Tab */
+.wr-card {
+  background: #faf8f3; border: 1px solid var(--border); border-radius: 12px;
+  padding: 15px 18px; margin: 12px 0 16px;
+}
+.wr-card.jade-box { background: #f4faf7; border-color: #bfe0d3; border-left: 4px solid var(--jade); }
+.wr-card.gold-box { background: #fffdf5; border-color: #e6d2a4; border-left: 4px solid var(--gold); }
+.wr-card.red-box { background: #fff8f6; border-color: #ecc1b5; border-left: 4px solid var(--accent); }
+.wr-card-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.wr-card-title { font-weight: 700; font-size: 15px; color: var(--ink); }
+.wr-material {
+  background: #fff; border: 1px solid var(--border); border-radius: 10px;
+  padding: 13px 15px; font-size: 14.3px; line-height: 1.8; color: var(--ink);
+}
+.pt-hl { transition: all .2s ease; border-radius: 3px; }
+body.show-pts .pt-hl {
+  background: linear-gradient(180deg, rgba(255,226,138,0.4) 0%, rgba(255,210,88,0.8) 100%);
+  color: #8b200d; font-weight: 700; padding: 1px 4px; border-bottom: 2px solid #d9822b;
+}
+.wr-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 12px 0 18px; }
+@media (max-width: 720px) { .wr-grid-2 { grid-template-columns: 1fr; } }
+.wr-draft-box {
+  width: 100%; min-height: 220px; padding: 12px 14px; border-radius: 10px;
+  border: 1px solid var(--border-strong); background: #fff; color: var(--ink);
+  font-family: var(--sans); font-size: 14.8px; line-height: 1.75; resize: vertical;
+}
+.wr-draft-box:focus { outline: none; border-color: var(--jade); box-shadow: 0 0 0 3px rgba(30,107,82,0.08); }
+.wr-timer-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: 10px 14px; border-radius: 10px; background: var(--surface-soft); border: 1px solid var(--border);
+  margin-bottom: 10px;
+}
+.wr-timer-num { font-family: var(--mono); font-size: 18px; font-weight: 700; color: var(--accent); }
+
 /* Syllabus styles */
 h4.sec-h4 { font-size: 15px; margin: 16px 0 8px; color: var(--jade); font-weight: 700; }
 .example-q {
@@ -599,6 +637,7 @@ details.ans-box p { margin: 8px 0 2px; color: #163d31; }
       <button type="button" class="nav-pill" data-tab="plan" onclick="switchTab('plan')"><span class="pill-dot"></span>21天冲刺与时政</button>
       <button type="button" class="nav-pill" data-tab="quiz" onclick="switchTab('quiz')"><span class="pill-dot"></span>河西55题刷题</button>
       <button type="button" class="nav-pill" data-tab="tjsz" onclick="switchTab('tjsz')"><span class="pill-dot"></span>天津时政专题</button>
+      <button type="button" class="nav-pill" data-tab="writing" onclick="switchTab('writing')"><span class="pill-dot"></span>主观题与作文</button>
       <button type="button" class="nav-pill" data-tab="syllabus" onclick="switchTab('syllabus')"><span class="pill-dot"></span>官方大纲文字版</button>
       <button type="button" class="nav-pill" data-tab="readme" onclick="switchTab('readme')"><span class="pill-dot"></span>资料与刷题入口</button>
     <button type="button" class="nav-pill" onclick="openSyncModal()" title="手机/iPad/电脑互传打卡与错题进度">⇄ 同步进度</button><a class="nav-pill" href="../" title="返回京津冀考公与国央企日历">↗ 投递日历</a>
@@ -618,6 +657,7 @@ details.ans-box p { margin: 8px 0 2px; color: #163d31; }
         <a class="hero-btn main" href="#plan" onclick="switchTab('plan');return false;">进入 21 天冲刺打卡 →</a>
         <a class="hero-btn ghost" href="#quiz" onclick="switchTab('quiz');return false;">河西 55 题（含解析）</a>
         <a class="hero-btn ghost" href="#tjsz" onclick="switchTab('tjsz');return false;">天津时政专题与刷题</a>
+        <a class="hero-btn ghost" href="#writing" onclick="switchTab('writing');return false;">主观题与大作文专区</a>
         <a class="hero-btn ghost" href="https://zxbm.tjtalents.com.cn/wsbm_5t/index.html#/login" target="_blank" rel="noopener">报名系统（准考证/查分）</a>
       </div>
     </div>
@@ -708,6 +748,21 @@ details.ans-box p { margin: 8px 0 2px; color: #163d31; }
   </div>
   <div class="res-foot">
     <a class="btn primary" href="#tjsz" onclick="switchTab('tjsz');return false;">开始刷题</a>
+  </div>
+</div>
+
+
+<div class="res-card featured" data-cat="zh" data-search="综合知识文字综合类 主观题 归纳概括 小公文 采分点 大作文 五段三分式 天津本土素材 河西 计时练笔">
+  <div>
+    <div class="res-top">
+      <span class="badge red">主观写作</span>
+      <span class="res-meta">攻略 + 4大本土素材 + 计时练笔</span>
+    </div>
+    <div class="res-title">《综合知识》主观小题踩点法与大作文专区</div>
+    <p class="res-desc">一站搞定 90 分钟最严配时、主观小题 4 步踩点交互示范、4 类小公文格式、五段三分大作文模板、4 段成品天津/河西本土案例与在线计时练笔框。</p>
+  </div>
+  <div class="res-foot">
+    <a class="btn primary" href="#writing" onclick="switchTab('writing');return false;">进入专区</a>
   </div>
 </div>
 
@@ -1240,7 +1295,7 @@ details.ans-box p { margin: 8px 0 2px; color: #163d31; }
       <div class="tb-head"><span class="tb-title">模块 B · 1.25h｜《综合知识》主观小题①：单一概括 + 小公文亲手落笔</span><span class="tb-meta"></span></div>
       <div class="tb-goal">🎯 <strong>本块目的</strong>：综合知识占 50% 分数，必须在周五前落笔写完首道真题小题，打通“高频原词摘抄 + 分类短小标题”踩点法。</div>
       <ul class="check-list">
-        <li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_w1b_d6_b1_s1"><span><strong>Step 1 [25m] 熟记津派小题踩点铁律与 4 类小公文格式</strong>：精读本页第五部分，记牢通知/倡议书/工作方案/简报格式。</span></label></li>
+        <li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_w1b_d6_b1_s1"><span><strong>Step 1 [25m] 熟记津派小题踩点铁律与 4 类小公文格式</strong>：打开顶部【主观题与作文】第二部分，看一遍“采分点高亮示范”并记牢 4 类小公文格式。</span></label></li>
         <li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_w1b_d6_b1_s2"><span><strong>Step 2 [50m] 亲手在纸上写完 1 道天津真题小题并红笔标漏点</strong>：按最严 20m 限时写完，逐条核对参考答案采分原词。</span></label></li>
       </ul>
     </div>
@@ -1261,7 +1316,7 @@ details.ans-box p { margin: 8px 0 2px; color: #163d31; }
       <div class="tb-head"><span class="tb-title">模块 B · 1.5h｜《综合知识》大作文：首篇 900 字议论文动笔落地</span><span class="tb-meta"></span></div>
       <div class="tb-goal">🎯 <strong>本块目的</strong>：按最严 90 分钟考场节奏（作文 45–50m）亲手写完第 1 篇完整 900 字议论文，套用天津最新本土案例。</div>
       <ul class="check-list">
-        <li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_w1b_d7_b1_s1"><span><strong>Step 1 [30m] 背熟五段三分框架、通用首尾句与 3 个天津本土案例</strong>：天开园+河西数字岛、诚信天津“两书同达”、泰达航母5A/地铁8号线城市更新。</span></label></li>
+        <li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_w1b_d7_b1_s1"><span><strong>Step 1 [30m] 背熟五段三分框架、通用首尾句与 3 个天津本土案例</strong>：直接进顶部【主观题与作文】第三/四部分，熟背五段三分通用句式与 4 段天津/河西成品素材，并可用底部 45m 练笔框计时实战。</span></label></li>
         <li class="task-item"><label><input type="checkbox" class="plan-chk" data-id="kg_w1b_d7_b1_s2"><span><strong>Step 2 [60m] 限时 45–50m 亲手写完 900 字完整大作文</strong>：字迹工整、分论点对仗、结构完整，记下实际耗时与字数。</span></label></li>
       </ul>
     </div>
@@ -1547,6 +1602,179 @@ details.ans-box p { margin: 8px 0 2px; color: #163d31; }
     </div>
   </section>
 
+
+  <!-- TAB 3C: SUBJECTIVE QUESTIONS & ESSAY WORKBENCH -->
+  <section id="panel-writing" class="tab-panel">
+    <div class="doc-layout">
+      <aside class="toc-box">
+        <div class="toc-title">主观题与作文目录</div>
+        <ul class="toc-list">
+          <li><a href="#wr-sec-1">一、考情结构与 90 分钟配时</a></li>
+          <li><a href="#wr-sec-2">二、主观小题：4 步踩点法与真题示范</a></li>
+          <li><a class="sub" href="#wr-sub-gongwen">附：4 类小公文防身格式卡</a></li>
+          <li><a href="#wr-sec-3">三、大作文：五段三分式万能结构</a></li>
+          <li><a class="sub" href="#wr-sub-tpl">万能开头 / 分论点 / 结尾速背</a></li>
+          <li><a href="#wr-sec-4">四、天津 + 河西 4 大成品本土素材库</a></li>
+          <li><a href="#wr-sec-5">五、在线计时练笔框（带字数统计）</a></li>
+          <li><a href="#wr-sec-6">六、速成视频与真题直达清单</a></li>
+        </ul>
+        <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px">
+          <button class="btn no-print" onclick="window.print()">打印 / 导出 PDF</button>
+          <a class="btn no-print" href="#tjsz" onclick="switchTab('tjsz');return false;">→ 去刷天津时政专题</a>
+          <a class="btn no-print" href="#plan" onclick="switchTab('plan');return false;">← 返回每日打卡计划</a>
+        </div>
+      </aside>
+
+      <article class="paper">
+        <div class="page-kicker">《综合知识（文字综合类）》占总分 55–65% · 零基础速成工作台</div>
+        <h1 class="doc-title">主观小题踩点法、大作文结构与天津本土素材库</h1>
+        <div class="doc-meta">专为“完全没写过公考主观题、不知道怎么找采分点、缺本土作文素材”定制 · 内置采分点高亮示范、可一键复制的成品案例段与计时字数练笔框</div>
+
+        <h2 class="sec-h2" id="wr-sec-1">一、考情结构与 90 分钟最严配时铁律</h2>
+        <div class="callout accent"><strong>先破除两个误区</strong>：① 天津《综合知识（文字综合类）》<strong>不是纯作文卷</strong>，而是「客观公基（35–45分）+ 主观小题（20–25分）+ 大作文（35–40分）」；② 按官方原版大纲及 2026-01-24 河西区实战，全卷时长为最严 <strong>90 分钟</strong>（部分批次 120 分钟，以 12-23 准考证为准），平时务必按 <strong>90 分钟能写完</strong> 来练手速！</div>
+        <table class="styled">
+          <tr><th>板块</th><th>参考分值</th><th>90 分钟最严配时</th><th>若给 120 分钟（红利分配）</th><th>得分核心策略</th></tr>
+          <tr><td><strong>1. 客观公基（35–45题）</strong></td><td>35–45 分</td><td><strong>20–22 分钟</strong></td><td>25–30 分钟</td><td>会则秒选、生题 15 秒果断蒙跳，绝不抢占写作时间；目标稳对 30–35 题</td></tr>
+          <tr><td><strong>2. 主观小题（1–2道）</strong></td><td>20–25 分</td><td><strong>20–22 分钟</strong></td><td>30–35 分钟</td><td><strong>重归纳、轻整合</strong>：按材料原词分条摘抄 + 短小标题，宁多写关键词不写空话</td></tr>
+          <tr><td><strong>3. 800–1000字大作文</strong></td><td>35–40 分</td><td><strong>43–45 分钟</strong></td><td>50–55 分钟</td><td><strong>重表达、轻立意</strong>：5m 定标题与三对仗分论点 + 38m 套框架+本土案例写满 900 字</td></tr>
+          <tr><td><strong>收尾检查</strong></td><td>防硬伤</td><td><strong>3 分钟</strong></td><td>5 分钟</td><td>查答题卡填涂、作文标题与字数红线（必须超过 800 字刻度线！）</td></tr>
+        </table>
+
+        <h2 class="sec-h2" id="wr-sec-2">二、主观小题（80% 考单一归纳概括）：4 步机械踩点法</h2>
+        <div class="wr-card jade-box">
+          <div class="wr-card-head"><span class="wr-card-title">阅卷真相：阅卷老师每份卷只看 10–15 秒，只扫“核心关键词”按点给分！</span></div>
+          <ol class="clean-list" style="margin:0">
+            <li><strong>第一步｜看题干定对象（5 秒）</strong>：明确题目只问什么——问“<strong>做法/措施</strong>”就只抓主语干了什么具体动作；问“<strong>问题/原因</strong>”就只抓负面词与痛点；问“<strong>成效/意义</strong>”就只抓正面结果。背景介绍和铺垫废话一眼略过。</li>
+            <li><strong>第二步｜逐段划核心动宾原词</strong>：拿笔在材料里专划<strong>动词+名词短语</strong>（如“搭建数据平台”“推行免申即享”“健全信用修复机制”“实行网格化管理”），<strong>果断去掉</strong>具体人名、琐碎故事、大段数字举例。</li>
+            <li><strong>第三步｜同类合并分成 3–5 条</strong>：把划出来的零散原词，按“<strong>制度机制 / 技术赋能 / 服务保障 / 协同共治 / 宣传引导</strong>”归类合并，每条只放同一类动作，避免前后重复。</li>
+            <li><strong>第四步｜标准高分书写格式（前置短小标题 + 高密度原词）</strong>：每条严格写成 <code>一、6–10字前置短小标题。核心原词1、原词2、原词3。</code> 在字数上限（如 250 字）内尽量多塞不同维度的材料原词，<strong>多写对的关键词不扣分，漏点必扣分！</strong></li>
+          </ol>
+        </div>
+
+        <div class="wr-card gold-box">
+          <div class="wr-card-head">
+            <span class="wr-card-title">🔍 交互示范：看懂“材料长段 → 怎么抠采分点 → 满分 180 字答法”</span>
+            <button type="button" class="btn primary no-print" id="btnTogglePts" onclick="toggleDemoPts()">高亮标出材料采分点 + 看满分答法</button>
+          </div>
+          <p style="margin:0 0 8px;font-size:13.8px"><strong>【模拟真题】</strong>请根据下方材料，概括 T 市在优化法治化营商环境与信用服务方面的具体做法。（15 分，要求：全面准确、条理清晰，不超过 200 字）</p>
+          <div class="wr-material" id="wrDemoMat">
+            近年来，T 市市场监管与发改部门持续深化涉企服务改革。针对小微企业反映的“开具无违法证明跑断腿”痛点，该市依托全市“1+16+N”信用信息平台，<span class="pt-hl">推行以专项信用报告代替有无违法违规证明</span>，
+            企业在线一键下载即可通用。同时，为解决行政处罚后企业融资受限难题，打通部门数据壁垒，<span class="pt-hl">实现行政处罚信用修复“唯一入口、全程网办”</span>，
+            并在下达处罚时同步送达信用修复告知书，<span class="pt-hl">落实“两书同达”机制</span>。在日常监管上，该市<span class="pt-hl">更新行政执法免罚清单，依法实施“首违不罚、轻微免罚”</span>，
+            并<span class="pt-hl">开展“人工智能+登记”试点</span>压缩审批时限。针对民营与科创小微企业融资难，升级融资信用服务平台，<span class="pt-hl">推进“银税互动”</span>，
+            并<span class="pt-hl">实施小微企业首笔信用普惠贷款风险补偿政策</span>，
+            让守信企业真正享受到金融红利。
+          </div>
+          <div id="wrDemoAns" style="display:none;margin-top:12px;padding:12px 14px;background:#fff;border:1px solid #b7dccf;border-radius:10px;font-size:14px;line-height:1.75">
+            <div style="font-weight:700;color:var(--jade);margin-bottom:6px">✅ 满分踩点参考答法（共 165 字，踩中全部 7 个核心原词，按 4 维度分类）：</div>
+            <p style="margin:0 0 4px"><strong>一、创新信用证明服务。</strong>依托全市信用信息平台，推行以专项信用报告代替有无违法违规证明，实现企业在线一键下载通用。</p>
+            <p style="margin:0 0 4px"><strong>二、畅通信用修复渠道。</strong>打通数据壁垒，实现行政处罚信用修复“唯一入口、全程网办”，落实处罚与修复告知“两书同达”。</p>
+            <p style="margin:0 0 4px"><strong>三、推行柔性数智监管。</strong>更新执法免罚清单，实施“首违不罚、轻微免罚”；开展“人工智能+登记”试点，压缩审批时限。</p>
+            <p style="margin:0"><strong>四、强化信用金融赋能。</strong>升级融资信用服务平台，推进“银税互动”，实施小微企业首笔信用普惠贷款风险补偿政策。</p>
+          </div>
+        </div>
+
+        <h3 class="sec-h3" id="wr-sub-gongwen">附：4 类高频小公文防身格式卡（偶考但绝不能丢 3–4 分格式分）</h3>
+        <div class="wr-grid-2">
+          <div class="wr-card" style="margin:0">
+            <div class="wr-card-title" style="margin-bottom:6px">1. 通知 / 工作方案（最常考）</div>
+            <p style="margin:0;font-size:13.5px;line-height:1.65"><strong>标题（居中）</strong>：<code>关于 + 事由 + 的通知/工作方案</code><br><strong>主送（顶格+冒号）</strong>：<code>各街道办事处，区政府各委、办、局：</code><br><strong>正文三段</strong>：① 背景目的（“为深入贯彻……现将有关事项通知如下：”）；② 核心举措（用 <code>一、</code> 分条列小标题，要点全从材料摘抄）；③ 结尾要求（“请各单位高度重视，抓好落实。”）<br><strong>落款（右对齐）</strong>：发文机关 + 阿拉伯数字日期（<code>2026年12月26日</code>）</p>
+          </div>
+          <div class="wr-card" style="margin:0">
+            <div class="wr-card-title" style="margin-bottom:6px">2. 倡议书 / 公开信 &amp; 3. 工作简报</div>
+            <p style="margin:0;font-size:13.5px;line-height:1.65"><strong>倡议书</strong>：居中写《关于……的倡议书》→ 顶格写称谓（<code>广大市民朋友们：</code>）→ 正文（① 背景与意义；② 分条发出具体行动倡议；③ 呼吁号召“让我们携手同行……”）→ 右对齐落款+日期。<br><strong>工作简报/情况汇报</strong>：通常只写居中标题 + 正文（基本情况 → 主要做法与成效 → 存在问题与下步打算），无需主送和落款（除非题干要求）。</p>
+          </div>
+        </div>
+
+        <h2 class="sec-h2" id="wr-sec-3">三、800–1000 字大作文：五段三分式万能结构（45 分钟保稳 30+）</h2>
+        <div class="wr-card red-box">
+          <div class="wr-card-title" style="margin-bottom:6px">审题立意 3 步防跑题（只花 3 分钟，天津题立意通常极直白）</div>
+          <ol class="clean-list" style="margin:0;font-size:14px">
+            <li><strong>先看作文题干本身</strong>：划出题干里的核心主题词（如“实干担当”“数智赋能”“诚信建设”“基层治理”“城市温度”），这就是你的总论点主角，<strong>必须出现在标题、开头末句、结尾里</strong>！</li>
+            <li><strong>回看全部材料首尾段</strong>：提炼出 <strong>3 个互相不重叠的支撑角度</strong>（优先从材料里直接抽 3 个高频词；若材料较散，直接套用下面万能三维度：<strong>制度/协同引领 + 创新/数智驱动 + 民生/实干兜底</strong>）。</li>
+            <li><strong>字数与卷面硬红线</strong>：必须写到 <strong>850–950 字</strong>（越过 800 字红线 3–5 行最安全），分 5 段，卷面工整不涂黑疙瘩，标题和每段首句一定要漂亮！</li>
+          </ol>
+        </div>
+
+        <h3 class="sec-h3" id="wr-sub-tpl">五段精准字数分配 + 考前必背通用句式（直接套用！）</h3>
+        <table class="styled">
+          <tr><th>段落</th><th>目标字数</th><th>4 句成段公式 / 直接可背万能句式</th></tr>
+          <tr><td><strong>标题</strong></td><td>12–18 字</td><td>对仗式最优，直接把主题词放进去：<br>• 《以数智赋能提质效 以实干担当谱新篇》<br>• 《厚植诚信治理沃土 激扬高质量发展动能》<br>• 《既要发展“含新量” 更要民生“暖温度”》</td></tr>
+          <tr><td><strong>第 1 段<br>引论开头</strong></td><td><strong>120–140 字</strong></td><td><strong>【万能背诵模板】</strong><br>“<em>治国有常，利民为本。当前正值‘十五五’规划开局起步的关键节点，推动城市高质量发展与治理现代化对 <strong>[主题词]</strong> 提出了更高要求。给定材料中 <strong>[1句概括材料做法或痛点]</strong>，深刻启示我们：唯有坚持 <strong>[分论点1]</strong>、强化 <strong>[分论点2]</strong>、筑牢 <strong>[分论点3]</strong>，方能让 <strong>[主题词]</strong> 落地生根、行稳致远。</em>”</td></tr>
+          <tr><td><strong>第 2、3、4 段<br>三个分论点</strong></td><td><strong>每段 200 字</strong><br>（共 600 字）</td><td><strong>每段严格 4 句话，绝不凑字废话：</strong><br>① <strong>对仗段首句</strong>（如：<code>[主题词]，重在制度引领，以协同机制筑牢根基。</code> / <code>贵在创新驱动，以数智赋能激发活力。</code> / <code>落在民生为本，以实干担当彰显温度。</code>）<br>② <strong>2 句道理论证</strong>（阐释为什么重要，或反面假设“倘若缺乏……就会陷入……”）<br>③ <strong>事例论证</strong>（1 句简引给定材料事例 + <strong>1 句下方天津/河西本土成品案例</strong>！）<br>④ <strong>1 句回扣</strong>（“由此可见，唯有……才能……”）</td></tr>
+          <tr><td><strong>第 5 段<br>总结升华</strong></td><td><strong>110–130 字</strong></td><td><strong>【万能背诵模板】</strong><br>“<em>道阻且长，行则将至；行而不辍，未来可期。站在‘十五五’新起点，<strong>[主题词]</strong> 绝非一日之功，需要久久为功的定力与善作善成的担当。唯有将 <strong>[分论点1]</strong> 落到实处、把 <strong>[分论点2]</strong> 推向纵深、让 <strong>[分论点3]</strong> 惠及于民，方能不断提升发展含‘新’量与含‘绿’量，为全面建设社会主义现代化大都市写下厚重答卷。</em>”</td></tr>
+        </table>
+
+        <h2 class="sec-h2" id="wr-sec-4">四、天津 + 河西 4 大成品本土素材库（考场直接塞进分论点！）</h2>
+        <div class="callout jade no-print" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <span>下面 4 段已按 <strong>80–110 字“即拿即用”论证段</strong> 写好，覆盖 90% 的天津文字综合大作文题。点每张卡片右上角可直接复制，也可点右侧按钮遮盖关键词背诵。</span>
+          <button type="button" class="btn primary" id="wrMaskBtn" onclick="toggleMaskMode()">开启关键词遮盖背诵</button>
+        </div>
+
+        <div class="wr-card jade-box">
+          <div class="wr-card-head">
+            <span class="wr-card-title">素材 ①｜科技创新、产业焕新与新质生产力（最万金油！）</span>
+            <button type="button" class="btn no-print" onclick="copyWrCase('wrCase1', this)">复制本段素材</button>
+          </div>
+          <p id="wrCase1" style="margin:0;font-size:14.2px;line-height:1.75">放眼津沽大地，创新动能正加速奔涌。天津深入落实<strong class="mem-key">“北京研发、天津转化”</strong>协同机制，高标准建设<strong class="mem-key">天开高教科创园</strong>，以发明专利审批缩至<strong class="mem-key">3个月</strong>、职务成果转化分成不低于<strong class="mem-key">75%</strong>等硬核政策，集聚科技型企业超<strong class="mem-key">4500家</strong>；河西区更抢抓数据要素风口，建成<strong class="mem-key">天津数字岛</strong>与<strong class="mem-key">北方大数据交易中心河西分中心</strong>，联动<strong class="mem-key">2026世界智能产业博览会</strong>，生动诠释了以科技创新引领产业焕新、提升发展“含新量”与“含科量”的实践路径。</p>
+        </div>
+
+        <div class="wr-card gold-box">
+          <div class="wr-card-head">
+            <span class="wr-card-title">素材 ②｜法治营商环境与“诚信天津”建设（河西信用岗直击！）</span>
+            <button type="button" class="btn no-print" onclick="copyWrCase('wrCase2', this)">复制本段素材</button>
+          </div>
+          <p id="wrCase2" style="margin:0;font-size:14.2px;line-height:1.75">营商环境是发展的“软实力”，信用建设是治理的“压舱石”。天津纵深推进<strong class="mem-key">“诚信天津”</strong>建设，依托<strong class="mem-key">“1+16+N”</strong>信用信息架构，推行<strong class="mem-key">专项信用报告代替有无违法违规证明</strong>，实现行政处罚信用修复<strong class="mem-key">“唯一入口、全程网办”</strong>与<strong class="mem-key">“两书同达”</strong>；同时依法落实<strong class="mem-key">“首违不罚、轻微免罚”</strong>，深化<strong class="mem-key">“银税互动”</strong>发放信用贷款近<strong class="mem-key">3500亿元</strong>，以制度善治为市场主体卸包袱、增信心，彰显了“法治是最好的营商环境”。</p>
+        </div>
+
+        <div class="wr-card">
+          <div class="wr-card-head">
+            <span class="wr-card-title">素材 ③｜民生服务温度、城市更新与基层治理现代化</span>
+            <button type="button" class="btn no-print" onclick="copyWrCase('wrCase3', this)">复制本段素材</button>
+          </div>
+          <p id="wrCase3" style="margin:0;font-size:14.2px;line-height:1.75">城市治理的精度，最终要落脚到群众满意的温度。天津坚持人民城市理念，一方面借力数字政务擦亮<strong class="mem-key">“津心办”</strong>服务品牌，在2026年推动<strong class="mem-key">高龄津贴“免申即享”</strong>于重阳节前自动发放到位，让数据多跑路、老人少跑腿；另一方面以<strong class="mem-key">“三新”“三量”</strong>统筹城市更新，开放<strong class="mem-key">五大道公园与85个口袋公园</strong>，开通采用全自动无人驾驶、贯通河西的<strong class="mem-key">地铁8号线</strong>，把一件件民心工程办成了群众家门口看得见、摸得着的幸福感。</p>
+        </div>
+
+        <div class="wr-card red-box">
+          <div class="wr-card-head">
+            <span class="wr-card-title">素材 ④｜高水平对外开放、文化传承与绿色生态发展</span>
+            <button type="button" class="btn no-print" onclick="copyWrCase('wrCase4', this)">复制本段素材</button>
+          </div>
+          <p id="wrCase4" style="margin:0;font-size:14.2px;line-height:1.75">向海图强拓开放，绿水青山润文脉。天津以圆满承办<strong class="mem-key">2025上合组织天津峰会</strong>并实体运行<strong class="mem-key">四大合作平台</strong>为契机，加速推进<strong class="mem-key">港产城融合</strong>，天津港集装箱吞吐量突破<strong class="mem-key">2400万标准箱</strong>并打造智慧<strong class="mem-key">“数智港”</strong>；在生态文旅上，坚持<strong class="mem-key">引滦入津三期</strong>跨省生态补偿，施行<strong class="mem-key">《历史文化名城保护条例》</strong>串起四大文化带，2026年12月<strong class="mem-key">泰达航母主题公园</strong>新晋国家5A级景区，绘就了开放活力、文化底蕴与生态“含绿量”交相辉映的现代化大都市画卷。</p>
+        </div>
+
+        <h2 class="sec-h2" id="wr-sec-5">五、在线计时练笔框（带精确字数统计 · 自动保存 · 一键发 AI 批改）</h2>
+        <div class="wr-timer-bar no-print">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <span class="wr-timer-num" id="wrTimerDisp">45:00</span>
+            <button type="button" class="btn" onclick="setWrTimer(20)">小题 20m</button>
+            <button type="button" class="btn" onclick="setWrTimer(45)">作文 45m</button>
+            <button type="button" class="btn primary" id="wrTimerStartBtn" onclick="toggleWrTimer()">开始计时</button>
+            <button type="button" class="btn" onclick="resetWrTimer()">重置</button>
+          </div>
+          <div class="quiz-stats">
+            <span class="badge slate" id="wrCharCount">当前字数：0 字</span>
+            <span class="badge gold" id="wrCharHint">小题目标 200–300 字 ｜ 作文目标 850–950 字</span>
+          </div>
+        </div>
+        <textarea id="wrDraftArea" class="wr-draft-box" placeholder="在这里练习列出主观小题分条要点（250字），或者直接敲出大作文标题 + 五段提纲/完整900字正文（实时自动保存在本地浏览器）…" oninput="onWrDraftInput()"></textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px" class="no-print">
+          <button type="button" class="btn jade" id="wrCopyAiBtn" onclick="copyWrDraftForAI()">📋 一键复制发给 AI 逐段批改打分</button>
+          <button type="button" class="btn" onclick="insertEssaySkeleton()">插入「五段三分式」空白提纲</button>
+          <button type="button" class="btn" onclick="clearWrDraft()">清空草稿</button>
+        </div>
+
+        <h2 class="sec-h2" id="wr-sec-6">六、配套速成视频与真题实战入口（只看干货，绝不听长课）</h2>
+        <ul class="clean-list">
+          <li><strong>B 站免费速成（总共不超 1 小时）</strong>：① 搜 <code>事业单位 申论 归纳概括 找采分点</code>（看 1 个 20 分钟示范课，重点看老师怎么在材料里划动词短语）；② 搜 <code>事业单位 综合知识 大作文 五段三分</code>（看 1 个 30 分钟结构课，只学怎么从材料抽 3 个分论点）。</li>
+          <li><strong>手机粉笔 App 实操入口</strong>：底部「题库」→ 顶部切换考试为 <strong>「事业单位」→「天津」</strong> → 进入 <strong>「综合知识（文字综合类）」</strong> 或 <strong>「综合应用能力/写作」</strong> 历年真题，专找 2021—2025 年天津卷的主观小题与大作文动笔练。</li>
+          <li><strong>本地已下载真题参考</strong>：打开 <code>历年真题/2024-03-30_天津市联考_综合应用能力A类真题.docx</code>（含 4 道完整材料小题与参考采分点答案，适合练第 1 题“归纳概括”）。</li>
+          <li><strong>实操验收底线（20 天冲刺够用不贪多）</strong>：第 1 周（Day 6–7）亲手写完 <strong>1 道小题 + 1 篇 900 字大作文</strong>；第 2 周写完 <strong>2 道小题 + 2 篇大作文</strong>；第 3 周背熟 2 套高频主题提纲，稳拿主观题 <strong>45–48 / 60 分</strong>！</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
   <!-- TAB 4: OFFICIAL SYLLABUS -->
   <section id="panel-syllabus" class="tab-panel">
     <div class="doc-layout">
@@ -1616,7 +1844,7 @@ details.ans-box p { margin: 8px 0 2px; color: #163d31; }
 
 <script>
 // ========== 1. Unified SPA Tab Switching ==========
-const VALID_TABS = ['home', 'plan', 'quiz', 'tjsz', 'syllabus', 'readme'];
+const VALID_TABS = ['home', 'plan', 'quiz', 'tjsz', 'writing', 'syllabus', 'readme'];
 function switchTab(tabId, skipHash) {
   if (!VALID_TABS.includes(tabId)) tabId = 'home';
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
@@ -1636,7 +1864,7 @@ function syncTabFromHash() {
   const h = (location.hash || '#home').replace('#', '');
   if (VALID_TABS.includes(h)) {
     switchTab(h, true);
-  } else if (h.startsWith('plan-') || h.startsWith('syl-')) {
+  } else if (h.startsWith('plan-') || h.startsWith('syl-') || h.startsWith('wr-')) {
     // Internal anchor inside plan or syllabus: keep current tab if target exists there
     const el = document.getElementById(h);
     if (el) {
@@ -1657,7 +1885,7 @@ window.addEventListener('hashchange', syncTabFromHash);
 document.addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
   const idx = parseInt(e.key, 10);
-  if (idx >= 1 && idx <= 6 && !e.metaKey && !e.ctrlKey && !e.altKey) {
+  if (idx >= 1 && idx <= 7 && !e.metaKey && !e.ctrlKey && !e.altKey) {
     switchTab(VALID_TABS[idx - 1]);
   }
 });
@@ -2387,6 +2615,154 @@ function jumpToTjQ(num) {
 
 // Initial render
 renderTjStudy();
+
+
+// ========== 4C. Subjective Questions & Essay Workbench ==========
+const WR_DRAFT_KEY = 'kg_writing_draft_v1';
+let wrTimerTotal = 45 * 60;
+let wrTimerLeft = 45 * 60;
+let wrTimerId = null;
+
+function toggleDemoPts() {
+  const on = document.body.classList.toggle('show-pts');
+  const ans = document.getElementById('wrDemoAns');
+  const btn = document.getElementById('btnTogglePts');
+  if (ans) ans.style.display = on ? 'block' : 'none';
+  if (btn) btn.textContent = on ? '隐藏采分点与参考答法' : '高亮标出材料采分点 + 看满分答法';
+}
+
+function copyWrCase(id, btn) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const txt = el.textContent.trim();
+  const done = () => {
+    const old = btn.textContent;
+    btn.textContent = '已复制 ✓';
+    setTimeout(() => { btn.textContent = old; }, 1600);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(done).catch(() => prompt('请复制素材：', txt));
+  } else {
+    prompt('请复制素材：', txt);
+  }
+}
+
+function formatWrTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+function renderWrTimer() {
+  const el = document.getElementById('wrTimerDisp');
+  if (el) el.textContent = formatWrTime(wrTimerLeft);
+}
+function setWrTimer(mins) {
+  if (wrTimerId) { clearInterval(wrTimerId); wrTimerId = null; }
+  wrTimerTotal = mins * 60;
+  wrTimerLeft = wrTimerTotal;
+  const b = document.getElementById('wrTimerStartBtn');
+  if (b) b.textContent = '开始计时';
+  renderWrTimer();
+}
+function toggleWrTimer() {
+  const b = document.getElementById('wrTimerStartBtn');
+  if (wrTimerId) {
+    clearInterval(wrTimerId);
+    wrTimerId = null;
+    if (b) b.textContent = '继续计时';
+    return;
+  }
+  if (wrTimerLeft <= 0) wrTimerLeft = wrTimerTotal;
+  if (b) b.textContent = '暂停计时';
+  wrTimerId = setInterval(() => {
+    wrTimerLeft = Math.max(0, wrTimerLeft - 1);
+    renderWrTimer();
+    if (wrTimerLeft === 0) {
+      clearInterval(wrTimerId);
+      wrTimerId = null;
+      if (b) b.textContent = '时间到！重新开始';
+      alert('计时结束！请立刻核对字数与结构，模拟考场停笔。');
+    }
+  }, 1000);
+}
+function resetWrTimer() {
+  if (wrTimerId) { clearInterval(wrTimerId); wrTimerId = null; }
+  wrTimerLeft = wrTimerTotal;
+  const b = document.getElementById('wrTimerStartBtn');
+  if (b) b.textContent = '开始计时';
+  renderWrTimer();
+}
+
+function updateWrCharCount(val) {
+  const clean = (val || '').replace(/\s+/g, '');
+  const n = clean.length;
+  const cEl = document.getElementById('wrCharCount');
+  const hEl = document.getElementById('wrCharHint');
+  if (cEl) cEl.textContent = `当前字数：${n} 字`;
+  if (hEl) {
+    if (n >= 850 && n <= 1020) {
+      hEl.className = 'badge jade';
+      hEl.textContent = '大作文达标黄金区间 ✓（850–1000 字）';
+    } else if (n >= 180 && n <= 320) {
+      hEl.className = 'badge jade';
+      hEl.textContent = '主观小题达标区间 ✓（200–300 字）';
+    } else if (n > 320 && n < 800) {
+      hEl.className = 'badge red';
+      hEl.textContent = `距大作文 800 字红线还差 ${800 - n} 字`;
+    } else {
+      hEl.className = 'badge gold';
+      hEl.textContent = '小题目标 200–300 字 ｜ 作文目标 850–950 字';
+    }
+  }
+}
+function onWrDraftInput() {
+  const ta = document.getElementById('wrDraftArea');
+  if (!ta) return;
+  localStorage.setItem(WR_DRAFT_KEY, ta.value);
+  updateWrCharCount(ta.value);
+}
+function initWrDraft() {
+  const ta = document.getElementById('wrDraftArea');
+  if (!ta) return;
+  const saved = localStorage.getItem(WR_DRAFT_KEY) || '';
+  ta.value = saved;
+  updateWrCharCount(saved);
+}
+function insertEssaySkeleton() {
+  const ta = document.getElementById('wrDraftArea');
+  if (!ta) return;
+  if (ta.value.trim() && !confirm('当前草稿框已有内容，是否在末尾追加“五段三分式”空白提纲？')) return;
+  const skel = `【标题】：以______提质效 以______谱新篇\n\n【第一段·引论（约130字）】：\n治国有常，利民为本。当前正值“十五五”开局新阶段……给定材料反映……启示我们唯有统筹推进[分论点1]、[分论点2]、[分论点3]，方能行稳致远。\n\n【第二段·分论点一：制度/协同（约200字）】：\n[主题词]，重在制度引领，以协同机制筑牢根基。……（引材料 + 天津本土案例）……\n\n【第三段·分论点二：创新/数智（约200字）】：\n[主题词]，贵在创新驱动，以数智赋能激发活力。……（引材料 + 天津本土案例）……\n\n【第四段·分论点三：民生/实干（约200字）】：\n[主题词]，落在民生为本，以实干担当彰显温度。……（引材料 + 天津本土案例）……\n\n【第五段·结论（约120字）】：\n道阻且长，行则将至。站在“十五五”新起点……为全面建设社会主义现代化大都市写下厚重答卷。`;
+  ta.value = ta.value.trim() ? (ta.value.trim() + '\n\n' + skel) : skel;
+  onWrDraftInput();
+}
+function clearWrDraft() {
+  if (!confirm('确认清空当前练笔草稿吗？')) return;
+  const ta = document.getElementById('wrDraftArea');
+  if (!ta) return;
+  ta.value = '';
+  localStorage.removeItem(WR_DRAFT_KEY);
+  updateWrCharCount('');
+}
+function copyWrDraftForAI() {
+  const ta = document.getElementById('wrDraftArea');
+  if (!ta || !ta.value.trim()) return alert('草稿框还是空的，请先写完小题或大作文再复制。');
+  const cleanLen = ta.value.replace(/\s+/g, '').length;
+  const payload = `【请按天津事业单位《综合知识（文字综合类）》阅卷标准帮我逐段批改并打分，指出漏掉的采分点或结构/表达优化建议】\n当前字数：${cleanLen} 字\n\n` + ta.value.trim();
+  const btn = document.getElementById('wrCopyAiBtn');
+  const done = () => {
+    if (!btn) return;
+    const old = btn.textContent;
+    btn.textContent = '已复制，直接粘给 AI 即可 ✓';
+    setTimeout(() => { btn.textContent = old; }, 2000);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(payload).then(done).catch(() => prompt('请复制下方内容发给 AI：', payload));
+  } else {
+    prompt('请复制下方内容发给 AI：', payload);
+  }
+}
+initWrDraft();
 
 // ========== 5. Cross-Device Progress Sync (Phone <-> iPad <-> Mac) ==========
 function exportProgressPayload() {
