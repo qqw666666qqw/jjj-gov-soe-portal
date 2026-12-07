@@ -1,9 +1,9 @@
 window.TODO_DATA = {
   meta: {
-    version: "2026-12-06-r5",
-    updatedAt: "2026-12-06 17:38",
+    version: "2026-12-07-r6",
+    updatedAt: "2026-12-07 14:05",
     updatedBy: "assistant",
-    note: "已同步勾选中国电子 CEC（北京 4/4 满额投完：中资信创 AI for Data + 中电数创多模态 Agent & 产品经理 + 电子六所产品经理）。"
+    note: "已补录跨行业 20 家实测在招企业（垂直 B2B SaaS 5 家 + 出海硬件/新能源/车企 15 家），同步新奥草稿待提交与 8 家实测失效/清零状态。"
   },
   topMatchIds: [
     "caict",
@@ -13,21 +13,24 @@ window.TODO_DATA = {
     "gwamcc",
     "leqee",
     "bankoftianjin",
-    "nsfocus",
-    "szrcb",
     "sse",
-    "szse",
-    "chinaunicom"
+    "servyou",
+    "beisen",
+    "esign",
+    "yonyou",
+    "dji",
+    "nio",
+    "xiaopeng",
+    "lixiang",
+    "enn",
+    "sinochem",
+    "cmhk"
   ],
   rollingIds: [
     "wondershare",
     "kylinos",
     "cec",
-    "chinaunicom",
-    "szrcb",
     "smallrig",
-    "trunk",
-    "nsfocus",
     "chery",
     "casic-207",
     "enn",
@@ -38,7 +41,27 @@ window.TODO_DATA = {
     "boqu",
     "byd",
     "schneider",
-    "cetc-auto"
+    "cetc-auto",
+    "servyou",
+    "beisen",
+    "esign",
+    "kingdee",
+    "yonyou",
+    "dji",
+    "nio",
+    "xiaopeng",
+    "lixiang",
+    "bambulab",
+    "ecoflow",
+    "sungrow",
+    "dahua",
+    "catl",
+    "trinasolar",
+    "roborock",
+    "shokz",
+    "sany",
+    "transsion",
+    "sunwoda"
   ],
   items: [
     // ===== P0 最高优先 =====
@@ -53,11 +76,11 @@ window.TODO_DATA = {
       fit: "S",
       channel: "官方网申",
       url: "https://job.szse.cn/",
-      note: "综合岗 12-06 截止，信息技术人员 12-20 截止。官方唯一入口，勿进已失效的 szse.zhiye.com。",
+      note: "12-06 实测 job.szse.cn 域名无法解析（DNS 报错）；如需确认可从深交所主站 szse.cn 底部「人才招聘」尝试。",
       assistantDone: false,
       assistantRev: 1,
       assistantDate: "",
-      assistantTag: "待投递"
+      assistantTag: "入口暂失效"
     },
     {
       id: "sse",
@@ -70,11 +93,11 @@ window.TODO_DATA = {
       fit: "S",
       channel: "官方网申",
       url: "https://www.sse.com.cn/aboutus/recruitment/",
-      note: "11-27 新开，从官网“人才招聘”进入（勿进已失效的 sse.zhiye.com）。",
+      note: "11-27 新开，12-18 截止；自动化浏览器返回 403，请用本人常规浏览器/手机打开官网「人才招聘」投递。",
       assistantDone: false,
       assistantRev: 1,
       assistantDate: "",
-      assistantTag: "待投递"
+      assistantTag: "需普通浏览器投"
     },
     {
       id: "caict",
@@ -87,11 +110,11 @@ window.TODO_DATA = {
       fit: "S",
       channel: "官网",
       url: "https://zhaopin.caict.ac.cn/",
-      note: "工学/管理学均可，可参与北京落户；官网偶发 IP 防护，受阻时换网或稍后重试。",
+      note: "工学/管理学均可，可参与北京落户；官网 WAF 会拦截自动化浏览器，请用本人常规浏览器或手机流量访问投递。",
       assistantDone: false,
       assistantRev: 1,
       assistantDate: "",
-      assistantTag: "待投递"
+      assistantTag: "需普通浏览器投"
     },
     {
       id: "gwamcc",
@@ -124,11 +147,11 @@ window.TODO_DATA = {
       fit: "A+",
       channel: "智联微信扫码",
       url: "https://bankoftianjin.zhaopin.com/post/index.html",
-      note: "明确优先数据分析、数据库开发、AI与深度学习背景；投前留意学信网报告有效期。",
+      note: "网申已填 11/14 块绿标并保存草稿；待补齐本科《学历电子注册备案表》与《学位在线验证报告》后即可提交。",
       assistantDone: false,
       assistantRev: 1,
       assistantDate: "",
-      assistantTag: "待投递"
+      assistantTag: "草稿11/14·待补件"
     },
     {
       id: "wondershare",
@@ -200,11 +223,11 @@ window.TODO_DATA = {
       fit: "S",
       channel: "官网",
       url: "https://job.4001961200.com/",
-      note: "银行信息技术 AI 智能体与知识库高匹配岗。",
+      note: "12-06 实测 job.4001961200.com 域名无法解析，如需投递可从微信搜索「深圳农商银行招聘」公众号核对入口。",
       assistantDone: false,
       assistantRev: 1,
       assistantDate: "",
-      assistantTag: "待投递"
+      assistantTag: "入口暂失效"
     },
     {
       id: "cec",
@@ -237,11 +260,11 @@ window.TODO_DATA = {
       extraLinks: [
         { label: "国聘入口", url: "https://chinaunicom.iguopin.com/" }
       ],
-      note: "优先搜天津「联通视频科技」及集团在京 AI/数据岗。",
+      note: "12-06 实测大易域名无法解析、国聘专场已结束；建议关注 2027 年 2-3 月三大运营商春招或联通官方微信公众号。",
       assistantDone: false,
       assistantRev: 1,
       assistantDate: "",
-      assistantTag: "待投递"
+      assistantTag: "入口暂失效"
     },
     {
       id: "smallrig",
@@ -271,11 +294,11 @@ window.TODO_DATA = {
       fit: "A+",
       channel: "Moka",
       url: "https://app.mokahr.com/campus-recruitment/trunk/147551",
-      note: "天津自动驾驶独角兽，京津两地有岗。",
+      note: "12-06 实测 Moka 链接返回 HTTP 错误，如需投递建议在 BOSS/公众号搜主线科技最新校招入口。",
       assistantDone: false,
       assistantRev: 1,
       assistantDate: "",
-      assistantTag: "待投递"
+      assistantTag: "入口暂失效"
     },
     {
       id: "nsfocus",
@@ -288,11 +311,11 @@ window.TODO_DATA = {
       fit: "A+",
       channel: "北森",
       url: "https://nsfocus.zhiye.com/campus",
-      note: "京津两地有岗，契合驻国家网安中心经历。",
+      note: "12-06 实测 nsfocus.zhiye.com/campus 返回 404，建议留意绿盟招聘公众号或春招补录。",
       assistantDone: false,
       assistantRev: 1,
       assistantDate: "",
-      assistantTag: "待投递"
+      assistantTag: "入口404"
     },
     {
       id: "chery",
@@ -361,11 +384,11 @@ window.TODO_DATA = {
       fit: "A",
       channel: "官网",
       url: "https://campus.cecep.cn",
-      note: "双碳/ESG 央企龙头，中共党员与学生干部优先。",
+      note: "12-06 实测 campus.cecep.cn 域名无法解析，如需投递请在国聘网搜「中国节能环保」核对新入口。",
       assistantDone: false,
       assistantRev: 1,
       assistantDate: "",
-      assistantTag: "待投递"
+      assistantTag: "入口暂失效"
     },
     {
       id: "tjny",
@@ -378,11 +401,11 @@ window.TODO_DATA = {
       fit: "A",
       channel: "国聘",
       url: "https://tjny.iguopin.com/",
-      note: "天津市属骨干国企，国聘简历可直接投。",
+      note: "12-06 实测专场域名自动跳回国聘主页（专场或已下线），可在国聘搜索框搜「天津能源」确认剩余岗位。",
       assistantDone: false,
       assistantRev: 1,
       assistantDate: "",
-      assistantTag: "待投递"
+      assistantTag: "专场已跳转"
     },
     {
       id: "cnbm",
@@ -395,11 +418,11 @@ window.TODO_DATA = {
       fit: "A-",
       channel: "国聘",
       url: "https://cnbmjob.iguopin.com/job-campus",
-      note: "只投下属科技院所数智化岗位，跳过传统水泥一线岗。",
+      note: "12-06 实测在招（33页），已发现北京海淀「中材锂膜·信息化工程师(JD00185，硕士)」等科技岗，跳过水泥一线岗。",
       assistantDone: false,
       assistantRev: 1,
       assistantDate: "",
-      assistantTag: "待投递"
+      assistantTag: "实测在招"
     },
     {
       id: "boqu",
@@ -424,18 +447,18 @@ window.TODO_DATA = {
       id: "enn",
       priority: "P3",
       company: "新奥集团",
-      role: "AI应用/Agent / 数据产品经理 / 数智化管培生",
+      role: "新奥新智·AI产品经理（J19026，限投1岗）",
       city: "廊坊 / 京津",
       deadline: "滚动",
       deadlineSort: "2027-01-31",
       fit: "A",
       channel: "北森",
       url: "https://enn.zhiye.com/campus",
-      note: "京津冀通勤便利，数智化与 Agent 投入度高。",
+      note: "AI产品经理(J19026) 全表已补齐（含本科专业修正、获奖清理）并暂存成功；复核后点「预览并提交」即完成。",
       assistantDone: false,
       assistantRev: 1,
       assistantDate: "",
-      assistantTag: "待投递"
+      assistantTag: "草稿已暂存·待提交"
     },
     {
       id: "sinochem",
@@ -451,17 +474,17 @@ window.TODO_DATA = {
       extraLinks: [
         { label: "中化校招主页", url: "https://sinochem.hotjob.cn/" }
       ],
-      note: "直达图灵计划数字科技管培生。",
+      note: "12-06 实测热招！要求硕士及以上，计算机/AI 优先，明确写有互联网/中台产品实习经验更优。",
       assistantDone: false,
       assistantRev: 1,
       assistantDate: "",
-      assistantTag: "待投递"
+      assistantTag: "实测热招"
     },
     {
       id: "cmhk",
       priority: "P3",
       company: "招商局集团（招商海通）",
-      role: "招商海通数字化岗（J33553）/ 集团科技数智岗",
+      role: "招商海通·数字化业务岗（J33553）/ 招商金科·AI产品经理（J33791）",
       city: "北京",
       deadline: "招满即止",
       deadlineSort: "2027-01-31",
@@ -469,13 +492,14 @@ window.TODO_DATA = {
       channel: "北森",
       url: "https://cmhk.zhiye.com/custom/xq?hideAll=true&jc=2&ClassificationTwo=%E6%8B%9B%E5%95%86%E6%B5%B7%E9%80%9A&jobAdId=b1ab7de6-bb0d-47aa-9922-76a24213f337",
       extraLinks: [
+        { label: "招商金科AI产品(J33791)", url: "https://cmhk.zhiye.com/custom/xq?hideAll=true&jc=2&ClassificationTwo=%E6%8B%9B%E5%95%86%E9%87%91%E6%8E%A7&jobAdId=63f8f9cd-8676-4df9-8569-0b8b18a0cecf" },
         { label: "招商局校招主页", url: "https://cmhk.zhiye.com/custom/xy" }
       ],
-      note: "直达在京数字化岗 J33553。",
+      note: "12-06 实测在招！主推北京招商海通数字化业务岗 J33553（AI/计算机优先）；招商金科 J33791 正文偏 Java+LLM 可作备选。",
       assistantDone: false,
       assistantRev: 1,
       assistantDate: "",
-      assistantTag: "待投递"
+      assistantTag: "实测在招"
     },
     {
       id: "crrcg",
@@ -522,28 +546,28 @@ window.TODO_DATA = {
       fit: "A",
       channel: "北森",
       url: "https://picc.zhiye.com/xiaoyuan",
-      note: "总部已截，重点筛选子公司及人保健康。",
+      note: "12-06 实测官网科技类岗位已显示「0个在招岗位」，建议春招补录时再复查子公司入口。",
       assistantDone: false,
       assistantRev: 1,
       assistantDate: "",
-      assistantTag: "待投递"
+      assistantTag: "科技类已清零"
     },
     {
       id: "byd",
-      priority: "P3",
+      priority: "HARD",
       company: "比亚迪",
-      role: "运营分析 / 数字化与软件 / 数据类",
-      city: "深圳 / 上海等",
-      deadline: "12 月滚动",
-      deadlineSort: "2027-02-28",
+      role: "运营分析专员 / 计划专员 / 数字化与软件 / 数据类（372岗，运营类61岗）",
+      city: "深圳 / 合肥 / 西安 / 上海等",
+      deadline: "12 月滚动更新",
+      deadlineSort: "2027-01-25",
       fit: "A",
       channel: "官网",
       url: "https://job.byd.com/portal/pc/#/school/home",
-      note: "12 月滚动补录。",
+      note: "12-04 实测 27 届 372 岗在招（运营类 61 岗），从首页点「应届生-立即投递」进入。",
       assistantDone: false,
       assistantRev: 1,
       assistantDate: "",
-      assistantTag: "待投递"
+      assistantTag: "实测在招"
     },
     {
       id: "schneider",
@@ -601,13 +625,443 @@ window.TODO_DATA = {
         { label: "国电投", url: "https://spic2027.iguopin.com/" },
         { label: "中铁建", url: "https://crcc.iguopin.com/" },
         { label: "中交", url: "https://zhaopin.ccccltd.cn/" },
-        { label: "中电建", url: "https://powerchina.iguopin.com/" }
+        { label: "中电建", url: "https://powerchina.iguopin.com/" },
+        { label: "飒智智能", url: "https://www.sagebot.cn/" },
+        { label: "工业富联", url: "https://fii.zhiye.com/campus" },
+        { label: "华勤技术", url: "https://huaqin.zhiye.com/campus" },
+        { label: "学而思", url: "https://campus.100tal.com/" }
       ],
       note: "中铁北京局持续至 2027-04-15；另含天津私企备选（飒智智能、工业富联、华勤技术、学而思）。",
       assistantDone: false,
       assistantRev: 1,
       assistantDate: "",
       assistantTag: "长周期兜底"
+    },
+
+    // ===== SAAS 垂直 B2B SaaS（实测在招，高匹配） =====
+    {
+      id: "beisen",
+      priority: "SAAS",
+      company: "北森云计算",
+      role: "AI产品市场经理 / 客开产品经理 / 软件交付经理(AI陪练) / 客户成功 / 服务管培生",
+      city: "北京 / 天津 / 上海 / 深圳 / 杭州",
+      deadline: "滚动（32岗持续更新）",
+      deadlineSort: "2027-01-10",
+      fit: "S",
+      channel: "北森",
+      url: "https://beisen.zhiye.com/campus/detail?jobAdId=a5095efe-0c3e-4301-b178-675de5680431",
+      extraLinks: [
+        { label: "客开PM-北京", url: "https://beisen.zhiye.com/campus/detail?jobAdId=c7333db7-f7f2-487c-a44b-2957ce219fae" },
+        { label: "AI陪练交付-北京", url: "https://beisen.zhiye.com/campus/detail?jobAdId=0543f2f6-c22c-4ad1-ad83-101f279ecbe0" },
+        { label: "客户成功-北京", url: "https://beisen.zhiye.com/campus/detail?jobAdId=033d7f1e-2987-458b-8c25-fdb126b5331d" },
+        { label: "服务管培生(含津)", url: "https://beisen.zhiye.com/campus/detail?jobAdId=c1bdf60c-4a0b-44ac-b275-95314cee053c" }
+      ],
+      note: "京津就近优先！HR SaaS 龙头，北森自家系统微信扫码即可快速投递，覆盖北京 AI 产品/交付及天津服务管培生。",
+      assistantDone: false,
+      assistantRev: 1,
+      assistantDate: "",
+      assistantTag: "实测在招"
+    },
+    {
+      id: "yonyou",
+      priority: "SAAS",
+      company: "用友网络",
+      role: "AI原生财务产品/应用架构师-27届 / 产品经理(B端)-27届 / 售前解决方案管培生",
+      city: "北京 / 江苏",
+      deadline: "滚动（8岗在招）",
+      deadlineSort: "2027-01-10",
+      fit: "S",
+      channel: "大易官网",
+      url: "https://career.yonyou.com/SU67ac41886202cc7916ae3029/pb/school.html",
+      note: "北京就近首选！直投「AI原生财务产品/应用架构师（北京）」和「产品经理（B端）（北京）」，契合 AI 产品与 B 端落地经历。",
+      assistantDone: false,
+      assistantRev: 1,
+      assistantDate: "",
+      assistantTag: "实测在招"
+    },
+    {
+      id: "servyou",
+      priority: "SAAS",
+      company: "税友股份（亿企赢）",
+      role: "AI产品经理(技术/统一/业务/toG) / 业务研究岗 / AI Agent算法 / 知识库RAG算法",
+      city: "杭州",
+      deadline: "滚动（19岗多标急招）",
+      deadlineSort: "2027-01-12",
+      fit: "S",
+      channel: "Moka",
+      url: "https://campus.servyou.com.cn/campus-recruitment/servyou/102033#/job/3ecfc1ac-1ce8-4c8b-b657-314bb4b6ed87",
+      extraLinks: [
+        { label: "AI产品统一投递", url: "https://campus.servyou.com.cn/campus-recruitment/servyou/102033#/job/8b891822-e3a7-42c1-80ca-87b69bb0abef" },
+        { label: "业务研究岗", url: "https://campus.servyou.com.cn/campus-recruitment/servyou/102033#/job/ef1afa65-6fb5-45a4-8012-6e087a8fab51" },
+        { label: "Agent算法岗", url: "https://campus.servyou.com.cn/campus-recruitment/servyou/102033#/job/203328ba-bbe3-4d3f-a953-6f213c2b4f61" }
+      ],
+      note: "财税 SaaS 龙头，多岗标“急”，直接衔接 AI 产品、Agent/RAG 与 toG/B 端驻场经验。",
+      assistantDone: false,
+      assistantRev: 1,
+      assistantDate: "",
+      assistantTag: "实测急招"
+    },
+    {
+      id: "esign",
+      priority: "SAAS",
+      company: "e签宝",
+      role: "Agent产品经理(J10438) / SaaS产品经理(J10442) / AI算法产品经理-合同智能(J10443)",
+      city: "杭州",
+      deadline: "滚动（7岗全27届）",
+      deadlineSort: "2027-01-12",
+      fit: "S",
+      channel: "北森",
+      url: "https://esign.zhiye.com/campus/detail?jobAdId=012d8f19-cd6e-494a-aea3-1dff39093a1f",
+      extraLinks: [
+        { label: "SaaS产品经理", url: "https://esign.zhiye.com/campus/detail?jobAdId=b4cc05b5-061c-4266-bfda-704b9c166d23" },
+        { label: "AI算法PM-合同智能", url: "https://esign.zhiye.com/campus/detail?jobAdId=05dd4823-37e8-4884-8a63-ccbca958af56" }
+      ],
+      note: "北森微信扫码快投；优先投这三个岗（另一岗「法律科技方向 J10444」偏法律实务背景可跳过）。",
+      assistantDone: false,
+      assistantRev: 1,
+      assistantDate: "",
+      assistantTag: "实测在招"
+    },
+    {
+      id: "kingdee",
+      priority: "SAAS",
+      company: "金蝶国际",
+      role: "管培生-产品经理(数据云/管报分析) / 管培生-AI产品经理(合并报表) / 实施顾问",
+      city: "深圳 / 上海",
+      deadline: "滚动（216岗在招）",
+      deadlineSort: "2027-01-15",
+      fit: "A+",
+      channel: "Moka",
+      url: "https://app.mokahr.com/campus-recruitment/kingdeehr/166565#/job/8aef2683-44da-4910-bb94-48a59eb85b0e",
+      extraLinks: [
+        { label: "AI产品-合并报表", url: "https://app.mokahr.com/campus-recruitment/kingdeehr/166565#/job/ed283693-6ccd-4a0e-9b94-bbf4779e69be" },
+        { label: "产品-管报分析", url: "https://app.mokahr.com/campus-recruitment/kingdeehr/166565#/job/2787c59d-6325-4ae4-9412-d119175bf9a0" },
+        { label: "管培生-实施顾问", url: "https://app.mokahr.com/campus-recruitment/kingdeehr/166565#/job/80b7c37c-5f2b-4569-ad31-8912b2892cb1" }
+      ],
+      note: "ERP/企业级 SaaS 龙头，重点投数据云产品经理与合并报表 AI 产品经理。",
+      assistantDone: false,
+      assistantRev: 1,
+      assistantDate: "",
+      assistantTag: "实测在招"
+    },
+
+    // ===== HARD 出海硬件 / 新能源 / 智能汽车（实测在招） =====
+    {
+      id: "dji",
+      priority: "HARD",
+      company: "大疆创新",
+      role: "数据闭环与自动标注算法(北京/沪/深) / 数字化产品经理 / AI产品质量 / 产品运营与售前",
+      city: "北京 / 上海 / 深圳",
+      deadline: "滚动（142岗在招）",
+      deadlineSort: "2027-01-12",
+      fit: "S",
+      channel: "Moka",
+      url: "https://apply.careers.dji.com/campus-recruitment/dji/143359#/job/69a60f41-ea0f-4132-9488-26d52ad8519e",
+      extraLinks: [
+        { label: "数字化PM-深圳", url: "https://apply.careers.dji.com/campus-recruitment/dji/143359#/job/04d856cc-b918-4fd1-bc21-a569e6324cfa" },
+        { label: "AI产品质量-深圳", url: "https://apply.careers.dji.com/campus-recruitment/dji/143359#/job/2cf432b9-3a14-4c42-9670-ddce269e0b09" },
+        { label: "产品运营-深圳", url: "https://apply.careers.dji.com/campus-recruitment/dji/143359#/job/88fa1088-a72e-46e8-80d2-ecd0bb38075f" },
+        { label: "售前解决方案-深圳", url: "https://apply.careers.dji.com/campus-recruitment/dji/143359#/job/0fcc87ca-5042-4f3a-a827-9027253d43da" }
+      ],
+      note: "北京直投「数据闭环与自动标注算法」高度命中字节数据质检与归因经历；深圳数字化 PM / AI 质量岗同步推荐。",
+      assistantDone: false,
+      assistantRev: 1,
+      assistantDate: "",
+      assistantTag: "实测在招"
+    },
+    {
+      id: "lixiang",
+      priority: "HARD",
+      company: "理想汽车",
+      role: "高级AI战略管理专员(北京) / 具身智能产业规划(北京) / 产品与数据分析正式岗",
+      city: "北京 / 上海 / 常州",
+      deadline: "滚动（669个正式岗）",
+      deadlineSort: "2027-01-12",
+      fit: "S",
+      channel: "官网",
+      url: "https://www.lixiang.com/employ/campus/list.html?fromJob=1",
+      note: "北京总部大盘！进入列表页先勾选「招聘类型=正式」，重点筛北京 AI 战略、产品与数据分析类岗位。",
+      assistantDone: false,
+      assistantRev: 1,
+      assistantDate: "",
+      assistantTag: "实测在招"
+    },
+    {
+      id: "nio",
+      priority: "HARD",
+      company: "蔚来 NIO",
+      role: "AI产品经理(AI平台) / 座舱语音体验PM / 用户研究体系搭建 / 数字化产品与指标运营",
+      city: "上海 / 北京 / 合肥",
+      deadline: "滚动（586个正式岗）",
+      deadlineSort: "2027-01-14",
+      fit: "S",
+      channel: "飞书招聘",
+      url: "https://nio.jobs.feishu.cn/campus/position/7673027258018564390/detail",
+      extraLinks: [
+        { label: "用户研究体系", url: "https://nio.jobs.feishu.cn/campus/position/7711282078461282569/detail" },
+        { label: "数字化产品运营", url: "https://nio.jobs.feishu.cn/campus/position/7707568917389510955/detail" },
+        { label: "体系与指标运营", url: "https://nio.jobs.feishu.cn/campus/position/7703872255453563179/detail" },
+        { label: "座舱语音PM", url: "https://nio.jobs.feishu.cn/campus/position/7711280899077687593/detail" }
+      ],
+      note: "飞书招聘系统填写流畅，首推「AI产品经理（AI平台）」和数字化产品/指标运营岗。",
+      assistantDone: false,
+      assistantRev: 1,
+      assistantDate: "",
+      assistantTag: "实测在招"
+    },
+    {
+      id: "xiaopeng",
+      priority: "HARD",
+      company: "小鹏汽车",
+      role: "AI产品经理(驾舱一体Agent / AI创新产品) / 商业产品规划 / 机器人生态运营",
+      city: "广州 / 北京 / 上海",
+      deadline: "滚动（27届探索者计划）",
+      deadlineSort: "2027-01-14",
+      fit: "S",
+      channel: "飞书招聘",
+      url: "https://xiaopeng.jobs.feishu.cn/campus/position/7658239728123201843/detail",
+      extraLinks: [
+        { label: "AI创新产品PM", url: "https://xiaopeng.jobs.feishu.cn/campus/position/7658239728123545907/detail" },
+        { label: "商业产品规划", url: "https://xiaopeng.jobs.feishu.cn/campus/position/7660363275717495046/detail" },
+        { label: "机器人生态运营", url: "https://xiaopeng.jobs.feishu.cn/campus/position/7660404016157280522/detail" },
+        { label: "海外渠道数字化", url: "https://xiaopeng.jobs.feishu.cn/campus/position/7715260059631274278/detail" }
+      ],
+      note: "飞书招聘，主推「AI产品经理（驾舱一体Agent方向）」与「AI创新产品方向」。",
+      assistantDone: false,
+      assistantRev: 1,
+      assistantDate: "",
+      assistantTag: "实测在招"
+    },
+    {
+      id: "bambulab",
+      priority: "HARD",
+      company: "拓竹科技 Bambu Lab",
+      role: "MakerWorld全球运营培训生 / 产品营销 / 跨境物流管培生 / 海外电商运营",
+      city: "深圳 / 上海 / 北京",
+      deadline: "滚动（165岗在招）",
+      deadlineSort: "2027-01-16",
+      fit: "A+",
+      channel: "飞书招聘",
+      url: "https://bambulab.jobs.feishu.cn/campus/position/7670442765041649956/detail",
+      extraLinks: [
+        { label: "海外产品营销", url: "https://bambulab.jobs.feishu.cn/campus/position/7670524540493777193/detail" },
+        { label: "跨境物流管培生", url: "https://bambulab.jobs.feishu.cn/campus/position/7670860424262650154/detail" },
+        { label: "海外电商运营", url: "https://bambulab.jobs.feishu.cn/campus/position/7670145233875323174/detail" }
+      ],
+      note: "高速增长出海硬件独角兽（消费级 3D 打印龙头），飞书招聘快投。",
+      assistantDone: false,
+      assistantRev: 1,
+      assistantDate: "",
+      assistantTag: "实测在招"
+    },
+    {
+      id: "ecoflow",
+      priority: "HARD",
+      company: "正浩创新 EcoFlow",
+      role: "IT产品经理(供应链) / AI应用开发工程师 / 解决方案销售工程师(售前)",
+      city: "深圳",
+      deadline: "滚动（70岗在招）",
+      deadlineSort: "2027-01-16",
+      fit: "A+",
+      channel: "飞书招聘",
+      url: "https://jobs.ecoflow.com/602892/position/7677579909572724998/detail",
+      extraLinks: [
+        { label: "IT产品-供应链", url: "https://jobs.ecoflow.com/602892/position/7677583162369132826/detail" },
+        { label: "售前解决方案", url: "https://jobs.ecoflow.com/602892/position/7678712885561035044/detail" }
+      ],
+      note: "移动储能出海龙头，AI 应用开发与供应链 IT 产品经理均匹配。",
+      assistantDone: false,
+      assistantRev: 1,
+      assistantDate: "",
+      assistantTag: "实测在招"
+    },
+    {
+      id: "sungrow",
+      priority: "HARD",
+      company: "阳光电源",
+      role: "算法工程师-大数据(上海) / 大客户解决方案(南京) / 战略运营与供应链运营(合肥)",
+      city: "上海 / 南京 / 合肥 / 深圳",
+      deadline: "滚动（180岗在招）",
+      deadlineSort: "2027-01-18",
+      fit: "A+",
+      channel: "Moka",
+      url: "https://app.mokahr.com/campus-recruitment/sungrow/94416#/job/3a48822c-1567-4e10-a04f-154b0e13aa0d",
+      extraLinks: [
+        { label: "解决方案-南京", url: "https://app.mokahr.com/campus-recruitment/sungrow/94416#/job/ae11a0f3-d47a-41d6-994b-c57f7e79e9ab" },
+        { label: "战略运营-合肥", url: "https://app.mokahr.com/campus-recruitment/sungrow/94416#/job/e810d50e-39e2-4d6b-8f7a-ac553894c411" },
+        { label: "供应链运营-合肥", url: "https://app.mokahr.com/campus-recruitment/sungrow/94416#/job/7e641095-a03d-4516-bf9f-274c468863fe" }
+      ],
+      note: "光伏逆变器与储能龙头，上海大数据算法与南京大客户解决方案优先。",
+      assistantDone: false,
+      assistantRev: 1,
+      assistantDate: "",
+      assistantTag: "实测在招"
+    },
+    {
+      id: "dahua",
+      priority: "HARD",
+      company: "大华股份",
+      role: "2027届AI交付工程师 / 2027届方案交付代表 / 2027届运营专员(总部)",
+      city: "杭州 / 全国",
+      deadline: "滚动（127岗在招）",
+      deadlineSort: "2027-01-18",
+      fit: "A+",
+      channel: "北森",
+      url: "https://dahua1.zhiye.com/campus/detail?jobAdId=ab575805-1661-47f0-8e75-ecc0f3e4b760",
+      extraLinks: [
+        { label: "方案交付代表", url: "https://dahua1.zhiye.com/campus/detail?jobAdId=b14dfd22-25ed-4912-84d0-bd4155f36be7" },
+        { label: "总部运营专员", url: "https://dahua1.zhiye.com/campus/detail?jobAdId=721ddb9b-561a-43f6-b8ed-50a7a2a5faf2" }
+      ],
+      note: "北森微信扫码快投；「AI交付工程师」直接衔接讯飞驻国家网安中心 AI 部署交付经历。",
+      assistantDone: false,
+      assistantRev: 1,
+      assistantDate: "",
+      assistantTag: "实测在招"
+    },
+    {
+      id: "catl",
+      priority: "HARD",
+      company: "宁德时代",
+      role: "储能电力交易产品工程师 / 数据研究工程师(AI算法) / BMS产品工程师",
+      city: "宁德 / 上海 / 北京 / 南京",
+      deadline: "滚动（3次志愿机会）",
+      deadlineSort: "2027-01-20",
+      fit: "A",
+      channel: "Moka",
+      url: "https://app.mokahr.com/campus-recruitment/catlhr/148948#/job/7c72683d-f7c9-48b4-a043-1fc1087e4739",
+      extraLinks: [
+        { label: "储能电力交易产品", url: "https://app.mokahr.com/campus-recruitment/catlhr/148948#/job/ced10b99-5342-48a5-91e3-a32d8dff2755" },
+        { label: "全部校招岗位", url: "https://app.mokahr.com/campus-recruitment/catlhr/148948#/jobs" }
+      ],
+      note: "2027 届全球校招持续开放，含 AI 算法数据研究与储能电力交易产品方向。",
+      assistantDone: false,
+      assistantRev: 1,
+      assistantDate: "",
+      assistantTag: "实测在招"
+    },
+    {
+      id: "trinasolar",
+      priority: "HARD",
+      company: "天合光能",
+      role: "数据应用解决方案 / AI算法(大模型研发) / 储能产品管理管培生 / 综合能源方案",
+      city: "常州 / 北京",
+      deadline: "滚动（40岗在招）",
+      deadlineSort: "2027-01-22",
+      fit: "A",
+      channel: "Moka",
+      url: "https://app.mokahr.com/campus-recruitment/trinasolar/126157#/job/7debf9d7-1ed6-493d-a068-0d88a32cc385",
+      extraLinks: [
+        { label: "AI大模型算法", url: "https://app.mokahr.com/campus-recruitment/trinasolar/126157#/job/e1e27849-e806-453d-a05e-2ad2cfb3afba" },
+        { label: "储能产品管培生", url: "https://app.mokahr.com/campus-recruitment/trinasolar/126157#/job/9cd273e2-4ed1-4c87-977f-4041b6126a3e" }
+      ],
+      note: "重点关注数据应用解决方案与储能产品管理管培生。",
+      assistantDone: false,
+      assistantRev: 1,
+      assistantDate: "",
+      assistantTag: "实测在招"
+    },
+    {
+      id: "sany",
+      priority: "HARD",
+      company: "三一集团",
+      role: "海外产品解决方案工程师（北京）及 110 个 27 届校招岗",
+      city: "北京 / 上海 / 长沙",
+      deadline: "滚动（110岗在招）",
+      deadlineSort: "2027-01-22",
+      fit: "A",
+      channel: "北森",
+      url: "https://sanycampus.zhiye.com/campus/detail?jobAdId=0e221fad-e41f-45b4-b112-370ae8bd6853",
+      extraLinks: [
+        { label: "三一校招列表", url: "https://sanycampus.zhiye.com/campus/jobs" }
+      ],
+      note: "北京就近在招，北森微信扫码快投。",
+      assistantDone: false,
+      assistantRev: 1,
+      assistantDate: "",
+      assistantTag: "实测在招"
+    },
+    {
+      id: "shokz",
+      priority: "HARD",
+      company: "韶音科技",
+      role: "27届正式批-商业管培生 / 战略级管培生 / 电商与用户运营管培生",
+      city: "深圳 / 武汉 / 香港",
+      deadline: "滚动（146岗在招）",
+      deadlineSort: "2027-01-24",
+      fit: "A",
+      channel: "Moka",
+      url: "https://app.mokahr.com/campus_apply/aftershokzhr/36940#/job/978ed6af-6208-467a-bc0c-a6740559cfa2",
+      extraLinks: [
+        { label: "战略级管培生", url: "https://app.mokahr.com/campus_apply/aftershokzhr/36940#/job/b175e4d9-3ca4-49f7-b2b1-836cc5c15b9c" },
+        { label: "电商运营管培", url: "https://app.mokahr.com/campus_apply/aftershokzhr/36940#/job/40adf0fc-f56c-4b09-8e7a-cb93886862f6" }
+      ],
+      note: "声学出海硬件龙头，27 届正式批管培与运营通道开放中。",
+      assistantDone: false,
+      assistantRev: 1,
+      assistantDate: "",
+      assistantTag: "实测在招"
+    },
+    {
+      id: "roborock",
+      priority: "HARD",
+      company: "石头科技",
+      role: "数据标注工程师(北京) / 海外销售运营岗(北美/拉美，深圳)",
+      city: "北京 / 深圳 / 苏州",
+      deadline: "滚动（41岗在招）",
+      deadlineSort: "2027-01-26",
+      fit: "A-",
+      channel: "北森",
+      url: "https://roborock.zhiye.com/campus/jobs",
+      extraLinks: [
+        { label: "海外销售运营-北美", url: "https://roborock.zhiye.com/campus/detail?jobAdId=9c7f0bb1-cccf-4944-af38-5de5667ebf0c" }
+      ],
+      note: "多数岗偏嵌入式/SLAM，进列表页重点筛选北京数据类或深圳运营类非硬件岗。",
+      assistantDone: false,
+      assistantRev: 1,
+      assistantDate: "",
+      assistantTag: "实测在招"
+    },
+    {
+      id: "transsion",
+      priority: "HARD",
+      company: "传音控股",
+      role: "软件应用研发工程师(AI方向) / 用户体验测试工程师(用户研究方向)",
+      city: "深圳 / 重庆 / 上海",
+      deadline: "滚动（158岗在招）",
+      deadlineSort: "2027-01-26",
+      fit: "A-",
+      channel: "北森",
+      url: "https://transsion.zhiye.com/campus/detail?jobAdId=1852f6bf-3b78-4dc9-a3c9-68b21e241993",
+      extraLinks: [
+        { label: "用研体验岗", url: "https://transsion.zhiye.com/campus/detail?jobAdId=b7a70b58-c3ca-4155-875b-cdcc15c1f492" },
+        { label: "传音校招列表", url: "https://transsion.zhiye.com/campus/jobs" }
+      ],
+      note: "出海消费电子大盘，北森微信扫码快投。",
+      assistantDone: false,
+      assistantRev: 1,
+      assistantDate: "",
+      assistantTag: "实测在招"
+    },
+    {
+      id: "sunwoda",
+      priority: "HARD",
+      company: "欣旺达",
+      role: "解决方案工程师(能源服务) / 电力交易工程师(策略设计)",
+      city: "深圳 / 北京",
+      deadline: "滚动",
+      deadlineSort: "2027-01-26",
+      fit: "A-",
+      channel: "北森",
+      url: "https://sunwodacampus.zhiye.com/campus/detail?jobAdId=2c86cfd6-93a1-4431-838f-590343e892fc",
+      extraLinks: [
+        { label: "电力交易策略", url: "https://sunwodacampus.zhiye.com/campus/detail?jobAdId=1808393f-78dc-4759-a7a1-9a2336503e56" },
+        { label: "欣旺达校招列表", url: "https://sunwodacampus.zhiye.com/campus/jobs" }
+      ],
+      note: "新能源锂电大厂，北森系统快投。",
+      assistantDone: false,
+      assistantRev: 1,
+      assistantDate: "",
+      assistantTag: "实测在招"
     },
 
     // ===== EXAM 考公/选调/事业编 =====
@@ -815,6 +1269,12 @@ window.TODO_DATA = {
   excludedCompanies: [
     { name: "北京国新发展投资管理有限公司", reason: "仅社招 ED/D/VP，无应届校招岗" },
     { name: "中央办公厅所属事业单位 / 北京电子科技学院", reason: "9 岗均卡博士 / 京户 / 03·08·14 专业代码" },
-    { name: "雄安高新区建设发展有限公司", reason: "IT 岗为社招，校招仅卫星硬件与商业岗" }
+    { name: "雄安高新区建设发展有限公司", reason: "IT 岗为社招，校招仅卫星硬件与商业岗" },
+    { name: "影石 Insta360", reason: "27 届全职秋招已于 10 月底截止，官网现仅剩日常实习" },
+    { name: "追觅科技", reason: "27 届秋招基本收尾，官网仅剩 3 个尾盘岗" },
+    { name: "远景能源", reason: "当前仅挂 26 届及往届补招，27 届暂未开放" },
+    { name: "安克创新", reason: "国内 27 届非硬件正式岗已极少，多为海外站点与实习" },
+    { name: "空中云汇 Airwallex", reason: "以全英文社招/全球 Graduate 为主，与不接受纯外语面试冲突" },
+    { name: "汇川技术 / 海康威视 / 绿联及中小垂直 SaaS/硬件厂商", reason: "暂无免登录 27 届公开非研发列表，建议 2027 年 2-3 月春招季集中复查" }
   ]
 };

@@ -493,6 +493,8 @@
     .b-p2 { background: var(--cobalt-soft); color: var(--cobalt); }
     .b-p3 { background: #efede8; color: #545f6e; }
     .b-exam { background: #ede9f8; color: #52369c; }
+    .b-saas { background: #e3f5f1; color: #0f6b5c; }
+    .b-hard { background: #fff0e5; color: #b54c0d; }
 
     .b-fit {
       font-family: var(--font-mono);
@@ -810,6 +812,8 @@
             <option value="P1" selected>P1 招满即止抢投</option>
             <option value="P2">P2 12月中下旬</option>
             <option value="P3">P3 滚动及长周期</option>
+            <option value="SAAS">垂直 B2B SaaS</option>
+            <option value="HARD">出海硬件 / 新能源 / 车企</option>
             <option value="EXAM">考公 / 选调 / 事业编</option>
           </select>
         </div>
@@ -857,7 +861,7 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="./todo-data.js?v=20261206r5"></script>
+  <script src="./todo-data.js?v=20261207r6"></script>
   <script>
     (function () {
       const STORAGE_KEY = "jjj_2027_todo_state_v1";
@@ -870,10 +874,12 @@
         P1: { label: "P1 抢投滚动", desc: "招满即止 × S/A+级主力", badgeClass: "b-p1" },
         P2: { label: "P2 12月中下旬", desc: "明确截止日 × 国央企/互联网", badgeClass: "b-p2" },
         P3: { label: "P3 长周期补漏", desc: "滚动及2027上半年兜底", badgeClass: "b-p3" },
+        SAAS: { label: "垂直 B2B SaaS", desc: "实测在招 × AI产品/Agent/B端交付高匹配", badgeClass: "b-saas" },
+        HARD: { label: "出海硬件 / 新能源 / 车企", desc: "实测在招 × AI/数据策略/运营/供应链", badgeClass: "b-hard" },
         EXAM: { label: "考公 / 选调 / 事业编", desc: "考试与公告节点跟踪", badgeClass: "b-exam" }
       };
 
-      const PRIORITY_ORDER = ["P0", "P1", "P2", "P3", "EXAM"];
+      const PRIORITY_ORDER = ["P0", "P1", "SAAS", "HARD", "P2", "P3", "EXAM"];
       const CITY_FILTERS = ["全部城市", "北京", "天津", "深圳", "上海", "杭州", "河北"];
 
       let state = loadState();
