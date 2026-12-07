@@ -1,9 +1,9 @@
 window.TODO_DATA = {
   meta: {
-    version: "2026-12-07-r9",
-    updatedAt: "2026-12-07 16:03",
+    version: "2026-12-07-r10",
+    updatedAt: "2026-12-07 16:36",
     updatedBy: "assistant",
-    note: "已同步更新中国联通（共已投 3 岗/2 家单位：联通在线·产品类北京 + 联通数科·AI产品经理 & AI安全产品经理北京）。"
+    note: "已勾选中国能建·中能建数科（北京朝阳 2 岗已投），更新中国中化（99%待签字提交）、招商局集团（草稿已暂存待扫码签名）与中国资源循环（暂无27届硕士校招）。"
   },
   topMatchIds: [
     "caict",
@@ -477,32 +477,31 @@ window.TODO_DATA = {
       extraLinks: [
         { label: "中化校招主页", url: "https://sinochem.hotjob.cn/" }
       ],
-      note: "12-06 实测热招！要求硕士及以上，计算机/AI 优先，明确写有互联网/中台产品实习经验更优。",
+      note: "2026-12-07 简历已补至 99% 并上传最新 PDF，仅剩「承诺声明」手写签字与日期，完成后点「确认信息，去投递」即可（项目下最多投 6 岗）。",
       assistantDone: false,
       assistantRev: 1,
       assistantDate: "",
-      assistantTag: "实测热招"
+      assistantTag: "完整度99%·待签字"
     },
     {
       id: "cmhk",
       priority: "P3",
       company: "招商局集团（招商海通）",
-      role: "招商海通·数字化业务岗（J33553）/ 招商金科·AI产品经理（J33791）",
+      role: "招商金科·AI产品经理（J33791，北京，限投15岗）",
       city: "北京",
       deadline: "招满即止",
       deadlineSort: "2027-01-31",
       fit: "A",
       channel: "北森",
-      url: "https://cmhk.zhiye.com/custom/xq?hideAll=true&jc=2&ClassificationTwo=%E6%8B%9B%E5%95%86%E6%B5%B7%E9%80%9A&jobAdId=b1ab7de6-bb0d-47aa-9922-76a24213f337",
+      url: "https://cmhk.zhiye.com/custom/xq?hideAll=true&jc=2&ClassificationTwo=%E6%8B%9B%E5%95%86%E9%87%91%E6%8E%A7&jobAdId=63f8f9cd-8676-4df9-8569-0b8b18a0cecf",
       extraLinks: [
-        { label: "招商金科AI产品(J33791)", url: "https://cmhk.zhiye.com/custom/xq?hideAll=true&jc=2&ClassificationTwo=%E6%8B%9B%E5%95%86%E9%87%91%E6%8E%A7&jobAdId=63f8f9cd-8676-4df9-8569-0b8b18a0cecf" },
         { label: "招商局校招主页", url: "https://cmhk.zhiye.com/custom/xy" }
       ],
-      note: "12-06 实测在招！主推北京招商海通数字化业务岗 J33553（AI/计算机优先）；招商金科 J33791 正文偏 Java+LLM 可作备选。",
+      note: "招商海通 J33553 已停招；招商金科 AI产品经理(J33791) 全表已补齐并暂存（仅需补选民族「汉族」+ 底部手机扫码签名即可提交）。",
       assistantDone: false,
       assistantRev: 1,
       assistantDate: "",
-      assistantTag: "实测在招"
+      assistantTag: "草稿已暂存·待签名"
     },
     {
       id: "crrcg",
@@ -515,28 +514,31 @@ window.TODO_DATA = {
       fit: "A",
       channel: "国聘",
       url: "https://www.iguopin.com/",
-      note: "驻津新央企，国聘搜索集团名直投。",
+      note: "2026-12-07 实测国聘目前仅挂博士后及 3-15 年社招岗，暂无 27 届硕士校招在招岗，待春招再查。",
       assistantDone: false,
       assistantRev: 1,
       assistantDate: "",
-      assistantTag: "待投递"
+      assistantTag: "暂无27届校招"
     },
     {
       id: "ceec",
       priority: "P3",
-      company: "中国能建（天津科技 / 华北电力设计院）",
-      role: "科技信息化 / AI应用开发 / 能源数字化",
+      company: "中国能建（中能建数字科技集团）",
+      role: "AI数据治理工程师 + AI应用开发工程师（北京朝阳，硕士）",
       city: "天津 / 北京",
       deadline: "12-02 更新（滚动）",
       deadlineSort: "2027-02-15",
       fit: "A",
       channel: "国聘",
-      url: "https://ceec.iguopin.com/",
-      note: "优先天津科技公司及在京华北电力设计院。",
-      assistantDone: false,
-      assistantRev: 1,
-      assistantDate: "",
-      assistantTag: "待投递"
+      url: "https://www.iguopin.com/job/detail?id=215417409824097858",
+      extraLinks: [
+        { label: "AI应用开发岗", url: "https://www.iguopin.com/job/detail?id=215417409522107970" }
+      ],
+      note: "2026-12-07 已在国聘提交中能建数字科技集团（北京朝阳，硕士）AI数据治理工程师 & AI应用开发工程师 2 岗。",
+      assistantDone: true,
+      assistantRev: 2,
+      assistantDate: "2026-12-07",
+      assistantTag: "已投2岗"
     },
     {
       id: "picc",
