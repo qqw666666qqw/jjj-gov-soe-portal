@@ -311,6 +311,31 @@ code {
   border-radius: 10px; padding: 14px 16px; margin: 12px 0; font-size: 14px; font-weight: 600; text-align: center;
 }
 .hide-done.week-all-done .all-done-banner { display: block; }
+
+/* Collapsible Day-Group TODO Bars */
+.day-group {
+  margin: 12px 0 14px; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--surface); padding: 10px 14px; transition: border-color .15s ease;
+}
+.day-group.is-collapsed { padding: 8px 14px; background: var(--surface-soft); }
+.day-group.is-collapsed > .time-block,
+.day-group.is-collapsed > .check-list { display: none; }
+.day-group-title {
+  cursor: pointer; user-select: none; padding: 4px 2px 8px;
+  transition: opacity .15s ease;
+}
+.day-group-title:hover { opacity: 0.85; }
+.day-group.is-collapsed .day-group-title {
+  margin-bottom: 0; padding-bottom: 2px; border-bottom: none;
+}
+.day-chevron {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 6px; background: rgba(29,36,48,0.06);
+  font-size: 13px; color: var(--ink-muted); margin-right: 8px; flex-shrink: 0;
+  transition: transform .18s ease;
+}
+.day-group.is-collapsed .day-chevron { transform: rotate(-90deg); }
+
 .week-goal-grid {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 14px 0 24px;
 }
@@ -1131,6 +1156,7 @@ details.ans-box p { margin: 8px 0 2px; color: #163d31; }
   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
     <div><strong>第 1 周打卡进度（按大时间块拆分为 38 个分步小项）</strong>：<span id="planStat">已完成 0 / 38 小项（0%）</span></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" type="button" id="toggleAllDaysBtn" onclick="toggleAllDaysFold()">全部收起到日期栏</button>
       <button class="btn" type="button" id="toggleDoneBtn" onclick="toggleHideDone()">显示已完成 (0)</button>
       <button class="btn jade" type="button" id="copyReviewBtn" onclick="copyWeekReview()">复制本周复盘汇总</button>
       <button class="btn" type="button" onclick="resetPlanChecks()">重置本周打卡</button>
@@ -1980,7 +2006,7 @@ function copyWeekReview() {
   let doneCnt = 0;
   wrap.querySelectorAll('.day-group').forEach(g => {
     const titleEl = g.querySelector('.day-group-title > span');
-    const dayTitle = titleEl ? titleEl.textContent.trim() : (g.dataset.date || '');
+    const dayTitle = titleEl ? titleEl.textContent.replace(/^[▾▸]\s*/, '').trim() : (g.dataset.date || '');
     lines.push('\n' + dayTitle);
     const tblocks = g.querySelectorAll('.time-block');
     if (tblocks.length) {
@@ -2104,6 +2130,7 @@ function syncPlanUI() {
     stat.textContent = `已完成 ${done} / ${total} 小项（${pct}%）${carryText}`;
   }
   if (fill) fill.style.width = pct + '%';
+  if (typeof applyDayFolds === 'function') applyDayFolds();
   syncTaskNotesUI();
 }
 function toggleHideDone() {
@@ -2135,6 +2162,80 @@ document.addEventListener('click', e => {
     e.target.classList.toggle('revealed');
   }
 });
+
+// Collapsible Day Groups (today & overdue open by default; upcoming folded neatly into date bar)
+const DAY_FOLD_KEY = 'kg_day_fold_v1';
+let dayFoldPrefs = JSON.parse(localStorage.getItem(DAY_FOLD_KEY) || '{}');
+function saveDayFolds() { localStorage.setItem(DAY_FOLD_KEY, JSON.stringify(dayFoldPrefs)); }
+
+function initCollapsibleDays() {
+  const wrap = document.getElementById('week1Tasks');
+  if (!wrap) return;
+  wrap.querySelectorAll('.day-group').forEach(g => {
+    const titleBar = g.querySelector('.day-group-title');
+    if (!titleBar || titleBar.dataset.foldBound) return;
+    titleBar.dataset.foldBound = '1';
+    titleBar.title = '点击展开或收起当日任务';
+    const firstSpan = titleBar.querySelector('span');
+    if (firstSpan && !firstSpan.querySelector('.day-chevron')) {
+      const ch = document.createElement('span');
+      ch.className = 'day-chevron';
+      ch.textContent = '▾';
+      firstSpan.prepend(ch);
+    }
+    titleBar.addEventListener('click', () => {
+      const d = g.dataset.date || '';
+      const nowCollapsed = !g.classList.contains('is-collapsed');
+      g.classList.toggle('is-collapsed', nowCollapsed);
+      if (d) { dayFoldPrefs[d] = nowCollapsed; saveDayFolds(); }
+      updateFoldAllBtn();
+      if (!nowCollapsed && typeof syncTaskNotesUI === 'function') syncTaskNotesUI();
+    });
+  });
+}
+
+function applyDayFolds() {
+  const wrap = document.getElementById('week1Tasks');
+  if (!wrap) return;
+  wrap.querySelectorAll('.day-group').forEach(g => {
+    const d = g.dataset.date || '';
+    let shouldCollapse;
+    if (d && Object.prototype.hasOwnProperty.call(dayFoldPrefs, d)) {
+      shouldCollapse = !!dayFoldPrefs[d];
+    } else {
+      // Default: keep today & overdue expanded; fold future upcoming & all-done neatly into date bar
+      shouldCollapse = !(g.classList.contains('is-today') || g.classList.contains('is-overdue'));
+    }
+    g.classList.toggle('is-collapsed', shouldCollapse);
+  });
+  updateFoldAllBtn();
+}
+
+function updateFoldAllBtn() {
+  const btn = document.getElementById('toggleAllDaysBtn');
+  const wrap = document.getElementById('week1Tasks');
+  if (!btn || !wrap) return;
+  const visibleGroups = Array.from(wrap.querySelectorAll('.day-group')).filter(g => getComputedStyle(g).display !== 'none');
+  const anyExpanded = visibleGroups.some(g => !g.classList.contains('is-collapsed'));
+  btn.textContent = anyExpanded ? '全部收起到日期栏' : '全部展开每日待办';
+}
+
+function toggleAllDaysFold() {
+  const wrap = document.getElementById('week1Tasks');
+  if (!wrap) return;
+  const visibleGroups = Array.from(wrap.querySelectorAll('.day-group')).filter(g => getComputedStyle(g).display !== 'none');
+  const anyExpanded = visibleGroups.some(g => !g.classList.contains('is-collapsed'));
+  const targetCollapse = anyExpanded;
+  wrap.querySelectorAll('.day-group').forEach(g => {
+    g.classList.toggle('is-collapsed', targetCollapse);
+    if (g.dataset.date) dayFoldPrefs[g.dataset.date] = targetCollapse;
+  });
+  saveDayFolds();
+  updateFoldAllBtn();
+  if (!targetCollapse && typeof syncTaskNotesUI === 'function') syncTaskNotesUI();
+}
+initCollapsibleDays();
+
 initTaskNotes();
 syncPlanUI();
 
