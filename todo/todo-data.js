@@ -1,9 +1,9 @@
 window.TODO_DATA = {
   meta: {
-    version: "2026-12-07-r12",
-    updatedAt: "2026-12-07 17:21",
+    version: "2026-12-07-r13",
+    updatedAt: "2026-12-07 17:43",
     updatedBy: "assistant",
-    note: "已同步勾选中国建材集团（中建材信息技术股份有限公司·数据分析师与智能产品经理 北京硕士2岗已投），总进度 18/60。"
+    note: "已同步勾选中国信通院（云大所·金融科技创新应用与数字化转型研究员 + 金融人工智能应用研究员，北京海淀2志愿已投），并更新上交所直达51job入口，总进度 19/60。"
   },
   topMatchIds: [
     "caict",
@@ -86,35 +86,35 @@ window.TODO_DATA = {
       id: "sse",
       priority: "P0",
       company: "上海证券交易所",
-      role: "信息技术类（软件研发、数据分析、人工智能）",
+      role: "A03 信息技术类（计算机/AI/数据安全 & 数理统计/数据科学）",
       city: "上海",
-      deadline: "2026-12-18",
-      deadlineSort: "2026-12-18",
+      deadline: "2026-12-27 24:00",
+      deadlineSort: "2026-12-27",
       fit: "S",
-      channel: "官方网申",
-      url: "https://www.sse.com.cn/aboutus/recruitment/",
-      note: "11-27 新开，12-18 截止；自动化浏览器返回 403，请用本人常规浏览器/手机打开官网「人才招聘」投递。",
+      channel: "前程无忧 51job",
+      url: "https://ideal.51job.com/sse2027/",
+      note: "12-07 实测通过官方指定 51job 入口（ideal.51job.com/sse2027）可无拦截直投，截止 12-27 24:00，每人限报 1 个专业大类，提交后不可改个人信息。",
       assistantDone: false,
       assistantRev: 1,
       assistantDate: "",
-      assistantTag: "需普通浏览器投"
+      assistantTag: "待登录填表"
     },
     {
       id: "caict",
       priority: "P0",
       company: "中国信通院",
-      role: "人工智能产业研究员 / AI数据治理 / 智能体研究员",
+      role: "云大所·金融科技创新应用与数字化转型研究员 / 金融人工智能应用研究员",
       city: "北京（可落户）",
       deadline: "部分研究岗 2026-12-22",
       deadlineSort: "2026-12-22",
       fit: "S",
-      channel: "官网",
-      url: "https://zhaopin.caict.ac.cn/",
-      note: "工学/管理学均可，可参与北京落户；官网 WAF 会拦截自动化浏览器，请用本人常规浏览器或手机流量访问投递。",
-      assistantDone: false,
-      assistantRev: 1,
-      assistantDate: "",
-      assistantTag: "需普通浏览器投"
+      channel: "大易微招聘",
+      url: "https://wecruit.hotjob.cn/SU643e3338bef57c46afe6213d/mc/index",
+      note: "已通过大易官方微招聘通道完善 100% 简历（含本硕全学历、4段实习、2段科研与软著），并于 2026-12-07 完成第一志愿（金融科技创新应用与数字化转型研究员）与第二志愿（金融人工智能应用研究员）投递。",
+      assistantDone: true,
+      assistantRev: 2,
+      assistantDate: "2026-12-07",
+      assistantTag: "已投递"
     },
     {
       id: "gwamcc",
