@@ -1,9 +1,9 @@
 window.TODO_DATA = {
   meta: {
-    version: "2026-12-07-r8",
-    updatedAt: "2026-12-07 16:00",
+    version: "2026-12-07-r9",
+    updatedAt: "2026-12-07 16:03",
     updatedBy: "assistant",
-    note: "已同步勾选新奥集团（新奥新智 AI产品经理 J19026，限投1岗已满额）。"
+    note: "已同步更新中国联通（共已投 3 岗/2 家单位：联通在线·产品类北京 + 联通数科·AI产品经理 & AI安全产品经理北京）。"
   },
   topMatchIds: [
     "caict",
@@ -263,11 +263,11 @@ window.TODO_DATA = {
         { label: "联通数科AI安全PM", url: "https://xiaoyuan.zhaopin.com/job/CC145093010J40890616205?srccode=448002" },
         { label: "联通视频科技(天津)", url: "https://xiaoyuan.zhaopin.com/job/CC145093010J40890688905?srccode=448002" }
       ],
-      note: "2026-12-07 已提交「联通在线·产品类岗位（北京）」且智联 12/12 通用简历已完善。普通校招限 2 家×2 岗（还可补联通在线 1 岗 + 另 1 家单位 2 岗，推荐联通数科北京）；另「闪耀新苗」独立额度可再投 2 家×1 岗。",
+      note: "2026-12-07 已提交 3 岗（2/2 单位已用满）：联通在线·产品类岗位（北京）+ 联通数科·AI产品经理（北京）& AI安全产品经理（北京）；同单位联通在线还可补 1 岗，另「闪耀新苗」独立额度可再投 2 家×1 岗。",
       assistantDone: true,
-      assistantRev: 2,
+      assistantRev: 3,
       assistantDate: "2026-12-07",
-      assistantTag: "已投1岗(可复用补投)"
+      assistantTag: "已投3岗(2/2单位)"
     },
     {
       id: "smallrig",
