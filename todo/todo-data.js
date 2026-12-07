@@ -1,9 +1,9 @@
 window.TODO_DATA = {
   meta: {
-    version: "2026-12-07-r7",
-    updatedAt: "2026-12-07 15:43",
+    version: "2026-12-07-r8",
+    updatedAt: "2026-12-07 16:00",
     updatedBy: "assistant",
-    note: "已同步勾选中国联通（联通在线·产品类岗位 北京，12/12 智联简历已补齐），并将联通入口更新为有效官网 zglt.zhaopin.com。"
+    note: "已同步勾选新奥集团（新奥新智 AI产品经理 J19026，限投1岗已满额）。"
   },
   topMatchIds: [
     "caict",
@@ -457,11 +457,11 @@ window.TODO_DATA = {
       fit: "A",
       channel: "北森",
       url: "https://enn.zhiye.com/campus",
-      note: "AI产品经理(J19026) 全表已补齐（含本科专业修正、获奖清理）并暂存成功；复核后点「预览并提交」即完成。",
-      assistantDone: false,
-      assistantRev: 1,
-      assistantDate: "",
-      assistantTag: "草稿已暂存·待提交"
+      note: "新奥新智 AI产品经理(J19026) 已于 2026-12-07 提交完成（系统限投 1 岗已满额）。",
+      assistantDone: true,
+      assistantRev: 2,
+      assistantDate: "2026-12-07",
+      assistantTag: "已投1/1满额"
     },
     {
       id: "sinochem",
