@@ -1,9 +1,9 @@
 window.TODO_DATA = {
   meta: {
-    version: "2026-12-08-r4",
-    updatedAt: "2026-12-08 17:06",
+    version: "2026-12-08-r5",
+    updatedAt: "2026-12-08 18:06",
     updatedBy: "assistant",
-    note: "中国一汽（一汽丰田·天津滨海新区「天津发动机-数智化专员」，单机构1/1满额）已完善100%简历并提交完成；同步修复深交所（12-20截）与波克城市飞书校招直达链接，总进度 23/60。"
+    note: "波克城市（2027届秋招-AI产品经理 + 数据算法PM，2/2满额）已提交完成；深交所（金融科技岗·数据治理与服务）简历与选岗全部就绪待点最后一步投递，总进度 24/60。"
   },
   topMatchIds: [
     "caict",
@@ -76,11 +76,11 @@ window.TODO_DATA = {
       fit: "S",
       channel: "官方网申",
       url: "https://www.szse.cn/aboutus/online/index.html",
-      note: "12-08 已打通官方在线招聘入口（专业人才库/简历投递），2027 届应届生可报金融科技岗：数据治理与服务、系统开发测试（明确优先熟悉 Cursor 等 AI 工具者），12-20 24:00 截止。",
+      note: "12-08 已完成深交所专业人才库全部 3 步简历填写、证件照上传与第 5 步选岗（金融科技岗·数据治理与服务），仅差点击「投递简历」完成最终提交。",
       assistantDone: false,
-      assistantRev: 2,
+      assistantRev: 3,
       assistantDate: "",
-      assistantTag: "实测在招·12-20截"
+      assistantTag: "已就绪·待点投递"
     },
     {
       id: "sse",
@@ -433,16 +433,16 @@ window.TODO_DATA = {
       company: "波克城市",
       role: "2027届秋招-AI产品经理 / 数据算法PM（限2岗）",
       city: "上海",
-      deadline: "12 月收尾",
-      deadlineSort: "2026-12-31",
+      deadline: "2026-12-15",
+      deadlineSort: "2026-12-15",
       fit: "A",
       channel: "飞书招聘",
       url: "https://boke.jobs.feishu.cn/581609/position/7677420048440936758/detail",
-      note: "12-08 实测在招！「AI产品经理」明确要求 Prompt/RAG/Agent/Workflow、测试集建设、模型评测与 Bad Case 根因分析，第 2 岗推荐「数据算法PM」，辅助上海落户。",
-      assistantDone: false,
-      assistantRev: 2,
-      assistantDate: "",
-      assistantTag: "实测在招·高匹配"
+      note: "已于 2026-12-08 完成波克城市飞书校招 2/2 满额投递：第 1 志愿「2027届秋招-AI产品经理」+ 第 2 志愿「2027届秋招-数据算法PM」（12-15 截止，辅助上海落户）。",
+      assistantDone: true,
+      assistantRev: 3,
+      assistantDate: "2026-12-08",
+      assistantTag: "已投2/2满额"
     },
 
     // ===== P3 滚动及长周期补漏 =====
