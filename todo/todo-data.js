@@ -1,9 +1,9 @@
 window.TODO_DATA = {
   meta: {
-    version: "2026-12-08-r5",
-    updatedAt: "2026-12-08 18:06",
+    version: "2026-12-08-r6",
+    updatedAt: "2026-12-08 18:37",
     updatedBy: "assistant",
-    note: "波克城市（2027届秋招-AI产品经理 + 数据算法PM，2/2满额）已提交完成；深交所（金融科技岗·数据治理与服务）简历与选岗全部就绪待点最后一步投递，总进度 24/60。"
+    note: "深圳证券交易所（2027年信息技术人员招聘·金融科技岗·数据治理与服务）已提交成功！今日累计完成上交所、用友、北森(2/2)、一汽丰田(1/1)、波克城市(2/2)、深交所共 6 家，总进度 25/60。"
   },
   topMatchIds: [
     "caict",
@@ -69,18 +69,18 @@ window.TODO_DATA = {
       id: "szse",
       priority: "P0",
       company: "深圳证券交易所",
-      role: "信息技术人员（金融科技岗：数据治理与服务 / 系统开发测试）",
+      role: "金融科技岗 · 数据治理与服务（2027信息技术人员）",
       city: "深圳",
       deadline: "2026-12-20 24:00",
       deadlineSort: "2026-12-20",
       fit: "S",
       channel: "官方网申",
       url: "https://www.szse.cn/aboutus/online/index.html",
-      note: "12-08 已完成深交所专业人才库全部 3 步简历填写、证件照上传与第 5 步选岗（金融科技岗·数据治理与服务），仅差点击「投递简历」完成最终提交。",
-      assistantDone: false,
-      assistantRev: 3,
-      assistantDate: "",
-      assistantTag: "已就绪·待点投递"
+      note: "已于 2026-12-08 通过官方在线招聘专业人才库完成全部 3 步简历填写、证件照上传并提交「金融科技岗 · 数据治理与服务」成功（已服从调剂并列为后备人员）。",
+      assistantDone: true,
+      assistantRev: 4,
+      assistantDate: "2026-12-08",
+      assistantTag: "已投递"
     },
     {
       id: "sse",
