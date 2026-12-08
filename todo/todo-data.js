@@ -1,9 +1,9 @@
 window.TODO_DATA = {
   meta: {
-    version: "2026-12-08-r6",
-    updatedAt: "2026-12-08 18:37",
+    version: "2026-12-08-r7",
+    updatedAt: "2026-12-08 19:17",
     updatedBy: "assistant",
-    note: "深圳证券交易所（2027年信息技术人员招聘·金融科技岗·数据治理与服务）已提交成功！今日累计完成上交所、用友、北森(2/2)、一汽丰田(1/1)、波克城市(2/2)、深交所共 6 家，总进度 25/60。"
+    note: "蔚来 NIO（AI产品经理-AI平台）与小鹏汽车（AI产品经理-驾舱一体Agent·北京）均已提交成功！今日累计拿下 8 家，总进度 27/60。"
   },
   topMatchIds: [
     "caict",
@@ -795,7 +795,7 @@ window.TODO_DATA = {
       id: "nio",
       priority: "HARD",
       company: "蔚来 NIO",
-      role: "AI产品经理(AI平台) / 座舱语音体验PM / 用户研究体系搭建 / 数字化产品与指标运营",
+      role: "校招-AI产品经理（AI平台，A30588，上海；还可补2岗）",
       city: "上海 / 北京 / 合肥",
       deadline: "滚动（586个正式岗）",
       deadlineSort: "2027-01-14",
@@ -808,20 +808,20 @@ window.TODO_DATA = {
         { label: "体系与指标运营", url: "https://nio.jobs.feishu.cn/campus/position/7703872255453563179/detail" },
         { label: "座舱语音PM", url: "https://nio.jobs.feishu.cn/campus/position/7711280899077687593/detail" }
       ],
-      note: "飞书招聘系统填写流畅，首推「AI产品经理（AI平台）」和数字化产品/指标运营岗。",
-      assistantDone: false,
-      assistantRev: 1,
-      assistantDate: "",
-      assistantTag: "实测在招"
+      note: "已于 2026-12-08 提交「校招-AI产品经理（AI平台）」（限投 3 岗，还可按需补投座舱语音PM等 2 岗）。",
+      assistantDone: true,
+      assistantRev: 2,
+      assistantDate: "2026-12-08",
+      assistantTag: "已投1/3岗"
     },
     {
       id: "xiaopeng",
       priority: "HARD",
       company: "小鹏汽车",
-      role: "AI产品经理(驾舱一体Agent / AI创新产品) / 商业产品规划 / 机器人生态运营",
+      role: "【27届校招】AI产品经理（驾舱一体Agent方向·北京；还可补2岗）",
       city: "广州 / 北京 / 上海",
-      deadline: "滚动（27届探索者计划）",
-      deadlineSort: "2027-01-14",
+      deadline: "2026-12-31（限投3岗）",
+      deadlineSort: "2026-12-31",
       fit: "S",
       channel: "飞书招聘",
       url: "https://xiaopeng.jobs.feishu.cn/campus/position/7658239728123201843/detail",
@@ -831,11 +831,11 @@ window.TODO_DATA = {
         { label: "机器人生态运营", url: "https://xiaopeng.jobs.feishu.cn/campus/position/7660404016157280522/detail" },
         { label: "海外渠道数字化", url: "https://xiaopeng.jobs.feishu.cn/campus/position/7715260059631274278/detail" }
       ],
-      note: "飞书招聘，主推「AI产品经理（驾舱一体Agent方向）」与「AI创新产品方向」。",
-      assistantDone: false,
-      assistantRev: 1,
-      assistantDate: "",
-      assistantTag: "实测在招"
+      note: "已于 2026-12-08 提交「AI产品经理（驾舱一体Agent方向）」（意向北京，限投 3 岗，12-31 前还可按需补投 AI创新产品等 2 岗）。",
+      assistantDone: true,
+      assistantRev: 2,
+      assistantDate: "2026-12-08",
+      assistantTag: "已投1/3岗"
     },
     {
       id: "bambulab",
