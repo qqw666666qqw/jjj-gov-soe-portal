@@ -1,9 +1,9 @@
 window.TODO_DATA = {
   meta: {
-    version: "2026-12-08-r2",
-    updatedAt: "2026-12-08 15:49",
+    version: "2026-12-08-r3",
+    updatedAt: "2026-12-08 16:20",
     updatedBy: "assistant",
-    note: "已同步勾选北京两家 B2B SaaS 龙头：用友网络（产品经理 B端-27届 北京全职已投）与北森云计算（AI算法工程师 J14872 北京全职已投，软件产品经理 J14870 第2岗已填满就绪待点提交），总进度 22/60。"
+    note: "北森云计算 2/2 校招岗已全部投递完成（AI算法工程师 J14872 + 软件产品经理 J14870），连同今日已完成的上交所与用友网络，总进度 22/60。"
   },
   topMatchIds: [
     "caict",
@@ -661,11 +661,11 @@ window.TODO_DATA = {
         { label: "客户成功-北京", url: "https://beisen.zhiye.com/campus/detail?jobAdId=033d7f1e-2987-458b-8c25-fdb126b5331d" },
         { label: "服务管培生(含津)", url: "https://beisen.zhiye.com/campus/detail?jobAdId=c1bdf60c-4a0b-44ac-b275-95314cee053c" }
       ],
-      note: "北森限投 2 个校招岗：第 1 岗「AI算法工程师（北京，J14872）」已于 2026-12-08 提交完成；第 2 岗「软件产品经理（北京、成都，J14870）」已完整复用简历就绪待点提交。",
+      note: "北森限投 2 个校招岗已全部用满：第 1 岗「AI算法工程师（北京，J14872）」与第 2 岗「软件产品经理（北京、成都，J14870）」均已于 2026-12-08 完善简历并提交完成。",
       assistantDone: true,
-      assistantRev: 2,
+      assistantRev: 3,
       assistantDate: "2026-12-08",
-      assistantTag: "已投1岗·第2岗就绪"
+      assistantTag: "已投2/2满额"
     },
     {
       id: "yonyou",
