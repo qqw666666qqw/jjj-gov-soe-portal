@@ -1,9 +1,9 @@
 window.TODO_DATA = {
   meta: {
-    version: "2026-12-08-r7",
-    updatedAt: "2026-12-08 19:17",
+    version: "2026-12-08-r8",
+    updatedAt: "2026-12-08 19:29",
     updatedBy: "assistant",
-    note: "蔚来 NIO（AI产品经理-AI平台）与小鹏汽车（AI产品经理-驾舱一体Agent·北京）均已提交成功！今日累计拿下 8 家，总进度 27/60。"
+    note: "税友股份（【27届校招】AI产品经理-技术方向，杭州）已提交完成！今日累计拿下 9 家，总进度 28/60；e签宝（Agent产品经理 J10438）即将补齐城市项就绪。"
   },
   topMatchIds: [
     "caict",
@@ -688,7 +688,7 @@ window.TODO_DATA = {
       id: "servyou",
       priority: "SAAS",
       company: "税友股份（亿企赢）",
-      role: "AI产品经理(技术/统一/业务/toG) / 业务研究岗 / AI Agent算法 / 知识库RAG算法",
+      role: "【27届校招】AI产品经理（技术方向，杭州）",
       city: "杭州",
       deadline: "滚动（19岗多标急招）",
       deadlineSort: "2027-01-12",
@@ -700,11 +700,11 @@ window.TODO_DATA = {
         { label: "业务研究岗", url: "https://campus.servyou.com.cn/campus-recruitment/servyou/102033#/job/ef1afa65-6fb5-45a4-8012-6e087a8fab51" },
         { label: "Agent算法岗", url: "https://campus.servyou.com.cn/campus-recruitment/servyou/102033#/job/203328ba-bbe3-4d3f-a953-6f213c2b4f61" }
       ],
-      note: "财税 SaaS 龙头，多岗标“急”，直接衔接 AI 产品、Agent/RAG 与 toG/B 端驻场经验。",
-      assistantDone: false,
-      assistantRev: 1,
-      assistantDate: "",
-      assistantTag: "实测急招"
+      note: "已于 2026-12-08 提交「【27届校招】AI产品经理（技术方向）」（杭州，已上传最新版 PDF 简历并接受调剂）。",
+      assistantDone: true,
+      assistantRev: 2,
+      assistantDate: "2026-12-08",
+      assistantTag: "已投递"
     },
     {
       id: "esign",
