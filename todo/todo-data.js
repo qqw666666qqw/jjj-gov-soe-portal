@@ -1,9 +1,9 @@
 window.TODO_DATA = {
   meta: {
-    version: "2026-12-07-r13",
-    updatedAt: "2026-12-07 17:43",
+    version: "2026-12-08-r1",
+    updatedAt: "2026-12-08 11:38",
     updatedBy: "assistant",
-    note: "已同步勾选中国信通院（云大所·金融科技创新应用与数字化转型研究员 + 金融人工智能应用研究员，北京海淀2志愿已投），并更新上交所直达51job入口，总进度 19/60。"
+    note: "已同步勾选上海证券交易所（员工招聘 A03 信息技术类·数理统计方向，51job全14模块提交成功），总进度 20/60。"
   },
   topMatchIds: [
     "caict",
@@ -93,11 +93,11 @@ window.TODO_DATA = {
       fit: "S",
       channel: "前程无忧 51job",
       url: "https://ideal.51job.com/sse2027/",
-      note: "12-07 实测通过官方指定 51job 入口（ideal.51job.com/sse2027）可无拦截直投，截止 12-27 24:00，每人限报 1 个专业大类，提交后不可改个人信息。",
-      assistantDone: false,
-      assistantRev: 1,
-      assistantDate: "",
-      assistantTag: "待登录填表"
+      note: "已于 2026-12-08 通过官方 51job 入口完成「员工招聘 — A03 信息技术类（数理统计方向）」全 14 模块填写、知情同意书签署与最终提交（限报 1 个专业大类，提交成功）。",
+      assistantDone: true,
+      assistantRev: 2,
+      assistantDate: "2026-12-08",
+      assistantTag: "已投递"
     },
     {
       id: "caict",
