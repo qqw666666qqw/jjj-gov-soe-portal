@@ -1,9 +1,9 @@
 window.TODO_DATA = {
   meta: {
-    version: "2026-12-08-r1",
-    updatedAt: "2026-12-08 11:38",
+    version: "2026-12-08-r2",
+    updatedAt: "2026-12-08 15:49",
     updatedBy: "assistant",
-    note: "已同步勾选上海证券交易所（员工招聘 A03 信息技术类·数理统计方向，51job全14模块提交成功），总进度 20/60。"
+    note: "已同步勾选北京两家 B2B SaaS 龙头：用友网络（产品经理 B端-27届 北京全职已投）与北森云计算（AI算法工程师 J14872 北京全职已投，软件产品经理 J14870 第2岗已填满就绪待点提交），总进度 22/60。"
   },
   topMatchIds: [
     "caict",
@@ -648,7 +648,7 @@ window.TODO_DATA = {
       id: "beisen",
       priority: "SAAS",
       company: "北森云计算",
-      role: "AI产品市场经理 / 客开产品经理 / 软件交付经理(AI陪练) / 客户成功 / 服务管培生",
+      role: "AI算法工程师(J14872，北京) / 软件产品经理(J14870，北京)",
       city: "北京 / 天津 / 上海 / 深圳 / 杭州",
       deadline: "滚动（32岗持续更新）",
       deadlineSort: "2027-01-10",
@@ -661,28 +661,28 @@ window.TODO_DATA = {
         { label: "客户成功-北京", url: "https://beisen.zhiye.com/campus/detail?jobAdId=033d7f1e-2987-458b-8c25-fdb126b5331d" },
         { label: "服务管培生(含津)", url: "https://beisen.zhiye.com/campus/detail?jobAdId=c1bdf60c-4a0b-44ac-b275-95314cee053c" }
       ],
-      note: "京津就近优先！HR SaaS 龙头，北森自家系统微信扫码即可快速投递，覆盖北京 AI 产品/交付及天津服务管培生。",
-      assistantDone: false,
-      assistantRev: 1,
-      assistantDate: "",
-      assistantTag: "实测在招"
+      note: "北森限投 2 个校招岗：第 1 岗「AI算法工程师（北京，J14872）」已于 2026-12-08 提交完成；第 2 岗「软件产品经理（北京、成都，J14870）」已完整复用简历就绪待点提交。",
+      assistantDone: true,
+      assistantRev: 2,
+      assistantDate: "2026-12-08",
+      assistantTag: "已投1岗·第2岗就绪"
     },
     {
       id: "yonyou",
       priority: "SAAS",
       company: "用友网络",
-      role: "AI原生财务产品/应用架构师-27届 / 产品经理(B端)-27届 / 售前解决方案管培生",
+      role: "产品经理（B端）-27届（北京全职）",
       city: "北京 / 江苏",
       deadline: "滚动（8岗在招）",
       deadlineSort: "2027-01-10",
       fit: "S",
       channel: "大易官网",
       url: "https://career.yonyou.com/SU67ac41886202cc7916ae3029/pb/school.html",
-      note: "北京就近首选！直投「AI原生财务产品/应用架构师（北京）」和「产品经理（B端）（北京）」，契合 AI 产品与 B 端落地经历。",
-      assistantDone: false,
-      assistantRev: 1,
-      assistantDate: "",
-      assistantTag: "实测在招"
+      note: "「产品经理（B端）-27届（北京全职）」已于 2026-12-08 完善大易 100% 简历并提交完成（排除了要求会计专业与财务博士优先的 AI 原生财务架构师岗）。",
+      assistantDone: true,
+      assistantRev: 2,
+      assistantDate: "2026-12-08",
+      assistantTag: "已投递"
     },
     {
       id: "servyou",
