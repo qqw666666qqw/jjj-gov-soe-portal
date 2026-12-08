@@ -1,9 +1,9 @@
 window.TODO_DATA = {
   meta: {
-    version: "2026-12-08-r8",
-    updatedAt: "2026-12-08 19:29",
+    version: "2026-12-08-r9",
+    updatedAt: "2026-12-08 19:33",
     updatedBy: "assistant",
-    note: "税友股份（【27届校招】AI产品经理-技术方向，杭州）已提交完成！今日累计拿下 9 家，总进度 28/60；e签宝（Agent产品经理 J10438）即将补齐城市项就绪。"
+    note: "e签宝第 1 岗「Agent产品经理 J10438」已提交完成，第 2 岗「AI算法产品经理-合同智能 J10443」已补修暂存就绪待补传附件提交；今日累计推进至 10 家，总进度 29/60。"
   },
   topMatchIds: [
     "caict",
@@ -710,7 +710,7 @@ window.TODO_DATA = {
       id: "esign",
       priority: "SAAS",
       company: "e签宝",
-      role: "Agent产品经理(J10438) / SaaS产品经理(J10442) / AI算法产品经理-合同智能(J10443)",
+      role: "Agent产品经理(J10438，已投) / AI算法产品经理-合同智能(J10443，就绪)",
       city: "杭州",
       deadline: "滚动（7岗全27届）",
       deadlineSort: "2027-01-12",
@@ -721,11 +721,11 @@ window.TODO_DATA = {
         { label: "SaaS产品经理", url: "https://esign.zhiye.com/campus/detail?jobAdId=b4cc05b5-061c-4266-bfda-704b9c166d23" },
         { label: "AI算法PM-合同智能", url: "https://esign.zhiye.com/campus/detail?jobAdId=05dd4823-37e8-4884-8a63-ccbca958af56" }
       ],
-      note: "北森微信扫码快投；优先投这三个岗（另一岗「法律科技方向 J10444」偏法律实务背景可跳过）。",
-      assistantDone: false,
-      assistantRev: 1,
-      assistantDate: "",
-      assistantTag: "实测在招"
+      note: "限投 2 岗：第 1 岗「Agent产品经理 J10438」已于 2026-12-08 提交；第 2 岗「AI算法产品经理-合同智能 J10443」已在 Chrome 补修暂存就绪，补传附件后即可提交。",
+      assistantDone: true,
+      assistantRev: 2,
+      assistantDate: "2026-12-08",
+      assistantTag: "已投1岗·第2岗就绪"
     },
     {
       id: "kingdee",
