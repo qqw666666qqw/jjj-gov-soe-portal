@@ -1,9 +1,9 @@
 window.TODO_DATA = {
   meta: {
-    version: "2026-12-08-r3",
-    updatedAt: "2026-12-08 16:20",
+    version: "2026-12-08-r4",
+    updatedAt: "2026-12-08 17:06",
     updatedBy: "assistant",
-    note: "北森云计算 2/2 校招岗已全部投递完成（AI算法工程师 J14872 + 软件产品经理 J14870），连同今日已完成的上交所与用友网络，总进度 22/60。"
+    note: "中国一汽（一汽丰田·天津滨海新区「天津发动机-数智化专员」，单机构1/1满额）已完善100%简历并提交完成；同步修复深交所（12-20截）与波克城市飞书校招直达链接，总进度 23/60。"
   },
   topMatchIds: [
     "caict",
@@ -69,18 +69,18 @@ window.TODO_DATA = {
       id: "szse",
       priority: "P0",
       company: "深圳证券交易所",
-      role: "信息技术人员（金融科技岗：数据治理/开发测试/系统运营）",
+      role: "信息技术人员（金融科技岗：数据治理与服务 / 系统开发测试）",
       city: "深圳",
-      deadline: "2026-12-20（综合岗 12-06 截）",
-      deadlineSort: "2026-12-06",
+      deadline: "2026-12-20 24:00",
+      deadlineSort: "2026-12-20",
       fit: "S",
       channel: "官方网申",
-      url: "https://job.szse.cn/",
-      note: "12-06 实测 job.szse.cn 域名无法解析（DNS 报错）；如需确认可从深交所主站 szse.cn 底部「人才招聘」尝试。",
+      url: "https://www.szse.cn/aboutus/online/index.html",
+      note: "12-08 已打通官方在线招聘入口（专业人才库/简历投递），2027 届应届生可报金融科技岗：数据治理与服务、系统开发测试（明确优先熟悉 Cursor 等 AI 工具者），12-20 24:00 截止。",
       assistantDone: false,
-      assistantRev: 1,
+      assistantRev: 2,
       assistantDate: "",
-      assistantTag: "入口暂失效"
+      assistantTag: "实测在招·12-20截"
     },
     {
       id: "sse",
@@ -363,18 +363,18 @@ window.TODO_DATA = {
       id: "faw",
       priority: "P2",
       company: "中国一汽",
-      role: "智能网联产品经理 / 算法与数智化",
-      city: "长春为主",
+      role: "一汽丰田·天津发动机-数智化专员（天津滨海新区）",
+      city: "天津 / 北京 / 长春",
       deadline: "部分子公司 2026-12-15",
       deadlineSort: "2026-12-15",
       fit: "A-",
-      channel: "官网",
-      url: "http://zhaopin.faw.com.cn",
-      note: "明确接收管理科学与工程类。",
-      assistantDone: false,
-      assistantRev: 1,
-      assistantDate: "",
-      assistantTag: "待投递"
+      channel: "大易",
+      url: "https://faw-zhaopin.hotjob.cn/campusRecruitment",
+      note: "已于 2026-12-08 通过大易 HTTPS 官方入口完成一汽丰田（天津滨海新区）「天津发动机-数智化专员」100% 简历完善与投递（核实该机构限投 1 岗，1/1 已满额）。",
+      assistantDone: true,
+      assistantRev: 2,
+      assistantDate: "2026-12-08",
+      assistantTag: "已投1/1(一汽丰田)"
     },
     {
       id: "cecep",
@@ -431,18 +431,18 @@ window.TODO_DATA = {
       id: "boqu",
       priority: "P2",
       company: "波克城市",
-      role: "AI产品经理 / 数据运营 / 算法工程师（限2岗）",
+      role: "2027届秋招-AI产品经理 / 数据算法PM（限2岗）",
       city: "上海",
       deadline: "12 月收尾",
       deadlineSort: "2026-12-31",
       fit: "A",
-      channel: "官网",
-      url: "https://campus.boke.com/",
-      note: "部分岗位含 AI Coding 笔试。",
+      channel: "飞书招聘",
+      url: "https://boke.jobs.feishu.cn/581609/position/7677420048440936758/detail",
+      note: "12-08 实测在招！「AI产品经理」明确要求 Prompt/RAG/Agent/Workflow、测试集建设、模型评测与 Bad Case 根因分析，第 2 岗推荐「数据算法PM」，辅助上海落户。",
       assistantDone: false,
-      assistantRev: 1,
+      assistantRev: 2,
       assistantDate: "",
-      assistantTag: "待投递"
+      assistantTag: "实测在招·高匹配"
     },
 
     // ===== P3 滚动及长周期补漏 =====
