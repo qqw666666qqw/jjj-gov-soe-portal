@@ -1,9 +1,9 @@
 window.TODO_DATA = {
   meta: {
-    version: "2026-12-08-r9",
-    updatedAt: "2026-12-08 19:33",
+    version: "2026-12-09-r10",
+    updatedAt: "2026-12-09 10:15",
     updatedBy: "assistant",
-    note: "e签宝第 1 岗「Agent产品经理 J10438」已提交完成，第 2 岗「AI算法产品经理-合同智能 J10443」已补修暂存就绪待补传附件提交；今日累计推进至 10 家，总进度 29/60。"
+    note: "已同步大疆创新「数字化产品经理（深圳）」（1/1 已满额提交）与三一集团第 1 岗「AI评测分析师（北京）」（第 2 岗 Agent 开发工程师已暂存就绪），总进度 31/60；理想汽车本科教育经历已补全，待确认替换旧版 PDF 后保存投递。"
   },
   topMatchIds: [
     "caict",
@@ -768,11 +768,11 @@ window.TODO_DATA = {
         { label: "产品运营-深圳", url: "https://apply.careers.dji.com/campus-recruitment/dji/143359#/job/88fa1088-a72e-46e8-80d2-ecd0bb38075f" },
         { label: "售前解决方案-深圳", url: "https://apply.careers.dji.com/campus-recruitment/dji/143359#/job/0fcc87ca-5042-4f3a-a827-9027253d43da" }
       ],
-      note: "北京直投「数据闭环与自动标注算法」高度命中字节数据质检与归因经历；深圳数字化 PM / AI 质量岗同步推荐。",
-      assistantDone: false,
-      assistantRev: 1,
-      assistantDate: "",
-      assistantTag: "实测在招"
+      note: "已于 2026-12-09 提交「数字化产品经理（深圳）」（限投 1 岗，1/1 已满额提交成功）。",
+      assistantDone: true,
+      assistantRev: 2,
+      assistantDate: "2026-12-09",
+      assistantTag: "已提交(1/1)"
     },
     {
       id: "lixiang",
@@ -979,11 +979,11 @@ window.TODO_DATA = {
       extraLinks: [
         { label: "三一校招列表", url: "https://sanycampus.zhiye.com/campus/jobs" }
       ],
-      note: "北京就近在招，北森微信扫码快投。",
-      assistantDone: false,
-      assistantRev: 1,
-      assistantDate: "",
-      assistantTag: "实测在招"
+      note: "限投 3 岗：第 1 岗「AI评测分析师（北京）」已核实提交完成；第 2 岗「Agent 开发工程师（北京）」已完善并暂存就绪待提交。",
+      assistantDone: true,
+      assistantRev: 2,
+      assistantDate: "2026-12-09",
+      assistantTag: "已投1岗·第2岗就绪"
     },
     {
       id: "shokz",
