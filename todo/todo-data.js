@@ -1,9 +1,9 @@
 window.TODO_DATA = {
   meta: {
-    version: "2026-12-10-r12",
-    updatedAt: "2026-12-10 16:35",
+    version: "2026-12-10-r13",
+    updatedAt: "2026-12-10 16:40",
     updatedBy: "assistant",
-    note: "2026-12-10 本轮 4 家全部落地：金蝶国际「管培生-产品经理（数据云方向）」、正浩创新「AI应用开发工程师」、大华股份「2027届AI交付工程师」、奇瑞汽车 2 岗（南京 AI 数据与评测产品经理 + AI解决方案工程师）均已提交，总进度 35/60。"
+    note: "已同步理想汽车（北京 27 届校招正式批）与三一集团第 2 岗「Agent 开发工程师（北京）」（2/3 已投），总进度推进至 36/60。"
   },
   topMatchIds: [
     "caict",
@@ -785,11 +785,11 @@ window.TODO_DATA = {
       fit: "S",
       channel: "官网",
       url: "https://www.lixiang.com/employ/campus/list.html?fromJob=1",
-      note: "北京总部大盘！进入列表页先勾选「招聘类型=正式」，重点筛北京 AI 战略、产品与数据分析类岗位。",
-      assistantDone: false,
-      assistantRev: 1,
-      assistantDate: "",
-      assistantTag: "实测在招"
+      note: "已于 2026-12-09 补全本硕教育经历与最新版 PDF 主简历，并提交北京 27 届校招正式批岗位（智能座舱Agent产品经理 / 前线产品Builder 方向）。",
+      assistantDone: true,
+      assistantRev: 2,
+      assistantDate: "2026-12-09",
+      assistantTag: "已提交"
     },
     {
       id: "nio",
@@ -979,11 +979,11 @@ window.TODO_DATA = {
       extraLinks: [
         { label: "三一校招列表", url: "https://sanycampus.zhiye.com/campus/jobs" }
       ],
-      note: "限投 3 岗：第 1 岗「AI评测分析师（北京）」已核实提交完成；第 2 岗「Agent 开发工程师（北京）」已完善并暂存就绪待提交。",
+      note: "限投 3 岗，已提交 2 岗（2/3）：第 1 岗「AI评测分析师（北京）」+ 第 2 岗「Agent 开发工程师（北京）」，还可按需补投第 3 岗。",
       assistantDone: true,
-      assistantRev: 2,
-      assistantDate: "2026-12-09",
-      assistantTag: "已投1岗·第2岗就绪"
+      assistantRev: 3,
+      assistantDate: "2026-12-10",
+      assistantTag: "已投2岗(2/3)"
     },
     {
       id: "shokz",
