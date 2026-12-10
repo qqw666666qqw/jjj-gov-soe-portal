@@ -1,9 +1,9 @@
 window.TODO_DATA = {
   meta: {
-    version: "2026-12-10-r11",
-    updatedAt: "2026-12-10 16:25",
+    version: "2026-12-10-r12",
+    updatedAt: "2026-12-10 16:35",
     updatedBy: "assistant",
-    note: "2026-12-10 已同步正浩创新「AI应用开发工程师」（第1志愿已收到）、大华股份「2027届AI交付工程师」（1/1已提交）、奇瑞汽车第 1 岗「AI 数据与评测产品经理（南京）」（已提交并发测评，第 2 岗南京 AI解决方案工程师已自动带入就绪），总进度 34/60；金蝶国际补填血型后即可提交。"
+    note: "2026-12-10 本轮 4 家全部落地：金蝶国际「管培生-产品经理（数据云方向）」、正浩创新「AI应用开发工程师」、大华股份「2027届AI交付工程师」、奇瑞汽车 2 岗（南京 AI 数据与评测产品经理 + AI解决方案工程师）均已提交，总进度 35/60。"
   },
   topMatchIds: [
     "caict",
@@ -334,11 +334,11 @@ window.TODO_DATA = {
       extraLinks: [
         { label: "控股校招", url: "https://cheryholding.zhiye.com/campus" }
       ],
-      note: "可投 8 岗：第 1 岗「AI 数据与评测产品经理（南京，J34809）」已于 2026-12-10 提交成功（含在线测评待做）；第 2 岗「AI解决方案工程师（南京，J34797）」已自动带入 0 缺失简历就绪。",
+      note: "已于 2026-12-10 提交 2 岗（2/8）：南京「AI 数据与评测产品经理(J34809)」+ 南京「AI解决方案工程师(J34797)」，已收测评链接待完成；可按需继续复用简历补投上海大模型算法等。",
       assistantDone: true,
-      assistantRev: 2,
+      assistantRev: 3,
       assistantDate: "2026-12-10",
-      assistantTag: "已投1岗·第2岗就绪"
+      assistantTag: "已投2岗(2/8)"
     },
     {
       id: "casic-207",
@@ -743,11 +743,11 @@ window.TODO_DATA = {
         { label: "产品-管报分析", url: "https://app.mokahr.com/campus-recruitment/kingdeehr/166565#/job/2787c59d-6325-4ae4-9412-d119175bf9a0" },
         { label: "管培生-实施顾问", url: "https://app.mokahr.com/campus-recruitment/kingdeehr/166565#/job/80b7c37c-5f2b-4569-ad31-8912b2892cb1" }
       ],
-      note: "ERP/企业级 SaaS 龙头，重点投数据云产品经理与合并报表 AI 产品经理。",
-      assistantDone: false,
-      assistantRev: 1,
-      assistantDate: "",
-      assistantTag: "实测在招"
+      note: "已于 2026-12-10 通过 Moka 提交「管培生-产品经理（数据云方向，深圳）」；同站还可按需补投合并报表 AI 产品经理等。",
+      assistantDone: true,
+      assistantRev: 2,
+      assistantDate: "2026-12-10",
+      assistantTag: "已提交"
     },
 
     // ===== HARD 出海硬件 / 新能源 / 智能汽车（实测在招） =====
