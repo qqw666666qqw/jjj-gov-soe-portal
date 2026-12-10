@@ -1,9 +1,9 @@
 window.TODO_DATA = {
   meta: {
-    version: "2026-12-10-r13",
-    updatedAt: "2026-12-10 16:40",
+    version: "2026-12-10-r14",
+    updatedAt: "2026-12-10 17:30",
     updatedBy: "assistant",
-    note: "已同步理想汽车（北京 27 届校招正式批）与三一集团第 2 岗「Agent 开发工程师（北京）」（2/3 已投），总进度推进至 36/60。"
+    note: "2026-12-10 已再同步拓竹科技「MakerWorld全球运营培训生」、天合光能「数据应用解决方案应届生」、阳光电源「算法工程师-大数据（上海）」3 家提交成功，总进度 39/60；宁德时代仅剩微信号即可提交，中国人保天津数据分析岗已就绪。"
   },
   topMatchIds: [
     "caict",
@@ -853,11 +853,11 @@ window.TODO_DATA = {
         { label: "跨境物流管培生", url: "https://bambulab.jobs.feishu.cn/campus/position/7670860424262650154/detail" },
         { label: "海外电商运营", url: "https://bambulab.jobs.feishu.cn/campus/position/7670145233875323174/detail" }
       ],
-      note: "高速增长出海硬件独角兽（消费级 3D 打印龙头），飞书招聘快投。",
-      assistantDone: false,
-      assistantRev: 1,
-      assistantDate: "",
-      assistantTag: "实测在招"
+      note: "已于 2026-12-10 提交第 1 志愿「MakerWorld全球运营培训生（上海/深圳，接受调剂）」（简历已收到；同项目限投 2 岗，还可按需补投 1 岗）。",
+      assistantDone: true,
+      assistantRev: 2,
+      assistantDate: "2026-12-10",
+      assistantTag: "已投1岗(1/2)"
     },
     {
       id: "ecoflow",
@@ -896,11 +896,11 @@ window.TODO_DATA = {
         { label: "战略运营-合肥", url: "https://app.mokahr.com/campus-recruitment/sungrow/94416#/job/e810d50e-39e2-4d6b-8f7a-ac553894c411" },
         { label: "供应链运营-合肥", url: "https://app.mokahr.com/campus-recruitment/sungrow/94416#/job/7e641095-a03d-4516-bf9f-274c468863fe" }
       ],
-      note: "光伏逆变器与储能龙头，上海大数据算法与南京大客户解决方案优先。",
-      assistantDone: false,
-      assistantRev: 1,
-      assistantDate: "",
-      assistantTag: "实测在招"
+      note: "已于 2026-12-10 提交「算法工程师-大数据（上海，硕士）」（已成功提交申请；27 届正式批限投 3 次，还可按需补投南京解决方案等）。",
+      assistantDone: true,
+      assistantRev: 2,
+      assistantDate: "2026-12-10",
+      assistantTag: "已投1岗(1/3)"
     },
     {
       id: "dahua",
@@ -959,11 +959,11 @@ window.TODO_DATA = {
         { label: "AI大模型算法", url: "https://app.mokahr.com/campus-recruitment/trinasolar/126157#/job/e1e27849-e806-453d-a05e-2ad2cfb3afba" },
         { label: "储能产品管培生", url: "https://app.mokahr.com/campus-recruitment/trinasolar/126157#/job/9cd273e2-4ed1-4c87-977f-4041b6126a3e" }
       ],
-      note: "重点关注数据应用解决方案与储能产品管理管培生。",
-      assistantDone: false,
-      assistantRev: 1,
-      assistantDate: "",
-      assistantTag: "实测在招"
+      note: "已于 2026-12-10 提交「数据应用解决方案应届生（常州，硕士，含智能问数/AI Agent/RAG）」（已成功提交申请）。",
+      assistantDone: true,
+      assistantRev: 2,
+      assistantDate: "2026-12-10",
+      assistantTag: "已提交"
     },
     {
       id: "sany",
