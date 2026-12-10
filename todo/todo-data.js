@@ -1,9 +1,9 @@
 window.TODO_DATA = {
   meta: {
-    version: "2026-12-09-r10",
-    updatedAt: "2026-12-09 10:15",
+    version: "2026-12-10-r11",
+    updatedAt: "2026-12-10 16:25",
     updatedBy: "assistant",
-    note: "已同步大疆创新「数字化产品经理（深圳）」（1/1 已满额提交）与三一集团第 1 岗「AI评测分析师（北京）」（第 2 岗 Agent 开发工程师已暂存就绪），总进度 31/60；理想汽车本科教育经历已补全，待确认替换旧版 PDF 后保存投递。"
+    note: "2026-12-10 已同步正浩创新「AI应用开发工程师」（第1志愿已收到）、大华股份「2027届AI交付工程师」（1/1已提交）、奇瑞汽车第 1 岗「AI 数据与评测产品经理（南京）」（已提交并发测评，第 2 岗南京 AI解决方案工程师已自动带入就绪），总进度 34/60；金蝶国际补填血型后即可提交。"
   },
   topMatchIds: [
     "caict",
@@ -334,11 +334,11 @@ window.TODO_DATA = {
       extraLinks: [
         { label: "控股校招", url: "https://cheryholding.zhiye.com/campus" }
       ],
-      note: "智舱中心 12-04 刚发新批。",
-      assistantDone: false,
-      assistantRev: 1,
-      assistantDate: "",
-      assistantTag: "待投递"
+      note: "可投 8 岗：第 1 岗「AI 数据与评测产品经理（南京，J34809）」已于 2026-12-10 提交成功（含在线测评待做）；第 2 岗「AI解决方案工程师（南京，J34797）」已自动带入 0 缺失简历就绪。",
+      assistantDone: true,
+      assistantRev: 2,
+      assistantDate: "2026-12-10",
+      assistantTag: "已投1岗·第2岗就绪"
     },
     {
       id: "casic-207",
@@ -874,11 +874,11 @@ window.TODO_DATA = {
         { label: "IT产品-供应链", url: "https://jobs.ecoflow.com/602892/position/7677583162369132826/detail" },
         { label: "售前解决方案", url: "https://jobs.ecoflow.com/602892/position/7678712885561035044/detail" }
       ],
-      note: "移动储能出海龙头，AI 应用开发与供应链 IT 产品经理均匹配。",
-      assistantDone: false,
-      assistantRev: 1,
-      assistantDate: "",
-      assistantTag: "实测在招"
+      note: "已于 2026-12-10 提交第 1 志愿「AI应用开发工程师（深圳）」（简历已收到；27 届校招限投 3 岗，还可按需补投 IT产品经理-供应链等 2 岗）。",
+      assistantDone: true,
+      assistantRev: 2,
+      assistantDate: "2026-12-10",
+      assistantTag: "已投1岗(1/3)"
     },
     {
       id: "sungrow",
@@ -917,11 +917,11 @@ window.TODO_DATA = {
         { label: "方案交付代表", url: "https://dahua1.zhiye.com/campus/detail?jobAdId=b14dfd22-25ed-4912-84d0-bd4155f36be7" },
         { label: "总部运营专员", url: "https://dahua1.zhiye.com/campus/detail?jobAdId=721ddb9b-561a-43f6-b8ed-50a7a2a5faf2" }
       ],
-      note: "北森微信扫码快投；「AI交付工程师」直接衔接讯飞驻国家网安中心 AI 部署交付经历。",
-      assistantDone: false,
-      assistantRev: 1,
-      assistantDate: "",
-      assistantTag: "实测在招"
+      note: "已于 2026-12-10 完成「2027届AI交付工程师（杭州，J24557）」全表填写与提交（限投 1 岗，1/1 已满额）。",
+      assistantDone: true,
+      assistantRev: 2,
+      assistantDate: "2026-12-10",
+      assistantTag: "已提交(1/1)"
     },
     {
       id: "catl",
