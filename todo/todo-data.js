@@ -1,9 +1,9 @@
 window.TODO_DATA = {
   meta: {
-    version: "2026-12-10-r15",
-    updatedAt: "2026-12-10 17:55",
+    version: "2026-12-10-r16",
+    updatedAt: "2026-12-10 18:10",
     updatedBy: "assistant",
-    note: "2026-12-10 已再同步宁德时代「数据研究工程师（AI算法方向）」与中国人保「人保寿险-天津市分公司-数据分析岗(J79258)」2 家提交完成，今日单日推进 9 家，总进度突破 41/60。"
+    note: "2026-12-10 已再同步传音控股「AI产品经理（深圳，J20480）」（1/1满额）与韶音科技「27届正式批-商业管培生」2 家提交完成，今日单日推进 11 家，总进度突破 43/60。"
   },
   topMatchIds: [
     "caict",
@@ -1000,11 +1000,11 @@ window.TODO_DATA = {
         { label: "战略级管培生", url: "https://app.mokahr.com/campus_apply/aftershokzhr/36940#/job/b175e4d9-3ca4-49f7-b2b1-836cc5c15b9c" },
         { label: "电商运营管培", url: "https://app.mokahr.com/campus_apply/aftershokzhr/36940#/job/40adf0fc-f56c-4b09-8e7a-cb93886862f6" }
       ],
-      note: "声学出海硬件龙头，27 届正式批管培与运营通道开放中。",
-      assistantDone: false,
-      assistantRev: 1,
-      assistantDate: "",
-      assistantTag: "实测在招"
+      note: "已于 2026-12-10 提交「27届正式批-商业管培生（深圳）」（已换传 12 月 3 日最新版 PDF 简历）。",
+      assistantDone: true,
+      assistantRev: 2,
+      assistantDate: "2026-12-10",
+      assistantTag: "已提交"
     },
     {
       id: "roborock",
@@ -1041,11 +1041,11 @@ window.TODO_DATA = {
         { label: "用研体验岗", url: "https://transsion.zhiye.com/campus/detail?jobAdId=b7a70b58-c3ca-4155-875b-cdcc15c1f492" },
         { label: "传音校招列表", url: "https://transsion.zhiye.com/campus/jobs" }
       ],
-      note: "出海消费电子大盘，北森微信扫码快投。",
-      assistantDone: false,
-      assistantRev: 1,
-      assistantDate: "",
-      assistantTag: "实测在招"
+      note: "已于 2026-12-10 通过北森提交「AI产品经理（深圳，J20480）」（精准匹配 Agent/LLM/RAG，限投 1 岗已满额）。",
+      assistantDone: true,
+      assistantRev: 2,
+      assistantDate: "2026-12-10",
+      assistantTag: "已提交(1/1)"
     },
     {
       id: "sunwoda",
