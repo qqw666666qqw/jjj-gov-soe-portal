@@ -1,9 +1,9 @@
 window.TODO_DATA = {
   meta: {
-    version: "2026-12-10-r14",
-    updatedAt: "2026-12-10 17:30",
+    version: "2026-12-10-r15",
+    updatedAt: "2026-12-10 17:55",
     updatedBy: "assistant",
-    note: "2026-12-10 已再同步拓竹科技「MakerWorld全球运营培训生」、天合光能「数据应用解决方案应届生」、阳光电源「算法工程师-大数据（上海）」3 家提交成功，总进度 39/60；宁德时代仅剩微信号即可提交，中国人保天津数据分析岗已就绪。"
+    note: "2026-12-10 已再同步宁德时代「数据研究工程师（AI算法方向）」与中国人保「人保寿险-天津市分公司-数据分析岗(J79258)」2 家提交完成，今日单日推进 9 家，总进度突破 41/60。"
   },
   topMatchIds: [
     "caict",
@@ -551,11 +551,11 @@ window.TODO_DATA = {
       fit: "A",
       channel: "北森",
       url: "https://picc.zhiye.com/xiaoyuan",
-      note: "12-06 实测官网科技类岗位已显示「0个在招岗位」，建议春招补录时再复查子公司入口。",
-      assistantDone: false,
-      assistantRev: 1,
-      assistantDate: "",
-      assistantTag: "科技类已清零"
+      note: "2026-12-10 实测科技类在招 69 岗，已提交第 1 志愿「人保寿险-天津市分公司-科技类1-数据分析岗(J79258)」（限投 2 岗，还可按需补投河北科技类管培生等第 2 志愿）。",
+      assistantDone: true,
+      assistantRev: 2,
+      assistantDate: "2026-12-10",
+      assistantTag: "已投1岗(1/2)"
     },
     {
       id: "byd",
@@ -938,11 +938,11 @@ window.TODO_DATA = {
         { label: "储能电力交易产品", url: "https://app.mokahr.com/campus-recruitment/catlhr/148948#/job/ced10b99-5342-48a5-91e3-a32d8dff2755" },
         { label: "全部校招岗位", url: "https://app.mokahr.com/campus-recruitment/catlhr/148948#/jobs" }
       ],
-      note: "2027 届全球校招持续开放，含 AI 算法数据研究与储能电力交易产品方向。",
-      assistantDone: false,
-      assistantRev: 1,
-      assistantDate: "",
-      assistantTag: "实测在招"
+      note: "已于 2026-12-10 提交「数据研究工程师（AI算法方向，宁德，硕士）」（27 届全球校招限投 3 次，还可按需补投储能电力交易产品等）。",
+      assistantDone: true,
+      assistantRev: 2,
+      assistantDate: "2026-12-10",
+      assistantTag: "已投1岗(1/3)"
     },
     {
       id: "trinasolar",
