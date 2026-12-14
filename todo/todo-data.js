@@ -1,9 +1,9 @@
 window.TODO_DATA = {
   meta: {
-    version: "2026-12-14-r19",
-    updatedAt: "2026-12-14 16:00",
+    version: "2026-12-14-r20",
+    updatedAt: "2026-12-14 16:25",
     updatedBy: "assistant",
-    note: "2026-12-14 已核实 e签宝 2/2 满额（合同智能 AI 算法 PM J10443 + Agent PM J10438 均在初筛）；第一批 6 家已全部提交，万兴科技×2、麒麟软件、中国联通共 4 岗已填好停在提交前。"
+    note: "2026-12-14 新增提交中国电科发展战略研究中心（数据岗）与中国航发集团财务（人工智能岗）；中铝资本控股两份必填报名表已填好待签字上传；北汽集团待登录、天津银行待补材料。"
   },
   topMatchIds: [
     "caict",
@@ -608,11 +608,28 @@ window.TODO_DATA = {
         { label: "上汽", url: "https://campus.saicmotor.com/" },
         { label: "东风", url: "https://dfmc.iguopin.com/" }
       ],
-      note: "多集团滚动补录，可按城市依次补投。",
-      assistantDone: false,
+      note: "2026-12-14 已在国聘提交中国电科发展战略研究中心·数据岗（北京海淀）；北汽集团 AI 产品经理（北京顺义）待登录后继续补投。",
+      assistantDone: true,
+      assistantRev: 2,
+      assistantDate: "2026-12-14",
+      assistantTag: "已投中国电科·数据岗（北汽待续）"
+    },
+    {
+      id: "aecc-finance",
+      priority: "P2",
+      company: "中国航发集团财务有限公司",
+      role: "人工智能岗（大模型 / AI Agent / 知识库）",
+      city: "北京海淀",
+      deadline: "2026-12-31",
+      deadlineSort: "2026-12-31",
+      fit: "S",
+      channel: "国聘",
+      url: "https://www.iguopin.com/",
+      note: "央企金融总部，专业明确含管理科学与工程类且党员优先；2026-12-14 已在国聘提交成功（核验状态：已申请）。",
+      assistantDone: true,
       assistantRev: 1,
-      assistantDate: "",
-      assistantTag: "待投递"
+      assistantDate: "2026-12-14",
+      assistantTag: "12-14 已投递"
     },
     {
       id: "longterm-soe",
