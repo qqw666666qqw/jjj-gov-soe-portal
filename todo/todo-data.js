@@ -1,9 +1,9 @@
 window.TODO_DATA = {
   meta: {
-    version: "2026-12-10-r16",
-    updatedAt: "2026-12-10 18:10",
+    version: "2026-12-14-r17",
+    updatedAt: "2026-12-14 15:40",
     updatedBy: "assistant",
-    note: "2026-12-10 已再同步传音控股「AI产品经理（深圳，J20480）」（1/1满额）与韶音科技「27届正式批-商业管培生」2 家提交完成，今日单日推进 11 家，总进度突破 43/60。"
+    note: "2026-12-14 已同步补志愿提交 5 家：小鹏汽车（AI创新产品PM 2/3）、蔚来（座舱语音体验PM 2/3）、正浩创新（IT产品经理 2/3）、中国人保（北京本部AI软件开发J80464 2/2满额）、招商局集团（招商金科数据开发J34549 2/15）；三一集团FDE工程师已补齐获奖时间待最终提交。"
   },
   topMatchIds: [
     "caict",
@@ -487,7 +487,7 @@ window.TODO_DATA = {
       id: "cmhk",
       priority: "P3",
       company: "招商局集团（招商海通）",
-      role: "招商金科·AI产品经理（J33791，北京，限投15岗）",
+      role: "招商金科·AI产品经理(J33791) + 数据开发工程师(J34549)（北京）",
       city: "北京",
       deadline: "招满即止",
       deadlineSort: "2027-01-31",
@@ -497,11 +497,11 @@ window.TODO_DATA = {
       extraLinks: [
         { label: "招商局校招主页", url: "https://cmhk.zhiye.com/custom/xy" }
       ],
-      note: "招商金科 AI产品经理(J33791，北京) 已于 2026-12-07 提交完成（招商海通 J33553 已停招；全集团最多可投 15 岗，可按需复用补投）。",
+      note: "已提交 2 岗（2/15，均在北京）：12-07 招商金科 AI产品经理(J33791) + 12-14 招商金科 数据开发工程师(J34549，数仓与数据治理)。",
       assistantDone: true,
-      assistantRev: 2,
-      assistantDate: "2026-12-07",
-      assistantTag: "已投递"
+      assistantRev: 3,
+      assistantDate: "2026-12-14",
+      assistantTag: "已投2岗(2/15)"
     },
     {
       id: "crrcg",
@@ -544,18 +544,18 @@ window.TODO_DATA = {
       id: "picc",
       priority: "P3",
       company: "中国人保（子公司 / 人保健康）",
-      role: "信息科技 / 数据分析 / 数字化岗",
+      role: "人保寿险天津数据分析(J79258) + 人保财险北京本部AI软件开发(J80464)",
       city: "京津 / 全国",
       deadline: "2027-04-25",
       deadlineSort: "2027-04-25",
       fit: "A",
       channel: "北森",
       url: "https://picc.zhiye.com/xiaoyuan",
-      note: "2026-12-10 实测科技类在招 69 岗，已提交第 1 志愿「人保寿险-天津市分公司-科技类1-数据分析岗(J79258)」（限投 2 岗，还可按需补投河北科技类管培生等第 2 志愿）。",
+      note: "2/2 满额已提交：第 1 志愿「人保寿险-天津市分公司-数据分析岗(J79258)」+ 12-14 第 2 志愿「人保财险-北京分公司本部-软件开发岗(J80464，实测 JD 为 AI/NLP 算法落地)」。",
       assistantDone: true,
-      assistantRev: 2,
-      assistantDate: "2026-12-10",
-      assistantTag: "已投1岗(1/2)"
+      assistantRev: 3,
+      assistantDate: "2026-12-14",
+      assistantTag: "已投2岗(2/2满额)"
     },
     {
       id: "byd",
@@ -795,7 +795,7 @@ window.TODO_DATA = {
       id: "nio",
       priority: "HARD",
       company: "蔚来 NIO",
-      role: "校招-AI产品经理（AI平台，A30588，上海；还可补2岗）",
+      role: "校招-AI产品经理(AI平台) + 座舱语音体验PM（上海；2/3）",
       city: "上海 / 北京 / 合肥",
       deadline: "滚动（586个正式岗）",
       deadlineSort: "2027-01-14",
@@ -808,17 +808,17 @@ window.TODO_DATA = {
         { label: "体系与指标运营", url: "https://nio.jobs.feishu.cn/campus/position/7703872255453563179/detail" },
         { label: "座舱语音PM", url: "https://nio.jobs.feishu.cn/campus/position/7711280899077687593/detail" }
       ],
-      note: "已于 2026-12-08 提交「校招-AI产品经理（AI平台）」（限投 3 岗，还可按需补投座舱语音PM等 2 岗）。",
+      note: "已提交 2 岗（2/3）：12-08「校招-AI产品经理（AI平台）」+ 12-14「校招-座舱语音体验产品经理（上海）」；还可按需补第 3 岗。",
       assistantDone: true,
-      assistantRev: 2,
-      assistantDate: "2026-12-08",
-      assistantTag: "已投1/3岗"
+      assistantRev: 3,
+      assistantDate: "2026-12-14",
+      assistantTag: "已投2/3岗"
     },
     {
       id: "xiaopeng",
       priority: "HARD",
       company: "小鹏汽车",
-      role: "【27届校招】AI产品经理（驾舱一体Agent方向·北京；还可补2岗）",
+      role: "AI产品经理(驾舱一体Agent + AI创新产品方向·北京/上海；2/3)",
       city: "广州 / 北京 / 上海",
       deadline: "2026-12-31（限投3岗）",
       deadlineSort: "2026-12-31",
@@ -831,11 +831,11 @@ window.TODO_DATA = {
         { label: "机器人生态运营", url: "https://xiaopeng.jobs.feishu.cn/campus/position/7660404016157280522/detail" },
         { label: "海外渠道数字化", url: "https://xiaopeng.jobs.feishu.cn/campus/position/7715260059631274278/detail" }
       ],
-      note: "已于 2026-12-08 提交「AI产品经理（驾舱一体Agent方向）」（意向北京，限投 3 岗，12-31 前还可按需补投 AI创新产品等 2 岗）。",
+      note: "已提交 2 岗（2/3）：12-08「AI产品经理（驾舱一体Agent方向）」+ 12-14 第 2 志愿「AI产品经理（AI创新产品方向，意向北京/上海）」；12-31 前还可按需补第 3 岗。",
       assistantDone: true,
-      assistantRev: 2,
-      assistantDate: "2026-12-08",
-      assistantTag: "已投1/3岗"
+      assistantRev: 3,
+      assistantDate: "2026-12-14",
+      assistantTag: "已投2/3岗"
     },
     {
       id: "bambulab",
@@ -863,7 +863,7 @@ window.TODO_DATA = {
       id: "ecoflow",
       priority: "HARD",
       company: "正浩创新 EcoFlow",
-      role: "IT产品经理(供应链) / AI应用开发工程师 / 解决方案销售工程师(售前)",
+      role: "AI应用开发工程师 + IT产品经理（深圳；2/3）",
       city: "深圳",
       deadline: "滚动（70岗在招）",
       deadlineSort: "2027-01-16",
@@ -874,11 +874,11 @@ window.TODO_DATA = {
         { label: "IT产品-供应链", url: "https://jobs.ecoflow.com/602892/position/7677583162369132826/detail" },
         { label: "售前解决方案", url: "https://jobs.ecoflow.com/602892/position/7678712885561035044/detail" }
       ],
-      note: "已于 2026-12-10 提交第 1 志愿「AI应用开发工程师（深圳）」（简历已收到；27 届校招限投 3 岗，还可按需补投 IT产品经理-供应链等 2 岗）。",
+      note: "已提交 2 岗（2/3）：12-10 第 1 志愿「AI应用开发工程师（深圳）」+ 12-14 第 2 志愿「IT产品经理（深圳）」；还可按需补第 3 岗。",
       assistantDone: true,
-      assistantRev: 2,
-      assistantDate: "2026-12-10",
-      assistantTag: "已投1岗(1/3)"
+      assistantRev: 3,
+      assistantDate: "2026-12-14",
+      assistantTag: "已投2岗(2/3)"
     },
     {
       id: "sungrow",
