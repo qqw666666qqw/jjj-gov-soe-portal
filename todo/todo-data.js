@@ -1,9 +1,9 @@
 window.TODO_DATA = {
   meta: {
-    version: "2026-12-14-r17",
-    updatedAt: "2026-12-14 15:40",
+    version: "2026-12-14-r18",
+    updatedAt: "2026-12-14 15:50",
     updatedBy: "assistant",
-    note: "2026-12-14 已同步补志愿提交 5 家：小鹏汽车（AI创新产品PM 2/3）、蔚来（座舱语音体验PM 2/3）、正浩创新（IT产品经理 2/3）、中国人保（北京本部AI软件开发J80464 2/2满额）、招商局集团（招商金科数据开发J34549 2/15）；三一集团FDE工程师已补齐获奖时间待最终提交。"
+    note: "2026-12-14 第一批补志愿 6 家全部提交完成：小鹏汽车（AI创新产品PM 2/3）、蔚来（座舱语音体验PM 2/3）、正浩创新（IT产品经理 2/3）、中国人保（北京本部AI软件开发J80464 2/2满额）、招商局集团（招商金科数据开发J34549 2/15）、三一集团（FDE工程师·北京 2/3）。"
   },
   topMatchIds: [
     "caict",
@@ -969,7 +969,7 @@ window.TODO_DATA = {
       id: "sany",
       priority: "HARD",
       company: "三一集团",
-      role: "海外产品解决方案工程师（北京）及 110 个 27 届校招岗",
+      role: "AI评测分析师 + FDE工程师（北京；2/3）",
       city: "北京 / 上海 / 长沙",
       deadline: "滚动（110岗在招）",
       deadlineSort: "2027-01-22",
@@ -979,10 +979,10 @@ window.TODO_DATA = {
       extraLinks: [
         { label: "三一校招列表", url: "https://sanycampus.zhiye.com/campus/jobs" }
       ],
-      note: "限投 3 岗，已提交 2 岗（2/3）：第 1 岗「AI评测分析师（北京）」+ 第 2 岗「Agent 开发工程师（北京）」，还可按需补投第 3 岗。",
+      note: "限投 3 岗，已提交 2 岗（2/3，均在北京）：「AI评测分析师（北京）」+ 12-14 第 2 志愿「FDE工程师（北京，AI需求洞察与试点落地）」；还可按需补投第 3 岗。",
       assistantDone: true,
-      assistantRev: 3,
-      assistantDate: "2026-12-10",
+      assistantRev: 4,
+      assistantDate: "2026-12-14",
       assistantTag: "已投2岗(2/3)"
     },
     {
