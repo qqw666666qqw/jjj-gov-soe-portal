@@ -1,9 +1,9 @@
 window.TODO_DATA = {
   meta: {
-    version: "2026-12-14-r20",
-    updatedAt: "2026-12-14 16:25",
+    version: "2026-12-14-r21",
+    updatedAt: "2026-12-14 16:40",
     updatedBy: "assistant",
-    note: "2026-12-14 新增提交中国电科发展战略研究中心（数据岗）与中国航发集团财务（人工智能岗）；中铝资本控股两份必填报名表已填好待签字上传；北汽集团待登录、天津银行待补材料。"
+    note: "2026-12-14 已确认提交中铝资本控股（人工智能工程师）、中国电科发展战略研究中心（数据岗）、中国航发集团财务（人工智能岗）；北汽集团 AI 产品经理(J13711) 表单已补齐字节结束时间 2026-12 并暂存 0 报错，待点预览并提交。"
   },
   topMatchIds: [
     "caict",
@@ -612,7 +612,7 @@ window.TODO_DATA = {
       assistantDone: true,
       assistantRev: 2,
       assistantDate: "2026-12-14",
-      assistantTag: "已投中国电科·数据岗（北汽待续）"
+      assistantTag: "已投中国电科·数据岗（北汽已暂存待提交）"
     },
     {
       id: "aecc-finance",
@@ -626,6 +626,23 @@ window.TODO_DATA = {
       channel: "国聘",
       url: "https://www.iguopin.com/",
       note: "央企金融总部，专业明确含管理科学与工程类且党员优先；2026-12-14 已在国聘提交成功（核验状态：已申请）。",
+      assistantDone: true,
+      assistantRev: 1,
+      assistantDate: "2026-12-14",
+      assistantTag: "12-14 已投递"
+    },
+    {
+      id: "chinalco-capital",
+      priority: "P2",
+      company: "中铝资本控股有限公司",
+      role: "人工智能工程师（Agent平台 / RAG / Prompt）",
+      city: "北京西城",
+      deadline: "2026-12-31",
+      deadlineSort: "2026-12-31",
+      fit: "S",
+      channel: "国聘",
+      url: "https://www.iguopin.com/",
+      note: "央企金融板块；2026-12-14 已上传签字版《公开招聘报名登记表》PDF与《报名简表》Excel 并在国聘提交成功（核验状态：已申请）。",
       assistantDone: true,
       assistantRev: 1,
       assistantDate: "2026-12-14",
