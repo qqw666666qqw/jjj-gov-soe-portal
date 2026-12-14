@@ -1,9 +1,9 @@
 window.TODO_DATA = {
   meta: {
-    version: "2026-12-14-r18",
-    updatedAt: "2026-12-14 15:50",
+    version: "2026-12-14-r19",
+    updatedAt: "2026-12-14 16:00",
     updatedBy: "assistant",
-    note: "2026-12-14 第一批补志愿 6 家全部提交完成：小鹏汽车（AI创新产品PM 2/3）、蔚来（座舱语音体验PM 2/3）、正浩创新（IT产品经理 2/3）、中国人保（北京本部AI软件开发J80464 2/2满额）、招商局集团（招商金科数据开发J34549 2/15）、三一集团（FDE工程师·北京 2/3）。"
+    note: "2026-12-14 已核实 e签宝 2/2 满额（合同智能 AI 算法 PM J10443 + Agent PM J10438 均在初筛）；第一批 6 家已全部提交，万兴科技×2、麒麟软件、中国联通共 4 岗已填好停在提交前。"
   },
   topMatchIds: [
     "caict",
@@ -710,7 +710,7 @@ window.TODO_DATA = {
       id: "esign",
       priority: "SAAS",
       company: "e签宝",
-      role: "Agent产品经理(J10438，已投) / AI算法产品经理-合同智能(J10443，就绪)",
+      role: "Agent产品经理(J10438) + AI算法产品经理-合同智能(J10443)（2/2满额）",
       city: "杭州",
       deadline: "滚动（7岗全27届）",
       deadlineSort: "2027-01-12",
@@ -721,11 +721,11 @@ window.TODO_DATA = {
         { label: "SaaS产品经理", url: "https://esign.zhiye.com/campus/detail?jobAdId=b4cc05b5-061c-4266-bfda-704b9c166d23" },
         { label: "AI算法PM-合同智能", url: "https://esign.zhiye.com/campus/detail?jobAdId=05dd4823-37e8-4884-8a63-ccbca958af56" }
       ],
-      note: "限投 2 岗：第 1 岗「Agent产品经理 J10438」已于 2026-12-08 提交；第 2 岗「AI算法产品经理-合同智能 J10443」已在 Chrome 补修暂存就绪，补传附件后即可提交。",
+      note: "限投 2 岗已全部满额提交（2/2，均在简历初筛进行中）：Agent产品经理(J10438) + AI算法产品经理-合同智能(J10443)。",
       assistantDone: true,
-      assistantRev: 2,
-      assistantDate: "2026-12-08",
-      assistantTag: "已投1岗·第2岗就绪"
+      assistantRev: 3,
+      assistantDate: "2026-12-14",
+      assistantTag: "已投2岗(2/2满额)"
     },
     {
       id: "kingdee",
