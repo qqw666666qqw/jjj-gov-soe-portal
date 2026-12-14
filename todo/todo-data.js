@@ -1,9 +1,9 @@
 window.TODO_DATA = {
   meta: {
-    version: "2026-12-14-r21",
-    updatedAt: "2026-12-14 16:40",
+    version: "2026-12-14-r22",
+    updatedAt: "2026-12-14 16:48",
     updatedBy: "assistant",
-    note: "2026-12-14 已确认提交中铝资本控股（人工智能工程师）、中国电科发展战略研究中心（数据岗）、中国航发集团财务（人工智能岗）；北汽集团 AI 产品经理(J13711) 表单已补齐字节结束时间 2026-12 并暂存 0 报错，待点预览并提交。"
+    note: "2026-12-14 已确认提交北汽集团·北汽光粒智能科技（AI产品经理 J13711）、中铝资本控股（人工智能工程师）、中国电科发展战略研究中心（数据岗）、中国航发集团财务（人工智能岗）；下一步可收尾天津银行或开投石头科技/比亚迪/乐其创新。"
   },
   topMatchIds: [
     "caict",
@@ -608,11 +608,11 @@ window.TODO_DATA = {
         { label: "上汽", url: "https://campus.saicmotor.com/" },
         { label: "东风", url: "https://dfmc.iguopin.com/" }
       ],
-      note: "2026-12-14 已在国聘提交中国电科发展战略研究中心·数据岗（北京海淀）；北汽集团 AI 产品经理（北京顺义）待登录后继续补投。",
+      note: "2026-12-14 已提交中国电科发展战略研究中心·数据岗（北京海淀，国聘）及北汽集团·北汽光粒智能科技 AI 产品经理(J13711)（北京顺义，北森已核验已投递）。",
       assistantDone: true,
-      assistantRev: 2,
+      assistantRev: 3,
       assistantDate: "2026-12-14",
-      assistantTag: "已投中国电科·数据岗（北汽已暂存待提交）"
+      assistantTag: "已投中国电科+北汽光粒(J13711)"
     },
     {
       id: "aecc-finance",
